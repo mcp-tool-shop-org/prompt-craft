@@ -64,31 +64,25 @@
   "changes": {
     "fileCounts": {
       "added": 0,
-      "changed": 3,
+      "assigned": 0,
+      "changed": 2,
       "moved": 0,
       "parts": 2,
-      "removed": 0
+      "removed": 0,
+      "unassigned": 0
     },
     "items": [
       {
-        "kind": "landing",
-        "sentence": "src/**/__pycache__ is now read by scripts/mutate_predicates.py.",
-        "subjects": [
-          "src/**/__pycache__",
-          "scripts/mutate_predicates.py"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "3 files changed content, across 2 parts.",
+        "sentence": "Nothing structural changed since 2026-11-11; 2 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "43f3cfe48aabc2c12a31954563cfc823abd21295",
-      "generatedAt": "2026-09-30T20:11:43.899Z"
+      "commit": "018f3c92b056198ae80d7b5d4b310a97919d955a",
+      "generatedAt": "2026-11-11T22:29:22.954Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
@@ -173,7 +167,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 12 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "018f3c92b056198ae80d7b5d4b310a97919d955a",
+  "commit": "d7785caef6ccb5d8e1bc5d061120c0b8423fd1a5",
   "defaultBranch": "main",
   "derived": "8 parts, mostly Python (112 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 5 doors; the busiest is release, which reaches 5 parts. It publishes to PyPI and @mcptoolshop/prompt-crafter to npm. It deploys a site to GitHub Pages. People run pcraft.",
   "doors": [
@@ -410,7 +404,7 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "place": "src/pcraft/domains/image/subdomains/sprite/poses/turnaround/",
@@ -425,7 +419,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-11T22:29:22.954Z",
+  "generatedAt": "2026-12-05T18:19:27.446Z",
   "limits": [
     "8 imports could not be resolved: `src/pcraft/domains/image/scaffold.py` imports a path built at run time; `src/pcraft/domains/image/subdomains/sprite/calibrate.py` imports a path built at run time; `tests/test_amend_cli.py` imports a path built at run time; and 5 more.",
     "5 writes and 4 reads use paths built at run time and are not named here.",
