@@ -1,15 +1,14 @@
 # prompt-craft: how it works
 
-Mapped at 2026-11-11 from commit 018f3c9 by Atlas 1.26.0.
+Mapped at 2026-12-05 from commit d7785ca by Atlas 1.28.0.
 
 ## What this is
 
 8 parts, mostly Python (112 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 5 doors; the busiest is release, which reaches 5 parts. It publishes to PyPI and @mcptoolshop/prompt-crafter to npm. It deploys a site to GitHub Pages. People run pcraft.
 
-## What changed since 2026-09-30 (43f3cfe)
+## What changed since 2026-11-11 (018f3c9)
 
-- src/**/__pycache__ is now read by scripts/mutate_predicates.py.
-- 3 files changed content, across 2 parts.
+Nothing structural changed since 2026-11-11; 2 files changed content.
 
 ## What comes in
 
@@ -84,7 +83,7 @@ No two parts export a helper that looks alike.
 
 ## Hand-authored
 
-People write .github/, docs/, the repository root and site/; 5 writes with paths built at run time may land here.
+People write .github/, the repository root and site/. The data in docs/ is written by no code this map names; 5 writes with paths built at run time may land here.
 
 ## Where to start
 
