@@ -1,29 +1,38 @@
 # prompt-craft: how it works
 
-Mapped at 2026-12-05 from commit d7785ca by Atlas 1.28.0.
+Mapped at 2026-12-08 from commit 5f21094 by Atlas 1.28.0.
 
 ## What this is
 
-8 parts, mostly Python (112 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 5 doors; the busiest is release, which reaches 5 parts. It publishes to PyPI and @mcptoolshop/prompt-crafter to npm. It deploys a site to GitHub Pages. People run pcraft.
+9 parts, mostly Python (115 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 6 doors; the busiest is release, which reaches 6 parts. It publishes to PyPI and @mcptoolshop/prompt-crafter to npm. It deploys a site to GitHub Pages. People run pcraft.
 
-## What changed since 2026-11-11 (018f3c9)
+## What changed since 2026-12-05 (d7785ca)
 
-Nothing structural changed since 2026-11-11; 2 files changed content.
+- fuzz now imports src.
+- tests now imports fuzz.
+- ci's pull request trigger now also names `fuzz/**` and `uv.lock`.
+- ci's push trigger now also names `fuzz/**` and `uv.lock`.
+- ci now also checks fuzz/.
+- And 2 more changes to doors.
+- fuzz is a new part, drawn from `fuzz/**`.
+- 7 files added and 15 changed content, across 5 parts.
 
 ## What comes in
 
-1. **release.** When a release is published; or by hand. Runs tests/ and verify.py; checks src/. On a run by hand with dry_run false, it also runs npm/bin/pcraft.mjs.
-2. **ci.** On a pull request touching 10 paths; on a push touching 10 paths; or by hand. Runs tests/ and verify.py; checks src/.
+1. **release.** When a release is published; or by hand. Runs tests/ and verify.py; checks fuzz/ and src/. On a run by hand with dry_run false, it also runs npm/bin/pcraft.mjs.
+2. **ci.** On a pull request touching 12 paths; on a push touching 12 paths; or by hand. Runs tests/ and verify.py; checks fuzz/ and src/.
 3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
-4. **pcraft** (a command people run, from pyproject.toml). Runs src/pcraft/cli/__init__.py.
-5. **pcraft** (a command people run, from npm/package.json). Runs npm/bin/pcraft.mjs.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`41 10 * * 2`), Tuesday at 10:41 UTC; or by hand. Runs no file this map can see.
+5. **pcraft** (a command people run, from pyproject.toml). Runs src/pcraft/cli/__init__.py.
+6. **pcraft** (a command people run, from npm/package.json). Runs npm/bin/pcraft.mjs.
 
 ## What happens through release
 
-1. The workflow runs verify.py in the repository root and tests/ in tests; it checks src/ in src.
+1. The workflow runs verify.py in the repository root and tests/ in tests; it checks fuzz/ in fuzz and src/ in src.
 2. On a run by hand with dry_run false, it also runs npm/bin/pcraft.mjs.
 3. That reaches scripts (3 files).
-4. It publishes to PyPI and @mcptoolshop/prompt-crafter to npm (on a run by hand, only with dry_run false).
+4. It uploads release-assets/* and files named at run time to the release.
+5. It publishes to PyPI and @mcptoolshop/prompt-crafter to npm, and creates a GitHub release, (on a run by hand, only with dry_run false).
 
 ## Who reads the results
 
@@ -31,9 +40,11 @@ release writes nothing this map can see.
 
 ## The other doors
 
-**ci** runs tests/ and verify.py, checks src/, reaches scripts, and uploads coverage to Codecov.
+**ci** runs tests/ and verify.py, checks fuzz/ and src/, reaches scripts, and uploads coverage to Codecov.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **pcraft** (a command people run, from pyproject.toml) runs src/pcraft/cli/__init__.py and reaches scripts.
 
@@ -41,9 +52,10 @@ release writes nothing this map can see.
 
 ## What breaks what
 
+- **src** is imported by 2 parts (fuzz, scripts), and by 1 more only from tests; it sits on the path of 3 doors.
 - **scripts** is imported by 1 part (src), and by 1 more only from tests; it sits on the path of 3 doors.
-- **src** is imported by 1 part (scripts), and by 1 more only from tests; it sits on the path of 3 doors.
 - **tests** is run as a child process by 2 parts (the repository root, scripts) and sits on the path of 2 doors.
+- **fuzz** is imported only from tests, by 1 part (tests), and sits on the path of 2 doors.
 - **the repository root** is imported only from tests, by 1 part (tests), and sits on the path of 2 doors.
 - **npm** is imported by no other part and sits on the path of 2 doors.
 

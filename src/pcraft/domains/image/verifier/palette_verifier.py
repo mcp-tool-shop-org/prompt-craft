@@ -37,6 +37,13 @@ _NEAR = 36  # Euclidean RGB: mid-grey must not count as blood-red
 _MIN_FRAC = 0.004  # ~0.4% of pixels is enough to count a colour as present
 
 
+_PALETTE_READ_HINT = (
+    "The histogram verifier has no model and no GPU -- this is a file-read or "
+    "decode failure (missing file, corrupt or oversized PNG, a PNG the stdlib reader "
+    "cannot decode), not a CUDA or model problem. Check the cause."
+)
+
+
 class PaletteVerifier:
     family = "palette-hist"
     tier = 0
@@ -106,9 +113,7 @@ class PaletteVerifier:
                 # OOM mid-run" here. This is the one Tier-0 delegate with no model and no GPU (see
                 # the module docstring), so inheriting the shared fallback's model-shaped wording
                 # would point the operator at an instrument that does not exist on this path.
-                hint="The histogram verifier has no model and no GPU -- this is a file-read or "
-                "decode failure (missing file, corrupt or oversized PNG, a PNG the stdlib reader "
-                "cannot decode), not a CUDA or model problem. Check the cause.",
+                hint=_PALETTE_READ_HINT,
                 cause=err,
             ) from err
         if not pixels:
@@ -707,7 +712,15 @@ def _assert_png_not_short(path: str | Path) -> None:
 
 
 def _load_png_filter0(path: str | Path) -> list[tuple[int, int, int]]:
-    data = Path(path).read_bytes()
+    try:
+        data = Path(path).read_bytes()
+    except (OSError, ValueError) as err:
+        raise PromptCraftError(
+            "RUNTIME_VERIFIER_CALL_FAILED",
+            f"palette verifier could not read {path!r}: {err}",
+            hint=_PALETTE_READ_HINT,
+            cause=err,
+        ) from err
     if data[:8] != b"\x89PNG\r\n\x1a\n":
         raise PromptCraftError(
             "DEP_IMAGE_MISSING",
@@ -722,6 +735,12 @@ def _load_png_filter0(path: str | Path) -> list[tuple[int, int, int]]:
         chunk = data[pos + 8 : pos + 8 + length]
         pos += 12 + length
         if typ == b"IHDR":
+            if len(chunk) != 13:
+                raise PromptCraftError(
+                    "RUNTIME_VERIFIER_CALL_FAILED",
+                    f"PNG {path} has malformed IHDR chunk ({len(chunk)} bytes, expected 13)",
+                    hint=_PALETTE_READ_HINT,
+                )
             # F-5ca8ecd3: compression / filter-method / interlace used to be discarded into
             # *_rest, so an Adam7 layout would have been decoded as a plain row sequence.
             width, height, bit, color, compression, filter_method, interlace = struct.unpack(
@@ -748,10 +767,28 @@ def _load_png_filter0(path: str | Path) -> list[tuple[int, int, int]]:
             idat_parts.append(chunk)
         elif typ == b"IEND":
             break
-    if width is None or height is None:
-        raise PromptCraftError("RUNTIME_VERIFIER_CALL_FAILED", f"PNG {path} has no IHDR")
-    raw = zlib.decompress(b"".join(idat_parts))
+    if width is None or height is None or width <= 0 or height <= 0:
+        raise PromptCraftError(
+            "RUNTIME_VERIFIER_CALL_FAILED",
+            f"PNG {path} has no valid IHDR",
+            hint=_PALETTE_READ_HINT,
+        )
+    if width * height > _bomb_refusal_pixels():
+        raise PromptCraftError(
+            "RUNTIME_VERIFIER_CALL_FAILED",
+            f"PNG {path} declares {width}x{height} ({width * height} pixels), exceeding safe limit",
+            hint=_PALETTE_READ_HINT,
+        )
     row_bytes = 1 + width * 3
+    try:
+        raw = zlib.decompressobj().decompress(b"".join(idat_parts), row_bytes * height + 1)
+    except zlib.error as err:
+        raise PromptCraftError(
+            "RUNTIME_VERIFIER_CALL_FAILED",
+            f"PNG {path} has corrupt IDAT deflate stream: {err}",
+            hint=_PALETTE_READ_HINT,
+            cause=err,
+        ) from err
     pixels: list[tuple[int, int, int]] = []
     for y in range(height):
         row = raw[y * row_bytes : (y + 1) * row_bytes]

@@ -42,6 +42,24 @@
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
+        "importsOnly": [
+          "tests"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
         "importsOnly": []
       },
       "cohesion": null,
@@ -114,6 +132,7 @@
           "tests"
         ],
         "importsOnly": [
+          "fuzz",
           "scripts"
         ]
       },
@@ -122,7 +141,7 @@
       "confidence": "full",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 43,
+      "qualifyingSourceCommits": 42,
       "rebaseline": null
     },
     {
@@ -144,7 +163,7 @@
       "confidence": "full",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 51,
+      "qualifyingSourceCommits": 50,
       "rebaseline": null
     }
   ],
@@ -152,13 +171,8 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 1,
-        "lines": 7,
-        "path": ".gitattributes"
-      },
-      {
-        "commits": 14,
-        "lines": 337,
+        "commits": 15,
+        "lines": 339,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -172,8 +186,13 @@
         "path": ".github/workflows/release.yml"
       },
       {
-        "commits": 4,
-        "lines": 37,
+        "commits": 1,
+        "lines": 57,
+        "path": ".github/workflows/scorecard.yml"
+      },
+      {
+        "commits": 3,
+        "lines": 7,
         "path": ".gitignore"
       },
       {
@@ -192,8 +211,8 @@
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 2,
-        "lines": 56,
+        "commits": 1,
+        "lines": 1,
         "path": "COMPENSATORS.md"
       },
       {
@@ -205,11 +224,6 @@
         "commits": 22,
         "lines": 1172,
         "path": "HANDOFF.md"
-      },
-      {
-        "commits": 1,
-        "lines": 21,
-        "path": "LICENSE"
       },
       {
         "commits": 16,
@@ -237,8 +251,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 22,
-        "lines": 667,
+        "commits": 21,
+        "lines": 480,
         "path": "README.md"
       },
       {
@@ -282,13 +296,13 @@
         "path": "STABILITY.md"
       },
       {
-        "commits": 5,
-        "lines": 269,
+        "commits": 3,
+        "lines": 118,
         "path": "STANDARDS.md"
       },
       {
-        "commits": 4,
-        "lines": 243,
+        "commits": 5,
+        "lines": 252,
         "path": "atlas/README.md"
       },
       {
@@ -297,18 +311,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 4,
-        "lines": 989,
+        "commits": 5,
+        "lines": 1017,
         "path": "atlas/page.json"
       },
       {
-        "commits": 4,
-        "lines": 1924,
+        "commits": 5,
+        "lines": 1966,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 4,
-        "lines": 14942,
+        "commits": 5,
+        "lines": 15284,
         "path": "atlas/structure.json"
       },
       {
@@ -352,8 +366,8 @@
         "path": "npm/package.json"
       },
       {
-        "commits": 18,
-        "lines": 379,
+        "commits": 17,
+        "lines": 304,
         "path": "pyproject.toml"
       },
       {
@@ -365,11 +379,6 @@
         "commits": 2,
         "lines": 401,
         "path": "scripts/mutate_predicates.py"
-      },
-      {
-        "commits": 1,
-        "lines": 205,
-        "path": "scripts/sync_rules_from_readouts.py"
       },
       {
         "commits": 1,
@@ -462,7 +471,7 @@
         "path": "site/tsconfig.json"
       },
       {
-        "commits": 8,
+        "commits": 7,
         "lines": 71,
         "path": "src/pcraft/__init__.py"
       },
@@ -472,8 +481,8 @@
         "path": "src/pcraft/__main__.py"
       },
       {
-        "commits": 27,
-        "lines": 2766,
+        "commits": 25,
+        "lines": 2575,
         "path": "src/pcraft/cli/__init__.py"
       },
       {
@@ -482,18 +491,8 @@
         "path": "src/pcraft/cli/__main__.py"
       },
       {
-        "commits": 1,
-        "lines": 0,
-        "path": "src/pcraft/core/__init__.py"
-      },
-      {
-        "commits": 1,
-        "lines": 0,
-        "path": "src/pcraft/core/contract/__init__.py"
-      },
-      {
-        "commits": 7,
-        "lines": 241,
+        "commits": 6,
+        "lines": 132,
         "path": "src/pcraft/core/contract/compile_questions.py"
       },
       {
@@ -507,8 +506,8 @@
         "path": "src/pcraft/core/contract/explain.py"
       },
       {
-        "commits": 2,
-        "lines": 30,
+        "commits": 1,
+        "lines": 2,
         "path": "src/pcraft/core/contract/hash.py"
       },
       {
@@ -517,8 +516,8 @@
         "path": "src/pcraft/core/contract/lint.py"
       },
       {
-        "commits": 14,
-        "lines": 889,
+        "commits": 13,
+        "lines": 757,
         "path": "src/pcraft/core/contract/loader.py"
       },
       {
@@ -527,14 +526,9 @@
         "path": "src/pcraft/core/contract/scaffold.py"
       },
       {
-        "commits": 12,
-        "lines": 530,
+        "commits": 11,
+        "lines": 413,
         "path": "src/pcraft/core/contract/schema.py"
-      },
-      {
-        "commits": 1,
-        "lines": 0,
-        "path": "src/pcraft/core/gate/__init__.py"
       },
       {
         "commits": 1,
@@ -552,13 +546,13 @@
         "path": "src/pcraft/core/gate/exit_contract.py"
       },
       {
-        "commits": 5,
-        "lines": 98,
+        "commits": 4,
+        "lines": 55,
         "path": "src/pcraft/core/gate/family_guard.py"
       },
       {
-        "commits": 13,
-        "lines": 631,
+        "commits": 12,
+        "lines": 507,
         "path": "src/pcraft/core/gate/harness.py"
       },
       {
@@ -582,68 +576,48 @@
         "path": "src/pcraft/core/gate/table_tools.py"
       },
       {
-        "commits": 8,
-        "lines": 303,
+        "commits": 7,
+        "lines": 234,
         "path": "src/pcraft/core/gate/thresholds.py"
-      },
-      {
-        "commits": 2,
-        "lines": 79,
-        "path": "src/pcraft/core/gate/verifier_iface.py"
-      },
-      {
-        "commits": 1,
-        "lines": 0,
-        "path": "src/pcraft/core/loop/__init__.py"
-      },
-      {
-        "commits": 2,
-        "lines": 78,
-        "path": "src/pcraft/core/loop/compensators.py"
       },
       {
         "commits": 1,
         "lines": 36,
-        "path": "src/pcraft/core/loop/generator_iface.py"
+        "path": "src/pcraft/core/gate/verifier_iface.py"
       },
       {
-        "commits": 14,
-        "lines": 934,
+        "commits": 1,
+        "lines": 11,
+        "path": "src/pcraft/core/loop/compensators.py"
+      },
+      {
+        "commits": 13,
+        "lines": 697,
         "path": "src/pcraft/core/loop/orchestrate.py"
       },
       {
-        "commits": 7,
-        "lines": 244,
+        "commits": 6,
+        "lines": 146,
         "path": "src/pcraft/core/loop/retry_policy.py"
       },
       {
-        "commits": 1,
-        "lines": 0,
-        "path": "src/pcraft/core/optimize/__init__.py"
-      },
-      {
-        "commits": 3,
-        "lines": 95,
+        "commits": 2,
+        "lines": 41,
         "path": "src/pcraft/core/optimize/artifact.py"
       },
       {
-        "commits": 5,
-        "lines": 358,
+        "commits": 4,
+        "lines": 290,
         "path": "src/pcraft/core/optimize/compile.py"
       },
       {
-        "commits": 3,
-        "lines": 97,
+        "commits": 2,
+        "lines": 44,
         "path": "src/pcraft/core/plugin.py"
       },
       {
-        "commits": 1,
-        "lines": 0,
-        "path": "src/pcraft/core/receipt/__init__.py"
-      },
-      {
-        "commits": 7,
-        "lines": 357,
+        "commits": 6,
+        "lines": 282,
         "path": "src/pcraft/core/receipt/asset_record.py"
       },
       {
@@ -658,53 +632,33 @@
       },
       {
         "commits": 1,
-        "lines": 0,
-        "path": "src/pcraft/core/synth/__init__.py"
-      },
-      {
-        "commits": 2,
-        "lines": 53,
+        "lines": 21,
         "path": "src/pcraft/core/synth/assert_.py"
       },
       {
-        "commits": 8,
-        "lines": 225,
+        "commits": 7,
+        "lines": 161,
         "path": "src/pcraft/core/synth/signature.py"
       },
       {
-        "commits": 2,
-        "lines": 36,
+        "commits": 1,
+        "lines": 4,
         "path": "src/pcraft/core/synth/synthesizer_iface.py"
       },
       {
-        "commits": 5,
-        "lines": 179,
+        "commits": 4,
+        "lines": 95,
         "path": "src/pcraft/core/synth/visual_inventory.py"
       },
       {
         "commits": 1,
-        "lines": 0,
-        "path": "src/pcraft/domains/__init__.py"
-      },
-      {
-        "commits": 3,
-        "lines": 41,
+        "lines": 4,
         "path": "src/pcraft/domains/image/__init__.py"
       },
       {
         "commits": 1,
         "lines": 9,
         "path": "src/pcraft/domains/image/compiled/sprite.synth.v1-gepa.json"
-      },
-      {
-        "commits": 1,
-        "lines": 9,
-        "path": "src/pcraft/domains/image/compiled/sprite.synth.v1.json"
-      },
-      {
-        "commits": 1,
-        "lines": 0,
-        "path": "src/pcraft/domains/image/generator/__init__.py"
       },
       {
         "commits": 1,
@@ -717,8 +671,8 @@
         "path": "src/pcraft/domains/image/generator/conditioning.py"
       },
       {
-        "commits": 10,
-        "lines": 293,
+        "commits": 9,
+        "lines": 246,
         "path": "src/pcraft/domains/image/generator/flux_generator.py"
       },
       {
@@ -732,14 +686,9 @@
         "path": "src/pcraft/domains/image/generator/reference_lock.py"
       },
       {
-        "commits": 13,
-        "lines": 553,
+        "commits": 12,
+        "lines": 486,
         "path": "src/pcraft/domains/image/generator/sdxl_generator.py"
-      },
-      {
-        "commits": 1,
-        "lines": 1156,
-        "path": "src/pcraft/domains/image/rules/encoder_craft.md"
       },
       {
         "commits": 2,
@@ -748,12 +697,7 @@
       },
       {
         "commits": 1,
-        "lines": 0,
-        "path": "src/pcraft/domains/image/subdomains/__init__.py"
-      },
-      {
-        "commits": 3,
-        "lines": 58,
+        "lines": 15,
         "path": "src/pcraft/domains/image/subdomains/sprite/__init__.py"
       },
       {
@@ -767,8 +711,8 @@
         "path": "src/pcraft/domains/image/subdomains/sprite/contracts/characters/example-cloud.character.contract.json"
       },
       {
-        "commits": 2,
-        "lines": 65,
+        "commits": 1,
+        "lines": 18,
         "path": "src/pcraft/domains/image/subdomains/sprite/contracts/characters/example.character.contract.json"
       },
       {
@@ -777,13 +721,13 @@
         "path": "src/pcraft/domains/image/subdomains/sprite/contracts/factions/example-cloud.faction.contract.json"
       },
       {
-        "commits": 3,
-        "lines": 78,
+        "commits": 2,
+        "lines": 29,
         "path": "src/pcraft/domains/image/subdomains/sprite/contracts/factions/example.faction.contract.json"
       },
       {
-        "commits": 2,
-        "lines": 89,
+        "commits": 1,
+        "lines": 7,
         "path": "src/pcraft/domains/image/subdomains/sprite/identity_subgate.py"
       },
       {
@@ -842,23 +786,13 @@
         "path": "src/pcraft/domains/image/subdomains/sprite/poses/two-hand-weapon.openpose.png"
       },
       {
-        "commits": 1,
-        "lines": 11,
-        "path": "src/pcraft/domains/image/subdomains/sprite/thresholds/sprite.calibration.json"
-      },
-      {
-        "commits": 1,
-        "lines": 0,
-        "path": "src/pcraft/domains/image/verifier/__init__.py"
-      },
-      {
         "commits": 2,
         "lines": 215,
         "path": "src/pcraft/domains/image/verifier/dsg_expand.py"
       },
       {
-        "commits": 6,
-        "lines": 302,
+        "commits": 5,
+        "lines": 259,
         "path": "src/pcraft/domains/image/verifier/dsg_verifier.py"
       },
       {
@@ -872,23 +806,23 @@
         "path": "src/pcraft/domains/image/verifier/region.py"
       },
       {
-        "commits": 3,
-        "lines": 97,
+        "commits": 2,
+        "lines": 55,
         "path": "src/pcraft/domains/image/verifier/siglip2_screen.py"
       },
       {
-        "commits": 3,
-        "lines": 107,
+        "commits": 2,
+        "lines": 67,
         "path": "src/pcraft/domains/image/verifier/vqascore_verifier.py"
       },
       {
-        "commits": 22,
-        "lines": 546,
+        "commits": 21,
+        "lines": 442,
         "path": "src/pcraft/errors.py"
       },
       {
-        "commits": 6,
-        "lines": 222,
+        "commits": 5,
+        "lines": 205,
         "path": "src/pcraft/gate_report.py"
       },
       {
@@ -897,24 +831,14 @@
         "path": "src/pcraft/py.typed"
       },
       {
-        "commits": 10,
-        "lines": 360,
+        "commits": 9,
+        "lines": 300,
         "path": "src/pcraft/sample.py"
       },
       {
-        "commits": 5,
-        "lines": 153,
+        "commits": 4,
+        "lines": 57,
         "path": "src/pcraft/testing.py"
-      },
-      {
-        "commits": 1,
-        "lines": 0,
-        "path": "tests/__init__.py"
-      },
-      {
-        "commits": 1,
-        "lines": 11,
-        "path": "tests/conftest.py"
       },
       {
         "commits": 2,
@@ -947,33 +871,28 @@
         "path": "tests/test_amend_loop.py"
       },
       {
-        "commits": 1,
-        "lines": 28,
-        "path": "tests/test_compensators.py"
-      },
-      {
-        "commits": 8,
-        "lines": 299,
+        "commits": 7,
+        "lines": 255,
         "path": "tests/test_compile_questions.py"
       },
       {
-        "commits": 5,
-        "lines": 606,
+        "commits": 4,
+        "lines": 527,
         "path": "tests/test_contract_loader.py"
       },
       {
-        "commits": 6,
-        "lines": 71,
+        "commits": 5,
+        "lines": 17,
         "path": "tests/test_core_is_gpu_free.py"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "tests/test_end_to_end_demo.py"
       },
       {
         "commits": 2,
         "lines": 24,
-        "path": "tests/test_end_to_end_demo.py"
-      },
-      {
-        "commits": 3,
-        "lines": 61,
         "path": "tests/test_family_guard.py"
       },
       {
@@ -1017,8 +936,8 @@
         "path": "tests/test_gate_exit.py"
       },
       {
-        "commits": 8,
-        "lines": 643,
+        "commits": 7,
+        "lines": 591,
         "path": "tests/test_gate_harness.py"
       },
       {
@@ -1027,8 +946,8 @@
         "path": "tests/test_identity_subgate.py"
       },
       {
-        "commits": 2,
-        "lines": 43,
+        "commits": 1,
+        "lines": 2,
         "path": "tests/test_image_plugin.py"
       },
       {
@@ -1037,8 +956,8 @@
         "path": "tests/test_negation_severity.py"
       },
       {
-        "commits": 2,
-        "lines": 66,
+        "commits": 1,
+        "lines": 29,
         "path": "tests/test_orchestrate_andon.py"
       },
       {
@@ -1052,8 +971,8 @@
         "path": "tests/test_predicate_fixtures.py"
       },
       {
-        "commits": 8,
-        "lines": 621,
+        "commits": 7,
+        "lines": 591,
         "path": "tests/test_receipt_replay.py"
       },
       {
@@ -1072,13 +991,13 @@
         "path": "tests/test_stability_surface_names_resolve.py"
       },
       {
-        "commits": 4,
-        "lines": 253,
+        "commits": 3,
+        "lines": 207,
         "path": "tests/test_synth_guards.py"
       },
       {
-        "commits": 5,
-        "lines": 777,
+        "commits": 4,
+        "lines": 751,
         "path": "tests/test_thresholds.py"
       },
       {
@@ -1107,9 +1026,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-05T18:19:27.446Z",
+  "generatedAt": "2026-12-08T15:13:16.586Z",
   "generatedFrom": {
-    "commit": "d7785caef6ccb5d8e1bc5d061120c0b8423fd1a5"
+    "commit": "5f210941798b123c947ddfa4e86fb4e18ffb60cf"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1172,9 +1091,9 @@
     {
       "a": "README.es.md",
       "b": "README.md",
-      "either": 23,
+      "either": 22,
       "shared": 15,
-      "strength": 0.652174
+      "strength": 0.681818
     },
     {
       "a": "README.es.md",
@@ -1235,9 +1154,9 @@
     {
       "a": "README.fr.md",
       "b": "README.md",
-      "either": 23,
+      "either": 22,
       "shared": 15,
-      "strength": 0.652174
+      "strength": 0.681818
     },
     {
       "a": "README.fr.md",
@@ -1291,9 +1210,9 @@
     {
       "a": "README.hi.md",
       "b": "README.md",
-      "either": 23,
+      "either": 22,
       "shared": 15,
-      "strength": 0.652174
+      "strength": 0.681818
     },
     {
       "a": "README.hi.md",
@@ -1340,9 +1259,9 @@
     {
       "a": "README.it.md",
       "b": "README.md",
-      "either": 23,
+      "either": 22,
       "shared": 15,
-      "strength": 0.652174
+      "strength": 0.681818
     },
     {
       "a": "README.it.md",
@@ -1382,9 +1301,9 @@
     {
       "a": "README.ja.md",
       "b": "README.md",
-      "either": 23,
+      "either": 22,
       "shared": 15,
-      "strength": 0.652174
+      "strength": 0.681818
     },
     {
       "a": "README.ja.md",
@@ -1424,37 +1343,37 @@
     {
       "a": "README.md",
       "b": "README.pt-BR.md",
-      "either": 23,
-      "shared": 15,
-      "strength": 0.652174
-    },
-    {
-      "a": "README.md",
-      "b": "README.pypi.md",
       "either": 22,
       "shared": 15,
       "strength": 0.681818
     },
     {
       "a": "README.md",
-      "b": "README.zh.md",
-      "either": 23,
+      "b": "README.pypi.md",
+      "either": 21,
       "shared": 15,
-      "strength": 0.652174
+      "strength": 0.714286
+    },
+    {
+      "a": "README.md",
+      "b": "README.zh.md",
+      "either": 22,
+      "shared": 15,
+      "strength": 0.681818
     },
     {
       "a": "README.md",
       "b": "npm/README.md",
-      "either": 22,
+      "either": 21,
       "shared": 14,
-      "strength": 0.636364
+      "strength": 0.666667
     },
     {
       "a": "README.md",
       "b": "site/src/content/docs/handbook/index.md",
-      "either": 22,
+      "either": 21,
       "shared": 14,
-      "strength": 0.636364
+      "strength": 0.666667
     },
     {
       "a": "README.pt-BR.md",
@@ -1532,6 +1451,13 @@
       "either": 7,
       "shared": 4,
       "strength": 0.571429
+    },
+    {
+      "a": "npm/package.json",
+      "b": "src/pcraft/__init__.py",
+      "either": 8,
+      "shared": 4,
+      "strength": 0.5
     },
     {
       "a": "site/src/content/docs/handbook/cli.md",
@@ -1731,7 +1657,7 @@
     }
   ],
   "parameters": {
-    "appliedChangesetLimit": 47.25,
+    "appliedChangesetLimit": 49,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -1740,16 +1666,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-01T06:01:11-05:00",
-    "inScopeFiles": 189,
+    "headDate": "2026-12-07T09:35:47-05:00",
+    "inScopeFiles": 196,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 85,
+    "qualifyingCommits": 86,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-04T11:01:11.000Z",
+    "since": "2026-06-10T14:35:47.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

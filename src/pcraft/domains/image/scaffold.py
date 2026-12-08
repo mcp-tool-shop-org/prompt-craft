@@ -238,7 +238,7 @@ def read_reference_sheet(path: str | Path) -> ReferenceSheet:
         )
     try:
         data = json.loads(sheet_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as err:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as err:
         raise PromptCraftError(
             "INPUT_SCAFFOLD_SHEET",
             f"could not read reference sheet {sheet_path}",
@@ -258,7 +258,14 @@ def read_reference_sheet(path: str | Path) -> ReferenceSheet:
     faction = _required_name(data, "faction", sheet_path)
     character = _required_name(data, "character", sheet_path)
     traits = tuple(_trait(raw, sheet_path) for raw in _required_list(data, "traits", sheet_path))
-    cues = tuple(str(c).strip() for c in (data.get("drift_cues") or []) if str(c).strip())
+    raw_cues = data.get("drift_cues")
+    if raw_cues is not None and not isinstance(raw_cues, list):
+        raise PromptCraftError(
+            "INPUT_SCAFFOLD_SHEET",
+            f"reference sheet {sheet_path} declares non-list 'drift_cues'",
+            hint="drift_cues must be a JSON list of strings when provided.",
+        )
+    cues = tuple(str(c).strip() for c in (raw_cues or []) if str(c).strip())
     return ReferenceSheet(
         root=root,
         faction=faction,
@@ -329,8 +336,17 @@ def _plate(root: Path, value, key: str) -> Path:
             hint="Identity is CONDITIONING, never tokens: both halves name a reference plate "
             "(the faction's costume, the character's face) and the contract binds them.",
         )
-    path = (root / str(value)).resolve()
-    if not path.is_file():
+    try:
+        path = (root / str(value)).resolve()
+        is_file = path.is_file()
+    except (OSError, ValueError) as err:
+        raise PromptCraftError(
+            "INPUT_SCAFFOLD_PLATE",
+            f"{key} '{value}' is not a valid path under {root}",
+            hint="Plate paths in the sheet are relative to the sheet itself and must be valid local file paths.",
+            cause=err,
+        ) from err
+    if not is_file:
         raise PromptCraftError(
             "INPUT_SCAFFOLD_PLATE",
             f"{key} '{value}' is not a readable file under {root}",

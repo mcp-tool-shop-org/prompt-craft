@@ -404,9 +404,9 @@ def main(argv: list[str] | None = None) -> int:
         # and mypy aborting on a numpy stub while still reading as configured. It was
         # closed while both tools were already clean on it, which is the only cheap
         # moment to close such a thing.
-        _run("lint", [py, "-m", "ruff", "check", "src", "tests", "verify.py"], env, ran)
+        _run("lint", [py, "-m", "ruff", "check", "src", "tests", "fuzz", "verify.py"], env, ran)
         _run("typecheck", [py, "-m", "mypy", "src", "verify.py"], env, ran)
-        pytest = [py, "-m", "pytest", "-q", f"--basetemp={scratch / 't'}"]
+        pytest = [py, "-m", "pytest", "-W", "error", "-q", f"--basetemp={scratch / 't'}"]
         # ci.yml sets COVERAGE_LEG to 'true' on the one cell whose reports go to
         # Codecov. There the suite also measures pcraft's coverage and writes JUnit
         # results, both at the root, for the workflow to hand on. Coverage is
@@ -449,6 +449,18 @@ def main(argv: list[str] | None = None) -> int:
         _run("wheel smoke venv",
              [py, "-m", "venv", "--system-site-packages", str(venv_dir)], smoke_env, ran)
         venv_py = str(_venv_python(venv_dir))
+        if Path(sys.prefix).resolve() != Path(sys.base_prefix).resolve():
+            import sysconfig
+
+            parent_site = Path(sysconfig.get_path("purelib")).resolve()
+            smoke_site = Path(
+                subprocess.check_output(
+                    [venv_py, "-c", "import sysconfig; print(sysconfig.get_path('purelib'))"],
+                    env=smoke_env,
+                    text=True,
+                ).strip()
+            )
+            (smoke_site / "_parent_venv.pth").write_text(f"{parent_site}\n", encoding="utf-8")
         # --ignore-installed and deliberately NOT --force-reinstall: the venv can see the
         # parent's site-packages, where this project is very often already installed
         # editable, and --force-reinstall would UNINSTALL it from there -- breaking the

@@ -272,6 +272,11 @@ def load_disposition(path: str | Path) -> Disposition:
             "IO_DISPOSITION_READ", f"could not read resolution {p}: {err.strerror or err}",
             cause=err,
         ) from err
+    except UnicodeDecodeError as err:
+        raise PromptCraftError(
+            "IO_DISPOSITION_READ", f"could not read resolution {p}: not valid UTF-8 ({err})",
+            cause=err,
+        ) from err
     except json.JSONDecodeError as err:
         raise PromptCraftError(
             "IO_DISPOSITION_READ", f"could not read resolution {p}: not valid JSON ({err})",

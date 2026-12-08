@@ -125,6 +125,10 @@ def _read_rows(path: str | Path, model: type[_Row], what: str) -> list[_Row]:
         raise PromptCraftError(
             "IO_HOLDOUT_READ", f"could not read {what} {p}: {err.strerror or err}", cause=err
         ) from err
+    except UnicodeDecodeError as err:
+        raise PromptCraftError(
+            "IO_HOLDOUT_READ", f"could not read {what} {p}: not valid UTF-8 ({err})", cause=err
+        ) from err
     rows: list[_Row] = []
     # The PHYSICAL line number, blanks included: it is the address the operator opens their
     # editor at. A count of non-blank rows would be a different number from the one their
