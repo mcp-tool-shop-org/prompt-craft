@@ -298,7 +298,7 @@
           "path": "RELEASING.md"
         },
         {
-          "hash": "b8fa99d55948eeb88a4cb7e76f4da26d5f87b343834681df8be95a816e53cd0e",
+          "hash": "5998eff18d452f083172a981daf0df6ba8154e6bbc13b0fc32fe352ad08ff33e",
           "path": "SECURITY.md"
         },
         {
@@ -320,6 +320,10 @@
         {
           "hash": "d1f76860ef4f26a13dc8937487d4d902d03d44db6773cb76451fd8d12fdbf265",
           "path": "grok.md"
+        },
+        {
+          "hash": "eb613f0e65c8c3b5217107654337b58bc307c5a14dc72777928c079c425f78f6",
+          "path": "osv-scanner.toml"
         },
         {
           "hash": "440012428e123d2e02d7b0a1f78db8264d333a460b7522c83edaf815ec85b20d",
@@ -7222,40 +7226,40 @@
             {
               "in": "_plate",
               "kind": "raise",
-              "line": 349
+              "line": 350
             },
             {
               "in": "_trait_defaults",
               "kind": "raise",
-              "line": 361
+              "line": 362
             },
             {
               "in": "_seed_atoms",
               "kind": "raise",
-              "line": 535
+              "line": 536
             },
             {
               "in": "_refuse_packaged_target",
               "kind": "raise",
-              "line": 604
+              "line": 605
             },
             {
               "in": "_refuse_existing",
               "kind": "raise",
-              "line": 618
+              "line": 619
             },
             {
               "in": "_refuse_unwired_identity",
               "kind": "raise",
-              "line": 639
+              "line": 640
             },
             {
               "in": "_prove_it_loads",
               "kind": "raise",
-              "line": 713
+              "line": 714
             }
           ],
-          "hash": "04e9cfc432707fce5368aaed335145cd4dee8653c09da97714c3739a2ac6dc58",
+          "hash": "cb01b2cd4a4ab9844d7a8f335f60ec738cb8552d0322722cbc9c8a73e952850b",
           "importOrder": [
             "src/pcraft/core/contract/loader.py",
             "src/pcraft/core/contract/schema.py",
@@ -7559,145 +7563,145 @@
             {
               "in": "score",
               "kind": "except",
-              "line": 98
+              "line": 105
             },
             {
               "in": "score",
               "kind": "raise",
-              "line": 99
+              "line": 106
             },
             {
               "in": "score",
               "kind": "except",
-              "line": 100
+              "line": 107
             },
             {
               "in": "score",
               "kind": "raise",
-              "line": 101
+              "line": 108
             },
             {
               "in": "_parse_hex",
               "kind": "except",
-              "line": 356
+              "line": 361
             },
             {
               "in": "_colours_or_refuse",
               "kind": "raise",
-              "line": 418
+              "line": 423
             },
             {
               "in": "_colours_or_refuse",
               "kind": "raise",
-              "line": 430
+              "line": 435
             },
             {
               "in": "load_rgb",
               "kind": "except",
-              "line": 489
+              "line": 494
             },
             {
               "in": "image_size",
               "kind": "except",
-              "line": 521
+              "line": 526
             },
             {
               "in": "image_size",
               "kind": "raise",
-              "line": 522
+              "line": 527
             },
             {
               "in": "_png_declared_size",
               "kind": "except",
-              "line": 540
+              "line": 545
             },
             {
               "in": "_bomb_refusal_pixels",
               "kind": "except",
-              "line": 579
+              "line": 584
             },
             {
               "in": "_decompressed_length",
               "kind": "except",
-              "line": 607
+              "line": 612
             },
             {
               "in": "_assert_png_not_short",
               "kind": "except",
-              "line": 699
+              "line": 704
             },
             {
               "in": "_assert_png_not_short",
               "kind": "raise",
-              "line": 706
+              "line": 711
             },
             {
               "in": "_load_png_filter0",
               "kind": "except",
-              "line": 712
+              "line": 717
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 713
+              "line": 718
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 719
+              "line": 725
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 733
+              "line": 739
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 743
+              "line": 750
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 748
+              "line": 755
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 754
+              "line": 761
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 764
+              "line": 771
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 766
+              "line": 777
             },
             {
               "in": "_load_png_filter0",
               "kind": "except",
-              "line": 773
-            },
-            {
-              "in": "_load_png_filter0",
-              "kind": "raise",
-              "line": 774
-            },
-            {
-              "in": "_load_png_filter0",
-              "kind": "raise",
               "line": 785
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 799
+              "line": 786
+            },
+            {
+              "in": "_load_png_filter0",
+              "kind": "raise",
+              "line": 798
+            },
+            {
+              "in": "_load_png_filter0",
+              "kind": "raise",
+              "line": 812
             }
           ],
-          "hash": "48764a39d2feccdb9aed8b0cdb64f6fd2d383ffa53d32ec939c6fe0c2adeb94a",
+          "hash": "13fa0c61adab2a2f67b88022484ebda02a48ece10152ad663d3934fd777c777f",
           "importOrder": [
             "src/pcraft/core/contract/compile_questions.py",
             "src/pcraft/errors.py",
@@ -11715,8 +11719,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "5f210941798b123c947ddfa4e86fb4e18ffb60cf",
-    "tracked": 191
+    "commit": "5ec8b8790bcc9851976a7f28a7091f004a372bd7",
+    "tracked": 192
   },
   "landings": [
     {

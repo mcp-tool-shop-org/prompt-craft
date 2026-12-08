@@ -1,0 +1,7 @@
+# Time-boxed OSV exceptions for optional extras with no upstream fix.
+# Core and [dev] installs carry zero known vulnerabilities.
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-2447"
+ignoreUntil = 2027-06-08
+reason = "Transitive dependency (diskcache<=5.6.3) of optional [synth] extra (dspy-ai) with no published upstream fix; never installed by core or [dev], and requires local write access to the cache directory on a local-only CLI."
