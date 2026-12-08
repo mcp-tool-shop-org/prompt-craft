@@ -1,21 +1,14 @@
 # prompt-craft: how it works
 
-Mapped at 2026-12-08 from commit 5f21094 by Atlas 1.28.0.
+Mapped at 2026-12-08 from commit 5ec8b87 by Atlas 1.28.0.
 
 ## What this is
 
 9 parts, mostly Python (115 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 6 doors; the busiest is release, which reaches 6 parts. It publishes to PyPI and @mcptoolshop/prompt-crafter to npm. It deploys a site to GitHub Pages. People run pcraft.
 
-## What changed since 2026-12-05 (d7785ca)
+## What changed since 2026-12-08 (5f21094)
 
-- fuzz now imports src.
-- tests now imports fuzz.
-- ci's pull request trigger now also names `fuzz/**` and `uv.lock`.
-- ci's push trigger now also names `fuzz/**` and `uv.lock`.
-- ci now also checks fuzz/.
-- And 2 more changes to doors.
-- fuzz is a new part, drawn from `fuzz/**`.
-- 7 files added and 15 changed content, across 5 parts.
+Nothing structural changed since 2026-12-08; 1 file added and 3 changed content.
 
 ## What comes in
 
@@ -61,17 +54,17 @@ release writes nothing this map can see.
 
 ## What tends to change together
 
-- **src/pcraft/core/receipt/asset_record.py** and **tests/test_receipt_replay.py** changed together in 6 of 7 commits, and the tests part imports the src part.
+- **src/pcraft/core/receipt/asset_record.py** and **tests/test_receipt_replay.py** changed together in 6 of 8 commits, and the tests part imports the src part.
 - **src/pcraft/core/gate/checkpoint.py** and **tests/test_feat_checkpoint.py** changed together in 5 of 7 commits, and the tests part imports the src part.
-- **tests/test_verify_legs.py** and **verify.py** changed together in 7 of 10 commits, and the tests part imports the repository root.
-- **src/pcraft/core/contract/loader.py** and **tests/test_amend_contract.py** changed together in 8 of 12 commits, and the tests part imports the src part.
 - **src/pcraft/core/gate/exit_contract.py** and **tests/test_gate_exit.py** changed together in 6 of 9 commits, and the tests part imports the src part.
+- **tests/test_verify_legs.py** and **verify.py** changed together in 7 of 11 commits, and the tests part imports the repository root.
+- **src/pcraft/core/contract/loader.py** and **tests/test_amend_contract.py** changed together in 8 of 13 commits, and the tests part imports the src part.
 
 1 file changed together with its own test, as expected.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
-Window: 180 days; a pair counts from 3 shared commits, since 12 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 13 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 
