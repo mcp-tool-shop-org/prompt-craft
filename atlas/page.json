@@ -9,18 +9,7 @@
     {
       "doors": 3,
       "importedBy": [
-        "src"
-      ],
-      "importedByTests": [
-        "tests"
-      ],
-      "kind": "part",
-      "name": "scripts",
-      "partLabel": "scripts"
-    },
-    {
-      "doors": 3,
-      "importedBy": [
+        "fuzz",
         "scripts"
       ],
       "importedByTests": [
@@ -29,6 +18,18 @@
       "kind": "part",
       "name": "src",
       "partLabel": "src"
+    },
+    {
+      "doors": 3,
+      "importedBy": [
+        "src"
+      ],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "scripts",
+      "partLabel": "scripts"
     },
     {
       "doors": 2,
@@ -41,6 +42,16 @@
         "root",
         "scripts"
       ]
+    },
+    {
+      "doors": 2,
+      "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "fuzz",
+      "partLabel": "fuzz"
     },
     {
       "doors": 2,
@@ -63,26 +74,76 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 7,
       "assigned": 0,
-      "changed": 2,
+      "changed": 15,
       "moved": 0,
-      "parts": 2,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "import-added",
+        "sentence": "fuzz now imports src.",
+        "subjects": [
+          "fuzz",
+          "src"
+        ]
+      },
+      {
+        "kind": "import-added",
+        "sentence": "tests now imports fuzz.",
+        "subjects": [
+          "tests",
+          "fuzz"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "ci's pull request trigger now also names `fuzz/**` and `uv.lock`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "ci's push trigger now also names `fuzz/**` and `uv.lock`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "ci now also checks fuzz/.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "fuzz/"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 2 more changes to doors.",
+        "subjects": []
+      },
+      {
+        "kind": "part",
+        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
+        "subjects": [
+          "fuzz"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; 2 files changed content.",
+        "sentence": "7 files added and 15 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "018f3c92b056198ae80d7b5d4b310a97919d955a",
-      "generatedAt": "2026-11-11T22:29:22.954Z"
+      "commit": "d7785caef6ccb5d8e1bc5d061120c0b8423fd1a5",
+      "generatedAt": "2026-12-05T18:19:27.446Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
@@ -167,15 +228,16 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 12 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "d7785caef6ccb5d8e1bc5d061120c0b8423fd1a5",
+  "commit": "5f210941798b123c947ddfa4e86fb4e18ffb60cf",
   "defaultBranch": "main",
-  "derived": "8 parts, mostly Python (112 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 5 doors; the busiest is release, which reaches 5 parts. It publishes to PyPI and @mcptoolshop/prompt-crafter to npm. It deploys a site to GitHub Pages. People run pcraft.",
+  "derived": "9 parts, mostly Python (115 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 6 doors; the busiest is release, which reaches 6 parts. It publishes to PyPI and @mcptoolshop/prompt-crafter to npm. It deploys a site to GitHub Pages. People run pcraft.",
   "doors": [
     {
       "checks": [
+        "fuzz/",
         "src/"
       ],
-      "checksCount": 1,
+      "checksCount": 2,
       "checksMore": 0,
       "file": ".github/workflows/release.yml",
       "held": [
@@ -196,6 +258,11 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 2
+        },
+        {
           "boundary": "npm",
           "depth": 0,
           "files": 1
@@ -213,7 +280,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 38
+          "files": 39
         },
         {
           "boundary": "scripts",
@@ -228,7 +295,8 @@
       "runsCount": 2,
       "runsMore": 0,
       "sends": [
-        "publishes to PyPI and @mcptoolshop/prompt-crafter to npm (on a run by hand, only with dry_run false)"
+        "uploads release-assets/* and files named at run time to the release",
+        "publishes to PyPI and @mcptoolshop/prompt-crafter to npm, and creates a GitHub release, (on a run by hand, only with dry_run false)"
       ],
       "stages": [],
       "triggers": [
@@ -238,9 +306,10 @@
     },
     {
       "checks": [
+        "fuzz/",
         "src/"
       ],
-      "checksCount": 1,
+      "checksCount": 2,
       "checksMore": 0,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
@@ -248,6 +317,11 @@
       "name": "ci",
       "pushes": false,
       "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 2
+        },
         {
           "boundary": "root",
           "depth": 0,
@@ -261,7 +335,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 38
+          "files": 39
         },
         {
           "boundary": "scripts",
@@ -280,8 +354,8 @@
       ],
       "stages": [],
       "triggers": [
-        "on a pull request touching 10 paths",
-        "on a push touching 10 paths",
+        "on a pull request touching 12 paths",
+        "on a push touching 12 paths",
         "or by hand"
       ]
     },
@@ -313,6 +387,29 @@
       "stages": [],
       "triggers": [
         "on a push to main touching 2 paths",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`41 10 * * 2`), Tuesday at 10:41 UTC",
         "or by hand"
       ]
     },
@@ -379,6 +476,11 @@
   "duplicatesNote": [],
   "edges": [
     {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "src"
+    },
+    {
       "from": "scripts",
       "fromTests": false,
       "to": "src"
@@ -387,6 +489,11 @@
       "from": "src",
       "fromTests": false,
       "to": "scripts"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "to": "fuzz"
     },
     {
       "from": "tests",
@@ -419,7 +526,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-05T18:19:27.446Z",
+  "generatedAt": "2026-12-08T15:13:16.586Z",
   "limits": [
     "8 imports could not be resolved: `src/pcraft/domains/image/scaffold.py` imports a path built at run time; `src/pcraft/domains/image/subdomains/sprite/calibrate.py` imports a path built at run time; `tests/test_amend_cli.py` imports a path built at run time; and 5 more.",
     "5 writes and 4 reads use paths built at run time and are not named here.",
@@ -432,6 +539,7 @@
   "partLabels": {
     ".github": ".github",
     "docs": "docs",
+    "fuzz": "fuzz",
     "npm": "npm",
     "root": "the repository root",
     "scripts": "scripts",
@@ -439,7 +547,7 @@
     "src": "src",
     "tests": "tests"
   },
-  "parts": 8,
+  "parts": 9,
   "readers": [],
   "repo": "mcp-tool-shop-org/prompt-craft",
   "sequences": [],
@@ -451,11 +559,11 @@
   "startReason": "This path follows pcraft (a command people run, from pyproject.toml) from its entry, since ci runs only tests, scripts that import no code here and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 38,
+  "testFiles": 39,
   "testedBy": {
     "npm": 1,
     "scripts": 9,
-    "src": 37
+    "src": 38
   },
   "testedByScript": [
     "npm"

@@ -9,16 +9,24 @@
       "externals": 0,
       "files": [
         {
-          "hash": "e325d0334500fcb983a585fce64bea5bd3745942b80c4adade1360efce7635cc",
+          "hash": "bbf9909a1bb4797b193ff7b70b2d93c29eaff593c2f0b1c9f6aa46e804e8da6c",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "fb00b2eac8188d14a58b727e13654b770599ecdf6ed8b8d08ccd4b6b77035755",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "10ef8fe0b052afa1855c605ff373db30a7cd47c047e7fa679cc8d35233e9becd",
+          "hash": "d19bbd8168ece7c872336286705b616f61c232817359ddaa3409c647d8b363c7",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "92a63f64957a6c057c654745c8000dbb4163d01497ef4f1916d9bcf145a60919",
+          "hash": "a1c94bd590579b0a5600bbea7cb871d8aafe097f1f522afa933c0798ac9c04b3",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "7631896cc60ecdd558796ac0ceec8907cba7c2495a7cc35f0294dd1b943177ec",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -52,6 +60,108 @@
       "origin": "authored",
       "role": "data",
       "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "8a88c28244dcab256cd4eb6601a1240881b1554d5e075a3ea6821ba80d24f272",
+          "noStatements": true,
+          "path": "fuzz/__init__.py"
+        },
+        {
+          "exports": [
+            "TestOneInput",
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "kind": "except",
+              "line": 31
+            },
+            {
+              "in": "_exercise_in_memory_models",
+              "kind": "except",
+              "line": 83
+            },
+            {
+              "in": "_exercise_in_memory_models",
+              "kind": "except",
+              "line": 88
+            },
+            {
+              "in": "_exercise_in_memory_models",
+              "kind": "except",
+              "line": 93
+            },
+            {
+              "in": "_exercise_disk_parsers",
+              "kind": "except",
+              "line": 112
+            },
+            {
+              "in": "_exercise_disk_parsers",
+              "kind": "except",
+              "line": 120
+            },
+            {
+              "in": "_exercise_cli_parser",
+              "kind": "except",
+              "line": 161
+            },
+            {
+              "in": "_exercise_cli_parser",
+              "kind": "raise",
+              "line": 167
+            },
+            {
+              "in": "main",
+              "kind": "raise",
+              "line": 182
+            },
+            {
+              "kind": "raise",
+              "line": 189
+            }
+          ],
+          "hash": "decac7519814f3d8e11a35e81ecb84dc34300b59aa6bbd49e0c729befb3c91d8",
+          "importsFiles": [
+            "src/pcraft/cli/__init__.py",
+            "src/pcraft/core/contract/compile_questions.py",
+            "src/pcraft/core/contract/hash.py",
+            "src/pcraft/core/contract/lint.py",
+            "src/pcraft/core/contract/loader.py",
+            "src/pcraft/core/contract/schema.py",
+            "src/pcraft/core/gate/holdout.py",
+            "src/pcraft/core/gate/thresholds.py",
+            "src/pcraft/core/optimize/artifact.py",
+            "src/pcraft/core/receipt/asset_record.py",
+            "src/pcraft/core/receipt/disposition.py",
+            "src/pcraft/domains/image/scaffold.py",
+            "src/pcraft/domains/image/verifier/__init__.py",
+            "src/pcraft/domains/image/verifier/palette_verifier.py",
+            "src/pcraft/errors.py"
+          ],
+          "path": "fuzz/fuzz_prompt_craft.py"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 1,
       "unresolvedSites": 0
     },
     {
@@ -132,6 +242,10 @@
           "path": "COMPENSATORS.md"
         },
         {
+          "hash": "b4473f1c1febaf92812f5c481884f5040c58cfc6ff42341e72d355091926c2df",
+          "path": "CONTRIBUTING.md"
+        },
+        {
           "hash": "e8570e7c755ae34cf6304d49c031bdb5177f643c098460bbbeaef648d659187c",
           "path": "CONTRIBUTORS.md"
         },
@@ -164,7 +278,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "de1ddfa0b1423fcd210c5a5c2bbc06a504fc9905a14e11e2d77c9fa72741fa22",
+          "hash": "5df3bcde735c19de09e7d03018ed27fcd97f0ca8b6500812a3b26e7fd82b93c9",
           "path": "README.md"
         },
         {
@@ -184,7 +298,7 @@
           "path": "RELEASING.md"
         },
         {
-          "hash": "9bed25a2b947f424235e782efd44b53cce7587933adf0014b3efe78133f77643",
+          "hash": "b8fa99d55948eeb88a4cb7e76f4da26d5f87b343834681df8be95a816e53cd0e",
           "path": "SECURITY.md"
         },
         {
@@ -208,8 +322,12 @@
           "path": "grok.md"
         },
         {
-          "hash": "43e9e3f89f0b6f8d9ec6f28eacd1789be4d91b4dbef88443dd29ec8996c30f71",
+          "hash": "440012428e123d2e02d7b0a1f78db8264d333a460b7522c83edaf815ec85b20d",
           "path": "pyproject.toml"
+        },
+        {
+          "hash": "16dd746a1537ab2c19642b6be951a18dd9ba5e9809f7eddecd1366a027a1cdc7",
+          "path": "uv.lock"
         },
         {
           "entry": "main",
@@ -265,10 +383,10 @@
             },
             {
               "kind": "raise",
-              "line": 498
+              "line": 510
             }
           ],
-          "hash": "4af0ba36bb8b25697083eb48f62e5d62f5a28d50f95b7cc1572d163a425db4dc",
+          "hash": "ec48cfa3e59c0692274c42405115a594a8a69b8919466bdd38fab7b49b95ef7b",
           "path": "verify.py",
           "sequences": []
         }
@@ -3544,7 +3662,7 @@
               "line": 538
             }
           ],
-          "hash": "503e6851785b1e009856c48d361082e3f9db1b856a8db731fe54b3b06cff019a",
+          "hash": "b0e34d3b74e0cb937c431573c8448217ecb1ba02a66b1e52c4f29caf53615d49",
           "importOrder": [
             "src/pcraft/errors.py",
             "src/pcraft/core/contract/compile_questions.py",
@@ -4269,35 +4387,45 @@
             {
               "in": "_read_rows",
               "kind": "except",
-              "line": 137
+              "line": 128
             },
             {
               "in": "_read_rows",
               "kind": "raise",
-              "line": 138
-            },
-            {
-              "in": "_read_rows",
-              "kind": "raise",
-              "line": 144
+              "line": 129
             },
             {
               "in": "_read_rows",
               "kind": "except",
-              "line": 151
+              "line": 141
             },
             {
               "in": "_read_rows",
               "kind": "raise",
-              "line": 152
+              "line": 142
             },
             {
               "in": "_read_rows",
               "kind": "raise",
-              "line": 158
+              "line": 148
+            },
+            {
+              "in": "_read_rows",
+              "kind": "except",
+              "line": 155
+            },
+            {
+              "in": "_read_rows",
+              "kind": "raise",
+              "line": 156
+            },
+            {
+              "in": "_read_rows",
+              "kind": "raise",
+              "line": 162
             }
           ],
-          "hash": "82e43a4f9d1237fa5def2bbb7ac9ef929303ac1fa18fb4efce57a0f1c404c2c8",
+          "hash": "521494346e9546c0bb715765ceecd960dbd6e21927080a6dd27cb349e34b750c",
           "importOrder": [
             "src/pcraft/errors.py",
             "src/pcraft/core/contract/compile_questions.py",
@@ -4777,6 +4905,11 @@
             {
               "in": "load_thresholds",
               "kind": "raise",
+              "line": 166
+            },
+            {
+              "in": "load_thresholds",
+              "kind": "except",
               "line": 169
             },
             {
@@ -4787,20 +4920,25 @@
             {
               "in": "load_thresholds",
               "kind": "raise",
-              "line": 182
+              "line": 177
+            },
+            {
+              "in": "load_thresholds",
+              "kind": "raise",
+              "line": 186
             },
             {
               "in": "_read_v1",
               "kind": "except",
-              "line": 193
+              "line": 197
             },
             {
               "in": "_read_v1",
               "kind": "raise",
-              "line": 194
+              "line": 198
             }
           ],
-          "hash": "68b8dbb41e9f9d4854d1694350864bd03459ec51f552cf4b1f3adc53519b49f4",
+          "hash": "ddc279e64ec3bdd1536e63284757e3a503a16ce4bbcc8d27bd8656f10749dfc2",
           "importsFiles": [
             "src/pcraft/core/contract/compile_questions.py",
             "src/pcraft/errors.py"
@@ -4818,7 +4956,7 @@
                 },
                 {
                   "branch": "not isinstance(data, dict)",
-                  "line": 173,
+                  "line": 177,
                   "name": "PromptCraftError",
                   "target": {
                     "file": "src/pcraft/errors.py"
@@ -4826,7 +4964,7 @@
                 },
                 {
                   "branch": "schema_id not in _SUPPORTED_THRESHOLD_SCHEMAS",
-                  "line": 182,
+                  "line": 186,
                   "name": "PromptCraftError",
                   "target": {
                     "file": "src/pcraft/errors.py"
@@ -4841,13 +4979,13 @@
             {
               "calls": [
                 {
-                  "line": 244,
+                  "line": 248,
                   "name": "errors",
                   "target": null,
                   "via": "_describe"
                 },
                 {
-                  "line": 194,
+                  "line": 198,
                   "name": "PromptCraftError",
                   "target": {
                     "file": "src/pcraft/errors.py"
@@ -4862,7 +5000,7 @@
             {
               "calls": [
                 {
-                  "line": 244,
+                  "line": 248,
                   "name": "errors",
                   "target": null
                 }
@@ -5694,7 +5832,7 @@
               "line": 63
             }
           ],
-          "hash": "7e0be8a5c4f59e88e9354856e6bb8e795d2ad53e17d84dff1dc0f5ef3c16960d",
+          "hash": "a76e80b7d5bbfcdd2835fd593d4ab7a1dc06bb09f52658a7d42709be907044f4",
           "importOrder": [
             "src/pcraft/errors.py",
             "src/pcraft/core/contract/loader.py"
@@ -6040,46 +6178,56 @@
             },
             {
               "in": "load",
+              "kind": "except",
+              "line": 183
+            },
+            {
+              "in": "load",
               "kind": "raise",
               "line": 184
             },
             {
               "in": "load",
               "kind": "raise",
-              "line": 194
+              "line": 188
+            },
+            {
+              "in": "load",
+              "kind": "raise",
+              "line": 198
             },
             {
               "in": "_read_v1",
               "kind": "except",
-              "line": 205
+              "line": 209
             },
             {
               "in": "_read_v1",
               "kind": "raise",
-              "line": 206
+              "line": 210
             },
             {
               "in": "replay",
               "kind": "raise",
-              "line": 257
+              "line": 261
             },
             {
               "in": "replay",
               "kind": "raise",
-              "line": 276
+              "line": 280
             },
             {
               "in": "replay",
               "kind": "raise",
-              "line": 296
+              "line": 300
             },
             {
               "in": "replay",
               "kind": "raise",
-              "line": 309
+              "line": 313
             }
           ],
-          "hash": "739e6e9aec0aa3e8a54fa15aedbf5ff9d6b040cc6ff1cf12da4cb227f8343a26",
+          "hash": "2f91eaa68444da8673e6880e9b6653d8204164baa39f8f58b7be0d84b8ede271",
           "importsFiles": [
             "src/pcraft/core/contract/compile_questions.py",
             "src/pcraft/core/contract/hash.py",
@@ -6123,7 +6271,7 @@
                 },
                 {
                   "branch": "not isinstance(data, dict)",
-                  "line": 184,
+                  "line": 188,
                   "name": "PromptCraftError",
                   "target": {
                     "file": "src/pcraft/errors.py"
@@ -6131,7 +6279,7 @@
                 },
                 {
                   "branch": "version not in _SUPPORTED_RECORD_SCHEMAS",
-                  "line": 194,
+                  "line": 198,
                   "name": "PromptCraftError",
                   "target": {
                     "file": "src/pcraft/errors.py"
@@ -6146,7 +6294,7 @@
             {
               "calls": [
                 {
-                  "line": 206,
+                  "line": 210,
                   "name": "PromptCraftError",
                   "target": {
                     "file": "src/pcraft/errors.py"
@@ -6162,27 +6310,27 @@
               "calls": [
                 {
                   "branch": "thresholds_version is not None and thresholds_version != re…",
-                  "line": 257,
+                  "line": 261,
                   "name": "PromptCraftError",
                   "target": {
                     "file": "src/pcraft/errors.py"
                   }
                 },
                 {
-                  "line": 270,
+                  "line": 274,
                   "name": "fingerprint",
                   "target": null
                 },
                 {
                   "branch": "live != record.thresholds_fingerprint",
-                  "line": 276,
+                  "line": 280,
                   "name": "PromptCraftError",
                   "target": {
                     "file": "src/pcraft/errors.py"
                   }
                 },
                 {
-                  "line": 288,
+                  "line": 292,
                   "name": "contract_hash",
                   "target": {
                     "file": "src/pcraft/core/contract/hash.py"
@@ -6190,14 +6338,14 @@
                 },
                 {
                   "branch": "live_hash != record.contract_hash",
-                  "line": 296,
+                  "line": 300,
                   "name": "PromptCraftError",
                   "target": {
                     "file": "src/pcraft/errors.py"
                   }
                 },
                 {
-                  "line": 304,
+                  "line": 308,
                   "name": "compile_questions",
                   "target": {
                     "file": "src/pcraft/core/contract/compile_questions.py"
@@ -6205,7 +6353,7 @@
                 },
                 {
                   "branch": "rebuilt.model_dump() != record.question_dag.model_dump()",
-                  "line": 309,
+                  "line": 313,
                   "name": "PromptCraftError",
                   "target": {
                     "file": "src/pcraft/errors.py"
@@ -6288,26 +6436,36 @@
             },
             {
               "in": "load_disposition",
+              "kind": "except",
+              "line": 280
+            },
+            {
+              "in": "load_disposition",
               "kind": "raise",
               "line": 281
             },
             {
               "in": "load_disposition",
               "kind": "raise",
-              "line": 287
-            },
-            {
-              "in": "load_disposition",
-              "kind": "except",
-              "line": 294
+              "line": 286
             },
             {
               "in": "load_disposition",
               "kind": "raise",
-              "line": 295
+              "line": 292
+            },
+            {
+              "in": "load_disposition",
+              "kind": "except",
+              "line": 299
+            },
+            {
+              "in": "load_disposition",
+              "kind": "raise",
+              "line": 300
             }
           ],
-          "hash": "a771fd5914389de1074cc9a9d0e7f5b9db7cc6b36e8d7109cb1352ac3c88188a",
+          "hash": "4114e3e304e6da3107a87240a7331a9dd7c16d6bda4f15586d6a0f78b437d4a0",
           "importsFiles": [
             "src/pcraft/core/loop/compensators.py",
             "src/pcraft/core/receipt/asset_record.py",
@@ -6372,7 +6530,7 @@
                 },
                 {
                   "branch": "not isinstance(data, dict)",
-                  "line": 281,
+                  "line": 286,
                   "name": "PromptCraftError",
                   "target": {
                     "file": "src/pcraft/errors.py"
@@ -6380,14 +6538,14 @@
                 },
                 {
                   "branch": "version not in _SUPPORTED_DISPOSITION_SCHEMAS",
-                  "line": 287,
+                  "line": 292,
                   "name": "PromptCraftError",
                   "target": {
                     "file": "src/pcraft/errors.py"
                   }
                 },
                 {
-                  "line": 295,
+                  "line": 300,
                   "name": "PromptCraftError",
                   "target": {
                     "file": "src/pcraft/errors.py"
@@ -6411,7 +6569,7 @@
                 },
                 {
                   "branch": "not isinstance(data, dict)",
-                  "line": 281,
+                  "line": 286,
                   "name": "PromptCraftError",
                   "target": {
                     "file": "src/pcraft/errors.py"
@@ -6420,7 +6578,7 @@
                 },
                 {
                   "branch": "version not in _SUPPORTED_DISPOSITION_SCHEMAS",
-                  "line": 287,
+                  "line": 292,
                   "name": "PromptCraftError",
                   "target": {
                     "file": "src/pcraft/errors.py"
@@ -6428,7 +6586,7 @@
                   "via": "load_disposition"
                 },
                 {
-                  "line": 295,
+                  "line": 300,
                   "name": "PromptCraftError",
                   "target": {
                     "file": "src/pcraft/errors.py"
@@ -7022,19 +7180,19 @@
               "line": 250
             },
             {
+              "in": "read_reference_sheet",
+              "kind": "raise",
+              "line": 263
+            },
+            {
               "in": "_required_name",
               "kind": "raise",
-              "line": 277
+              "line": 284
             },
             {
               "in": "_required_list",
               "kind": "raise",
-              "line": 289
-            },
-            {
-              "in": "_trait",
-              "kind": "raise",
-              "line": 300
+              "line": 296
             },
             {
               "in": "_trait",
@@ -7042,47 +7200,62 @@
               "line": 307
             },
             {
-              "in": "_plate",
+              "in": "_trait",
               "kind": "raise",
-              "line": 326
+              "line": 314
             },
             {
               "in": "_plate",
               "kind": "raise",
-              "line": 334
+              "line": 333
+            },
+            {
+              "in": "_plate",
+              "kind": "except",
+              "line": 342
+            },
+            {
+              "in": "_plate",
+              "kind": "raise",
+              "line": 343
+            },
+            {
+              "in": "_plate",
+              "kind": "raise",
+              "line": 349
             },
             {
               "in": "_trait_defaults",
               "kind": "raise",
-              "line": 346
+              "line": 361
             },
             {
               "in": "_seed_atoms",
               "kind": "raise",
-              "line": 520
+              "line": 535
             },
             {
               "in": "_refuse_packaged_target",
               "kind": "raise",
-              "line": 589
+              "line": 604
             },
             {
               "in": "_refuse_existing",
               "kind": "raise",
-              "line": 603
+              "line": 618
             },
             {
               "in": "_refuse_unwired_identity",
               "kind": "raise",
-              "line": 624
+              "line": 639
             },
             {
               "in": "_prove_it_loads",
               "kind": "raise",
-              "line": 698
+              "line": 713
             }
           ],
-          "hash": "0adb1d90ba03071901f48846a60f630ccca3d5ed1e353320b1d5d2d1a7f7ab7b",
+          "hash": "04e9cfc432707fce5368aaed335145cd4dee8653c09da97714c3739a2ac6dc58",
           "importOrder": [
             "src/pcraft/core/contract/loader.py",
             "src/pcraft/core/contract/schema.py",
@@ -7460,41 +7633,71 @@
             },
             {
               "in": "_load_png_filter0",
-              "kind": "raise",
+              "kind": "except",
               "line": 712
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 731
+              "line": 713
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 736
+              "line": 719
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 742
+              "line": 733
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 752
+              "line": 743
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 761
+              "line": 748
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 775
+              "line": 754
+            },
+            {
+              "in": "_load_png_filter0",
+              "kind": "raise",
+              "line": 764
+            },
+            {
+              "in": "_load_png_filter0",
+              "kind": "raise",
+              "line": 766
+            },
+            {
+              "in": "_load_png_filter0",
+              "kind": "except",
+              "line": 773
+            },
+            {
+              "in": "_load_png_filter0",
+              "kind": "raise",
+              "line": 774
+            },
+            {
+              "in": "_load_png_filter0",
+              "kind": "raise",
+              "line": 785
+            },
+            {
+              "in": "_load_png_filter0",
+              "kind": "raise",
+              "line": 799
             }
           ],
-          "hash": "d2eb8a6e62923070f4f23a463b5fe84c5090cd84547badeff36c3eb6e010bd2b",
+          "hash": "48764a39d2feccdb9aed8b0cdb64f6fd2d383ffa53d32ec939c6fe0c2adeb94a",
           "importOrder": [
             "src/pcraft/core/contract/compile_questions.py",
             "src/pcraft/errors.py",
@@ -8317,7 +8520,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 37,
+      "testedBy": 38,
       "unresolvedNamed": [
         {
           "path": "src/pcraft/domains/image/scaffold.py",
@@ -9668,6 +9871,29 @@
         },
         {
           "exports": [
+            "test_fuzz_corpus_deterministic_random_bytes",
+            "test_fuzz_corpus_seeds",
+            "test_fuzz_regression_guards"
+          ],
+          "hash": "a796fcbf333a74ed95003503b5c739bc637e1a4142f5881a8d8b90b6247a80cb",
+          "importsFiles": [
+            "fuzz/fuzz_prompt_craft.py",
+            "src/pcraft/core/contract/loader.py",
+            "src/pcraft/core/gate/holdout.py",
+            "src/pcraft/core/gate/thresholds.py",
+            "src/pcraft/core/optimize/artifact.py",
+            "src/pcraft/core/receipt/asset_record.py",
+            "src/pcraft/core/receipt/disposition.py",
+            "src/pcraft/domains/image/scaffold.py",
+            "src/pcraft/domains/image/verifier/palette_verifier.py",
+            "src/pcraft/errors.py"
+          ],
+          "path": "tests/test_fuzz_corpus.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
             "test_a_clean_pass_has_no_error",
             "test_a_contract_with_no_required_atom_is_not_reported_as_a_missing_verifier",
             "test_a_contract_with_required_atoms_that_never_scored_is_still_gate_unavailable",
@@ -10443,7 +10669,7 @@
   ],
   "doors": [
     {
-      "checksCount": 2,
+      "checksCount": 3,
       "commands": [
         {
           "dir": "",
@@ -10457,33 +10683,41 @@
           "dir": "",
           "job": "verify",
           "programs": [
-            "python"
+            "uv"
           ],
-          "step": "install (editable, dev extra)"
+          "step": "Install pinned dependencies (uv)"
         },
         {
           "dir": "",
           "job": "verify",
           "programs": [
-            "python"
+            "uv"
           ],
-          "step": "verify"
+          "step": "Lint (ruff)"
         },
         {
           "dir": "",
           "job": "verify",
           "programs": [
-            "python"
+            "uv"
           ],
-          "step": "install pip-audit"
+          "step": "Verify (lint, typecheck, pytest -W error, -O, build, wheel smoke)"
         },
         {
           "dir": "",
           "job": "verify",
           "programs": [
-            "python"
+            "uv"
           ],
-          "step": "dependency audit"
+          "step": "Dependency audit (Python OSV)"
+        },
+        {
+          "dir": "site",
+          "job": "verify",
+          "programs": [
+            "npm"
+          ],
+          "step": "Dependency audit (site npm)"
         }
       ],
       "elsewhere": [],
@@ -10508,26 +10742,11 @@
             {
               "ranges": [
                 {
-                  "from": "3.11",
-                  "range": ">=3.11.0 <3.12.0-0"
-                },
-                {
-                  "from": "3.13",
-                  "range": ">=3.13.0 <3.14.0-0"
-                }
-              ],
-              "step": "1",
-              "uses": "actions/setup-python",
-              "version": "${{ matrix.python-version }}"
-            },
-            {
-              "ranges": [
-                {
                   "from": "22",
                   "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
-              "step": "Set up Node for Atlas",
+              "step": "Set up Node for Atlas and site audit",
               "uses": "actions/setup-node",
               "version": "22"
             }
@@ -10560,6 +10779,11 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 2
+        },
+        {
           "boundary": "root",
           "depth": 0,
           "files": 1
@@ -10572,7 +10796,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 38
+          "files": 39
         },
         {
           "boundary": "scripts",
@@ -10589,9 +10813,14 @@
         {
           "directory": true,
           "job": "verify",
+          "path": "fuzz/",
+          "runKind": "checks"
+        },
+        {
+          "directory": true,
+          "job": "verify",
           "path": "src/",
-          "runKind": "checks",
-          "via": "verify.py"
+          "runKind": "checks"
         },
         {
           "directory": true,
@@ -10604,8 +10833,7 @@
           "directory": true,
           "job": "verify",
           "path": "tests/",
-          "runKind": "executes",
-          "via": "verify.py"
+          "runKind": "executes"
         },
         {
           "job": "verify",
@@ -10613,7 +10841,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 4,
+      "runsCount": 5,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -10629,10 +10857,10 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 38,
+          "files": 39,
           "job": "verify",
           "runner": "pytest",
-          "step": "verify",
+          "step": "Verify (lint, typecheck, pytest -W error, -O, build, wheel smoke)",
           "through": [
             "verify.py"
           ]
@@ -10645,12 +10873,14 @@
             ".github/workflows/**",
             "atlas/**",
             "codecov.yml",
+            "fuzz/**",
             "pyproject.toml",
             "site/astro.config.mjs",
             "site/package-lock.json",
             "site/package.json",
             "src/**",
             "tests/**",
+            "uv.lock",
             "verify.py"
           ]
         },
@@ -10660,12 +10890,14 @@
             ".github/workflows/**",
             "atlas/**",
             "codecov.yml",
+            "fuzz/**",
             "pyproject.toml",
             "site/astro.config.mjs",
             "site/package-lock.json",
             "site/package.json",
             "src/**",
             "tests/**",
+            "uv.lock",
             "verify.py"
           ]
         },
@@ -10673,12 +10905,32 @@
           "event": "workflow_dispatch"
         }
       ],
+      "unresolvedChecks": [
+        {
+          "job": "verify",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Install pinned dependencies (uv)",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        },
+        {
+          "job": "verify",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Verify (lint, typecheck, pytest -W error, -O, build, wheel smoke)",
+          "tool": "python pytest",
+          "why": "no setup-python step before it"
+        }
+      ],
       "uses": [
         "actions/checkout",
         "actions/download-artifact",
         "actions/setup-node",
-        "actions/setup-python",
         "actions/upload-artifact",
+        "astral-sh/setup-uv",
         "codecov/codecov-action"
       ],
       "usesWorkflowToken": false
@@ -10826,21 +11078,21 @@
       "usesWorkflowToken": false
     },
     {
-      "checksCount": 2,
+      "checksCount": 3,
       "commands": [
         {
           "dir": "",
           "job": "verify",
           "programs": [
-            "python"
+            "uv"
           ],
-          "step": "Install"
+          "step": "Install pinned dependencies (uv)"
         },
         {
           "dir": "",
           "job": "verify",
           "programs": [
-            "python"
+            "uv"
           ],
           "step": "Verify"
         },
@@ -10848,7 +11100,7 @@
           "dir": "",
           "job": "verify",
           "programs": [
-            "python"
+            "uv"
           ],
           "step": "Build"
         },
@@ -10856,7 +11108,7 @@
           "dir": "",
           "job": "verify",
           "programs": [
-            "python"
+            "uv"
           ],
           "step": "Check metadata"
         },
@@ -10866,7 +11118,7 @@
           "programs": [
             "echo",
             "node",
-            "python"
+            "uv"
           ],
           "step": "The version in the tag must equal the version in the package"
         },
@@ -10880,11 +11132,32 @@
         },
         {
           "dir": "",
-          "job": "npm",
+          "job": "stage-draft",
           "programs": [
-            "npm"
+            "cat",
+            "popd",
+            "pushd",
+            "sha256sum"
           ],
-          "step": "Upgrade npm for OIDC"
+          "step": "Generate SHA-256 checksums"
+        },
+        {
+          "dir": "",
+          "job": "stage-draft",
+          "programs": [
+            "cosign"
+          ],
+          "step": "Sign release artifacts (.sigstore.json)"
+        },
+        {
+          "dir": "",
+          "job": "stage-draft",
+          "programs": [
+            "1",
+            "echo",
+            "gh"
+          ],
+          "step": "Stage signed assets onto draft GitHub Release"
         },
         {
           "dir": "npm",
@@ -10904,6 +11177,14 @@
             "npm"
           ],
           "step": "Publish"
+        },
+        {
+          "dir": "",
+          "job": "publish-release",
+          "programs": [
+            "gh"
+          ],
+          "step": "Seal immutable GitHub Release"
         }
       ],
       "elsewhere": [],
@@ -10912,13 +11193,16 @@
         {
           "jobs": [
             "npm",
-            "pypi"
+            "publish-release",
+            "pypi",
+            "stage-draft"
           ],
           "pushes": false,
           "sends": [
             "publishesTo:npm",
             "publishesTo:pypi",
-            "packages:{\"dir\":\"npm\",\"name\":\"@mcptoolshop/prompt-crafter\",\"registry\":\"npm\"}"
+            "packages:{\"dir\":\"npm\",\"name\":\"@mcptoolshop/prompt-crafter\",\"registry\":\"npm\"}",
+            "releases"
           ],
           "stages": [],
           "when": {
@@ -10943,18 +11227,21 @@
                 "os": "linux"
               }
             }
-          ],
-          "setup": [
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "stage-draft",
+          "runsOn": [
             {
-              "ranges": [
-                {
-                  "from": "3.13",
-                  "range": ">=3.13.0 <3.14.0-0"
-                }
+              "labels": [
+                "ubuntu-latest"
               ],
-              "step": "1",
-              "uses": "actions/setup-python",
-              "version": "3.13"
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
             }
           ]
         },
@@ -10999,13 +11286,29 @@
             {
               "ranges": [
                 {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
                 }
               ],
               "step": "1",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "24"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "publish-release",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
             }
           ]
         }
@@ -11027,11 +11330,19 @@
       ],
       "name": "release",
       "permissions": [
+        "actions:read",
+        "attestations:write",
         "contents:read",
+        "contents:write",
         "id-token:write"
       ],
       "pushes": false,
       "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 2
+        },
         {
           "boundary": "npm",
           "depth": 0,
@@ -11050,7 +11361,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 38
+          "files": 39
         },
         {
           "boundary": "scripts",
@@ -11064,6 +11375,13 @@
       ],
       "readers": [],
       "runs": [
+        {
+          "directory": true,
+          "job": "verify",
+          "path": "fuzz/",
+          "runKind": "checks",
+          "via": "verify.py"
+        },
         {
           "job": "npm",
           "path": "npm/bin/pcraft.mjs",
@@ -11101,9 +11419,13 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 5,
+      "runsCount": 6,
       "secrets": [],
       "sends": {
+        "assets": [
+          "file:release-assets/*",
+          "files"
+        ],
         "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
@@ -11117,7 +11439,7 @@
       "tests": [
         {
           "config": "pyproject.toml",
-          "files": 38,
+          "files": 39,
           "job": "verify",
           "runner": "pytest",
           "step": "Verify",
@@ -11145,13 +11467,104 @@
           "event": "workflow_dispatch"
         }
       ],
+      "unresolvedChecks": [
+        {
+          "job": "verify",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Install pinned dependencies (uv)",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        },
+        {
+          "job": "verify",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.11",
+          "rule": "D1-python",
+          "step": "Verify",
+          "tool": "python pytest",
+          "why": "no setup-python step before it"
+        }
+      ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
         "actions/download-artifact",
         "actions/setup-node",
-        "actions/setup-python",
         "actions/upload-artifact",
-        "pypa/gh-action-pypi-publish"
+        "astral-sh/setup-uv",
+        "pypa/gh-action-pypi-publish",
+        "sigstore/cosign-installer"
+      ],
+      "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "41 10 * * 2",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
       ],
       "usesWorkflowToken": false
     },
@@ -11251,6 +11664,11 @@
   ],
   "edges": [
     {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "src"
+    },
+    {
       "from": "root",
       "kind": "spawns",
       "to": "tests"
@@ -11274,6 +11692,12 @@
       "from": "tests",
       "fromTests": true,
       "kind": "file",
+      "to": "fuzz"
+    },
+    {
+      "from": "tests",
+      "fromTests": true,
+      "kind": "file",
       "to": "root"
     },
     {
@@ -11291,8 +11715,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "d7785caef6ccb5d8e1bc5d061120c0b8423fd1a5",
-    "tracked": 184
+    "commit": "5f210941798b123c947ddfa4e86fb4e18ffb60cf",
+    "tracked": 191
   },
   "landings": [
     {
@@ -11726,7 +12150,7 @@
       "path": "site/package.json",
       "private": true,
       "role": "installed",
-      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "roleFrom": "door ci, job verify, step Dependency audit (site npm): npm ci in site",
       "version": "0.0.1"
     }
   ],
@@ -11799,6 +12223,6 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 38,
+  "testFiles": 39,
   "unassigned": []
 }

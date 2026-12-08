@@ -176,6 +176,10 @@ def load(path: str | Path) -> AssetRecord:
         raise PromptCraftError(
             "IO_RECORD_READ", f"could not read record {p}: {err.strerror or err}", cause=err
         ) from err
+    except UnicodeDecodeError as err:
+        raise PromptCraftError(
+            "IO_RECORD_READ", f"could not read record {p}: not valid UTF-8 ({err})", cause=err
+        ) from err
     except json.JSONDecodeError as err:
         raise PromptCraftError(
             "IO_RECORD_READ", f"could not read record {p}: not valid JSON ({err})", cause=err

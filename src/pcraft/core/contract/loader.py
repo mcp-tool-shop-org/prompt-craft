@@ -92,7 +92,7 @@ class ContractStore:
 def _read_contract(path: Path) -> Contract:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as err:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as err:
         raise PromptCraftError("IO_CONTRACT_READ", f"could not read contract {path}", cause=err) from err
     declared = data.get("$schema") if isinstance(data, dict) else None
     if declared is not None and declared not in SUPPORTED_CONTRACT_SCHEMAS:
