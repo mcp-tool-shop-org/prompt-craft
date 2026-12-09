@@ -1,14 +1,14 @@
 # prompt-craft: how it works
 
-Mapped at 2026-12-08 from commit 5ec8b87 by Atlas 1.28.0.
+Mapped at 2026-12-09 from commit c3a42d5 by Atlas 1.28.0.
 
 ## What this is
 
 9 parts, mostly Python (115 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 6 doors; the busiest is release, which reaches 6 parts. It publishes to PyPI and @mcptoolshop/prompt-crafter to npm. It deploys a site to GitHub Pages. People run pcraft.
 
-## What changed since 2026-12-08 (5f21094)
+## What changed since 2026-12-08 (5ec8b87)
 
-Nothing structural changed since 2026-12-08; 1 file added and 3 changed content.
+Nothing structural changed since 2026-12-08; 7 files changed content.
 
 ## What comes in
 

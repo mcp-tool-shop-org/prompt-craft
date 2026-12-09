@@ -74,24 +74,24 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 0,
       "assigned": 0,
-      "changed": 3,
+      "changed": 7,
       "moved": 0,
-      "parts": 2,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-08; 1 file added and 3 changed content.",
+        "sentence": "Nothing structural changed since 2026-12-08; 7 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "5f210941798b123c947ddfa4e86fb4e18ffb60cf",
-      "generatedAt": "2026-12-08T15:13:16.586Z"
+      "commit": "5ec8b8790bcc9851976a7f28a7091f004a372bd7",
+      "generatedAt": "2026-12-08T15:21:24.864Z"
     },
     "unchanged": true
   },
@@ -178,7 +178,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 13 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "5ec8b8790bcc9851976a7f28a7091f004a372bd7",
+  "commit": "c3a42d579d502f26cd007639b4ad36cb43e614b7",
   "defaultBranch": "main",
   "derived": "9 parts, mostly Python (115 files), CSS (2), JavaScript (2), TypeScript (2) and Astro (1). Work enters through 6 doors; the busiest is release, which reaches 6 parts. It publishes to PyPI and @mcptoolshop/prompt-crafter to npm. It deploys a site to GitHub Pages. People run pcraft.",
   "doors": [
@@ -476,7 +476,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-08T15:21:24.864Z",
+  "generatedAt": "2026-12-09T04:31:21.198Z",
   "limits": [
     "8 imports could not be resolved: `src/pcraft/domains/image/scaffold.py` imports a path built at run time; `src/pcraft/domains/image/subdomains/sprite/calibrate.py` imports a path built at run time; `tests/test_amend_cli.py` imports a path built at run time; and 5 more.",
     "5 writes and 4 reads use paths built at run time and are not named here.",

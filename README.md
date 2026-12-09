@@ -141,7 +141,7 @@ in the verifier interface so nobody reintroduces it.
 
 ## Honest status
 
-**v1.0.1 — the INTERFACES are stable. The pictures are not finished, and this document does not pretend otherwise.**
+**v1.0.2 — the INTERFACES are stable. The pictures are not finished, and this document does not pretend otherwise.**
 
 A `1.0.0` here is a claim about the CLI, the import paths, the exit codes and the two on-disk
 formats — enumerated in [STABILITY.md](STABILITY.md), along with what is deliberately excluded.
