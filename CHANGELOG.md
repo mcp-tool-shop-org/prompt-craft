@@ -9,6 +9,30 @@ A version here marks **a state of the gate** — what it can check, what it refu
 has never been able to prove. The `[image]` path has now executed once on the 5090
 (2026-08-18). The GPU-free core is still the suite.
 
+## [1.0.2] - 2026-12-08
+
+### Security & Supply Chain
+
+- OpenSSF Scorecard and Best Practices hardening: SHA-pinned all GitHub Actions workflows,
+  added `.github/workflows/scorecard.yml` and `.github/dependabot.yml`, added
+  `CONTRIBUTING.md`, updated `SECURITY.md`, and documented the time-boxed optional `[synth]`
+  `diskcache` OSV advisory in `osv-scanner.toml`.
+- Added pinned `uv.lock` dependencies and OSV `pip-audit` + `site/` `npm audit` CI checks;
+  resolved all `site/` npm audit advisories (including `devalue` 5.9.3+ and Astro 7
+  migration).
+- Hardened `release.yml` supply chain: SLSA build provenance attestation, Cosign
+  `.sigstore.json` artifact signing, SHA-256 checksums, Node 24 LTS OIDC publishing, and
+  draft-then-seal immutable GitHub Release staging.
+- Added Atheris fuzzing harness (`fuzz/fuzz_prompt_craft.py`) and fuzz corpus tests
+  (`tests/test_fuzz_corpus.py`), plus size/bounds guards in contract loaders, receipt
+  readers, and the deterministic `palette_verifier` PNG reader.
+
+### Fixed
+
+- Added Codecov OIDC coverage and JUnit test reporting on the CI `3.11` leg, collapsed
+  push/PR concurrency double-fires, and adopted `@dogfood-lab/atlas` (`1.28.0`) map
+  verification in CI.
+
 ## [1.0.1] - 2026-08-31
 
 Phase 9 remediation (the final integration exam of the healed tree, 2026-08-31; suite

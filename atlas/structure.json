@@ -190,11 +190,11 @@
           "sequences": []
         },
         {
-          "hash": "ad0aa446c32c3a77a533a76fc534c943b7b20982129794fa1d5699ce7dc9b0f2",
+          "hash": "c260f91dfb01508ddbb72911ff2abae502cb9139ba052e171ef15665e2d1c783",
           "path": "npm/package-lock.json"
         },
         {
-          "hash": "9c4025ef1fc4215dd8568a20e2a33709630e0f8239a78dffccf12889f1b1ca8b",
+          "hash": "eab91bda86afdd2010462a396405b75e8ec6764598b6072bceeb296f0c467818",
           "path": "npm/package.json"
         }
       ],
@@ -234,7 +234,7 @@
           "path": "AGENTS.md"
         },
         {
-          "hash": "76a63f60dcc82c4eaf2131d01a34b44f29fdd7e15790e6a421316d7e8d2b3675",
+          "hash": "2f42457f7aa2c6bba798bb9e4d2a22ae6a44f67fff4a68da06fd08439012a5b8",
           "path": "CHANGELOG.md"
         },
         {
@@ -278,7 +278,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "5df3bcde735c19de09e7d03018ed27fcd97f0ca8b6500812a3b26e7fd82b93c9",
+          "hash": "e042650b4470055006fd9ffa8e5a7a1d2a3d576797f1dc24db5af3d44218b846",
           "path": "README.md"
         },
         {
@@ -326,11 +326,11 @@
           "path": "osv-scanner.toml"
         },
         {
-          "hash": "440012428e123d2e02d7b0a1f78db8264d333a460b7522c83edaf815ec85b20d",
+          "hash": "c533cefa15709b9bb85245eae194a1f55864f276ba7530b8a6d23f64602f0b7a",
           "path": "pyproject.toml"
         },
         {
-          "hash": "16dd746a1537ab2c19642b6be951a18dd9ba5e9809f7eddecd1366a027a1cdc7",
+          "hash": "0c7e96db2707bbfc88d10eb8b7920ea3552bd5cdac1b9d777f2716bedca45ee7",
           "path": "uv.lock"
         },
         {
@@ -866,7 +866,7 @@
               "line": 49
             }
           ],
-          "hash": "19b02cfb807c891b6309cc22f02040ea9d57fba47232180613f168e7c7cbeec5",
+          "hash": "b8c91ce3a770db1a9cf29fee95912d0140a7f219838ad977fca0741459e87188",
           "path": "src/pcraft/__init__.py"
         },
         {
@@ -11719,7 +11719,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "5ec8b8790bcc9851976a7f28a7091f004a372bd7",
+    "commit": "c3a42d579d502f26cd007639b4ad36cb43e614b7",
     "tracked": 192
   },
   "landings": [
@@ -12147,7 +12147,7 @@
       "path": "npm/package.json",
       "role": "other",
       "roleFrom": "no workspace lists it and no install step Atlas reads runs in its directory",
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "name": "site",
@@ -12222,7 +12222,7 @@
       "name": "@mcptoolshop/prompt-crafter",
       "purl": "pkg:npm/%40mcptoolshop/prompt-crafter",
       "repository": "https://github.com/mcp-tool-shop-org/prompt-craft",
-      "version": "1.0.1"
+      "version": "1.0.2"
     }
   ],
   "submodules": [],
