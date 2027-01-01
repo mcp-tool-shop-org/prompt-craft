@@ -961,7 +961,7 @@ def test_a_dispatch_defaults_to_the_run_that_cannot_publish():
     )
 
 
-@pytest.mark.parametrize("job", ["pypi", "npm"])
+@pytest.mark.parametrize("job", ["stage-draft", "pypi", "npm"])
 def test_a_dry_run_never_enters_the_release_environment(job: str):
     """Skipping the job is what keeps a dry run from leaving an approval armed.
 
@@ -992,6 +992,20 @@ def test_the_publish_path_does_not_hinge_on_how_an_absent_input_coerces(job: str
         f"the {job} job's guard tests only the input, so whether a real release publishes "
         f"depends on how an absent input coerces"
     )
+
+
+def test_signing_and_asset_mutation_are_inside_the_approval_boundary():
+    stage = _job_block("stage-draft")
+    assert "needs: verify" in stage
+    assert stage.index("environment: release") < stage.index("steps:")
+    for operation in ("cosign sign-blob", "gh release create", "gh release upload"):
+        assert operation in stage
+        assert operation not in _job_block("verify")
+    for registry in ("pypi", "npm"):
+        assert "needs: stage-draft" in _job_block(registry)
+    assert "for artifact in release-assets/*" in stage.split("--json assets", 1)[1]
+    assert 'elif [ "$GITHUB_EVENT_NAME" = "release" ]' in stage
+    assert "skipping asset mutation" not in stage
 
 
 def test_the_dry_run_says_so_where_a_human_will_actually_see_it():
