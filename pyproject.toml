@@ -98,13 +98,13 @@ dependencies = [
 
 [project.optional-dependencies]
 # The 600B synthesizer + offline optimizer (DSPy talks to an Ollama-Cloud LM backend).
-synth = ["dspy-ai>=2.5", "httpx>=0.27"]
+synth = ["dspy>=3.5.1,<4", "httpx>=0.27,<1", "diskcache>=5.6.4,<6"]
 # The image domain plugin: diffusion generator + VLM verifiers. GPU. Heavy.
 image = [
-    "torch>=2.4",
-    "diffusers>=0.30",
-    "transformers>=4.44",
-    "accelerate>=0.33",
+    "torch>=2.4,<3",
+    "diffusers>=0.30,<1",
+    "transformers>=4.44,<6",
+    "accelerate>=0.33,<2",
     # Bounded because this removal has a DATE on it. Pillow's own deprecation call for the
     # API this extra's palette verifier depends on reads
     # `deprecate("Image.Image.getdata", 14, "get_flattened_data")` -- 14 is the removal
@@ -122,7 +122,7 @@ image = [
     # 10.x floor either, so a straight swap would break the floor instead. The floor stays
     # `>=10.0`; raising it to `>=12` is a floor change and belongs in CHANGELOG.
     "pillow>=10.0,<14",
-    "numpy>=1.26",
+    "numpy>=1.26,<3",
 ]
 dev = [
     "pytest>=8.0",

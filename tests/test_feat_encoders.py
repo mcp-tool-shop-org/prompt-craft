@@ -668,7 +668,7 @@ def test_a_second_generate_leaves_exactly_one_lora_adapter_bound(monkeypatch, tm
         f"the second generate left {pipe.live_adapters!r} bound -- a re-bind under the same "
         "adapter_name must not stack"
     )
-    assert pipe.deleted_adapters == [["lora_0"]], "the previous adapter must be dropped by name"
+    assert pipe.deleted_adapters == [], "the same ordered files must stay bound"
     assert pipe.adapter_weights == [pytest.approx(0.75)], "the bumped weight still applies"
 
 
@@ -685,7 +685,7 @@ def test_the_full_repair_ladder_bump_sequence_stays_at_one_adapter(monkeypatch, 
     assert len(captured["pipes"]) == 1
     assert pipe.live_adapters == ["lora_0"]
     assert pipe.adapter_weights == [pytest.approx(0.9)]
-    assert len(pipe.loras) == 3, "each generate still binds its own weights"
+    assert len(pipe.loras) == 1, "a seed or scale change must not reload weights"
 
 
 def test_two_plates_leave_both_adapters_and_no_leftovers(monkeypatch, tmp_path):
@@ -727,6 +727,7 @@ def test_a_pipeline_that_cannot_be_cleaned_refuses_rather_than_stacking(monkeypa
     gen = SDXLGenerator(out_dir=tmp_path / "out")
     gen.generate("p", "n", _lora_conditioning(weights, 0.0), seed=1)
     pipe = captured["pipes"][0]
+    weights.write_bytes(b"changed weights")
     monkeypatch.setattr(pipe, "delete_adapters", None, raising=False)
     monkeypatch.setattr(pipe, "unload_lora_weights", None, raising=False)
     with pytest.raises(PromptCraftError) as exc:
@@ -746,6 +747,7 @@ def test_unload_lora_weights_is_the_fallback_when_delete_adapters_is_absent(monk
     gen = SDXLGenerator(out_dir=tmp_path / "out")
     gen.generate("p", "n", _lora_conditioning(weights, 0.0), seed=1)
     pipe = captured["pipes"][0]
+    weights.write_bytes(b"changed weights")
     monkeypatch.setattr(pipe, "delete_adapters", None, raising=False)
     gen.generate("p", "n", _lora_conditioning(weights, 0.15), seed=2)
     assert pipe.unload_calls == 1
@@ -774,3 +776,42 @@ def test_a_rebuilt_pipeline_starts_with_no_recorded_adapters(monkeypatch, tmp_pa
     fresh = captured["pipes"][1]
     assert fresh.deleted_adapters == [], "nothing was bound to this pipeline yet"
     assert fresh.live_adapters == ["lora_0"]
+
+
+@pytest.mark.parametrize("factory", [SDXLGenerator, FluxGenerator])
+def test_alternating_repair_kinds_park_before_activation(monkeypatch, tmp_path, factory):
+    _install_fake_torch(monkeypatch)
+    captured = _install_fake_diffusers(monkeypatch)
+    monkeypatch.setattr(sys.modules[factory.__module__], "select_device", lambda _: "cuda")
+    moves = []
+    move = _FakePipe.to
+
+    def record(pipe, device):
+        moves.append((pipe, device))
+        return move(pipe, device)
+
+    monkeypatch.setattr(_FakePipe, "to", record)
+    gen = factory(out_dir=tmp_path)
+    base = gen._load("base")
+    repair = gen._load("inpaint")
+    assert gen._load("base") is base
+    assert gen._load("inpaint") is repair
+    assert len(captured["pipes"]) == 2
+    assert moves == [
+        (base, "cuda"), (base, "cpu"), (repair, "cuda"), (repair, "cpu"),
+        (base, "cuda"), (base, "cpu"), (repair, "cuda"),
+    ]
+
+
+def test_changed_weight_file_rebinds_even_at_the_same_path(monkeypatch, tmp_path):
+    _install_fake_torch(monkeypatch)
+    captured = _install_fake_diffusers(monkeypatch)
+    weights = tmp_path / "style.safetensors"
+    gen = SDXLGenerator(out_dir=tmp_path)
+    for seed, value in enumerate([b"first", b"second"]):
+        weights.write_bytes(value)
+        gen.generate("p", "n", _lora_conditioning(weights, 0.0), seed=seed)
+    pipe = captured["pipes"][0]
+    assert pipe.deleted_adapters == [["lora_0"]]
+    assert len(pipe.loras) == 2
+    assert pipe.live_adapters == ["lora_0"]

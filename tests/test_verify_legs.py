@@ -541,6 +541,8 @@ def test_an_empty_report_is_not_mistaken_for_a_finding():
     ("requirement", "expected"),
     [
         ("dspy-ai>=2.5", "dspy-ai"),
+        ("dspy>=3.5.1,<4", "dspy"),
+        ("diskcache>=5.6.4,<6", "diskcache"),
         ("ruff>=0.6,<0.17", "ruff"),
         ("torch>=2.4", "torch"),
         # Mirrors what the [image] extra actually declares, comma and all. It was
@@ -556,10 +558,17 @@ def test_requirement_names_parse(requirement: str, expected: str):
     assert _load_verify()._req_name(requirement) == expected
 
 
+def test_synth_lock_uses_dspy_directly_and_omits_the_old_serializer():
+    lock = tomllib.loads(PYPROJECT.with_name("uv.lock").read_text(encoding="utf-8"))
+    packages = {package["name"] for package in lock["package"]}
+    assert {"dspy", "diskcache"} <= packages
+    assert not {"orjson", "dspy-ai"} & packages
+
+
 def test_installed_extras_are_named_from_pyproject():
     """The audit's verdict depends on which extras are installed, so it reports them.
 
-    ``[synth]`` brings the no-published-fix advisory; ``[dev]`` alone does not, and CI
+    Optional extras can bring additional advisories, and CI
     installs only ``[dev]``. Two honest runs on different boxes disagree unless each
     says what it measured -- the same trap as reading one ruff family under ``--select``
     as though it were the gate.
