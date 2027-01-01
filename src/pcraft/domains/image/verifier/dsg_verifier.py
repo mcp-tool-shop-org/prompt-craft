@@ -23,6 +23,7 @@ from ....errors import PromptCraftError
 from .dsg_expand import DSGExpansion, SubProbe, template_expand
 from .region import full_frame_note
 from .vqascore_verifier import DEFAULT_MODEL_ID as _VQA_TIER1_DEFAULT_MODEL_ID
+from .vqascore_verifier import VQAScoreVerifier
 
 _LOG = logging.getLogger(__name__)
 
@@ -42,11 +43,14 @@ class DSGVerifier:
         answerer_model: str = _VQA_TIER1_DEFAULT_MODEL_ID,
         qg_model: str = QG_TEMPLATE,
         qg: Callable[[Question], list[SubProbe]] | None = None,
+        *,
+        shared_vqa: VQAScoreVerifier | None = None,
     ):
         self.answerer_model = answerer_model
         self.qg_model = qg_model
         self._qg = qg
         self._answerer = None
+        self._shared_vqa = shared_vqa
         self._unavailable = False
         self.last_expansion: DSGExpansion | None = None
         # F-2c77d698. What the most recent score owes an atom whose declared region it did not
@@ -122,6 +126,8 @@ class DSGVerifier:
         return template_expand(question)
 
     def _get_answerer(self):
+        if self._shared_vqa is not None and self._shared_vqa.model_id == self.answerer_model:
+            return self._shared_vqa._get_scorer()
         if self._answerer is None and not self._unavailable:
             try:
                 import t2v_metrics  # type: ignore

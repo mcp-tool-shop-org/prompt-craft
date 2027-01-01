@@ -27,6 +27,8 @@ from __future__ import annotations
 
 import struct
 import zlib
+from collections.abc import Iterable
+from io import BytesIO
 from pathlib import Path
 
 from ....core.contract.compile_questions import Question
@@ -100,8 +102,9 @@ class PaletteVerifier:
         colours = _colours_or_refuse(question)
         if not colours:
             return None
+        region = declared_region(question)
         try:
-            pixels, width, height = load_rgb_sized(image_path)
+            hits = self._measure(image_path, question.atom_id, region, colours)
         except PromptCraftError:
             raise
         except Exception as err:
@@ -116,22 +119,8 @@ class PaletteVerifier:
                 hint=_PALETTE_READ_HINT,
                 cause=err,
             ) from err
-        if not pixels:
+        if hits is None:
             return None
-        # F-2c77d698. Gated on the field being PRESENT, never applied by default: the shipped
-        # palette atom carries no spatial, and cropping it would silently redefine "present" for
-        # the one verifier in this domain that is supposed to be deterministic.
-        region = declared_region(question)
-        if region is not None:
-            box = region_window(width, height, region, atom_id=question.atom_id)
-            pixels = crop_pixels(pixels, width, height, box)
-            self.last_region = {"region": region, "box": box, "frame": (width, height)}
-            if not pixels:
-                # An image too small to contain the declared window (a 1-pixel-tall plate has no
-                # head). SKIPPED, the same answer the empty-image arm above gives: the atom did not
-                # fail, it could not be measured, and the harness records that distinctly.
-                return None
-        hits = [_presence(pixels, rgb) for rgb in colours]
         # Echoed as AUTHORED, for the reason CONTRACT_PALETTE_ENUM_MIXED already echoes the written
         # members: the operator has to find these strings in the contract, and '#00FF00' is not
         # '#00ff00' to a text search. strict=True because a length mismatch between the authored
@@ -142,6 +131,63 @@ class PaletteVerifier:
             for written, rgb, hit in zip(_written_hex(question.enum), colours, hits, strict=True)
         ]
         return round(sum(hits) / len(hits), 4)
+
+    def _measure(
+        self, path: str, atom_id: str, region: str | None, colours: list[tuple[int, int, int]]
+    ) -> list[float] | None:
+        try:
+            from PIL import Image  # type: ignore
+        except ImportError:
+            pixels, width, height = load_rgb_sized(path)
+            if region is not None:
+                box = region_window(width, height, region, atom_id=atom_id)
+                self.last_region = {"region": region, "box": box, "frame": (width, height)}
+                pixels = crop_pixels(pixels, width, height, box)
+            return [_presence(pixels, rgb) for rgb in colours] if pixels else None
+
+        # Read one snapshot for both the short-row guard and Pillow. For ordinary
+        # unfiltered RGB plates reuse the guard's bounded decode, including its row checks.
+        data = Path(path).read_bytes()
+        with Image.open(BytesIO(data)) as source:
+            width, height = source.size
+            rows = bytearray()
+            measured = _png_complete_rows(data, rows)
+            if measured is not None:
+                w, h, count = measured
+                if count < h:
+                    raise _short_png_error(path, w, h, count * w)
+            stride = 1 + 3 * width
+            if (
+                measured == (width, height, height)
+                and source.mode == "RGB"
+                and len(rows) == stride * height
+                and not any(rows[::stride])
+            ):
+                del rows[::stride]
+                image = Image.frombytes("RGB", source.size, bytes(rows))
+            else:
+                image = source.convert("RGB")
+            rows.clear()
+        if region is not None:
+            box = region_window(width, height, region, atom_id=atom_id)
+            self.last_region = {"region": region, "box": box, "frame": (width, height)}
+            if box[2] <= box[0] or box[3] <= box[1]:
+                return None
+            image = image.crop(box)
+
+        # Count repeated colours in C. Cap the histogram on photographs, where
+        # almost every pixel could be distinct, and stream packed pixels instead.
+        histogram = image.getcolors(maxcolors=4096)
+        n = image.width * image.height
+        if not n:
+            return None
+        if histogram is not None:
+            return [_weighted_presence(histogram, n, rgb) for rgb in colours]
+        packed = image.tobytes()
+        return [
+            _weighted_presence(((1, pixel) for pixel in struct.iter_unpack("BBB", packed)), n, rgb)
+            for rgb in colours
+        ]
 
     def breakdown_detail(self) -> str | None:
         """What a multi-colour verdict cannot say from the mean alone: which colours were missing.
@@ -444,18 +490,23 @@ def _colours_or_refuse(question: Question) -> list[tuple[int, int, int]]:
 
 
 def _presence(pixels: list[tuple[int, int, int]], target: tuple[int, int, int]) -> float:
-    n = len(pixels)
+    return _weighted_presence(((1, pixel) for pixel in pixels), len(pixels), target)
+
+
+def _weighted_presence(
+    pixels: Iterable[tuple[int, tuple[int, int, int]]], n: int, target: tuple[int, int, int]
+) -> float:
     if n == 0:
         return 0.0
     hits = 0
     tr, tg, tb = target
-    for r, g, b in pixels:
-        if ((r - tr) ** 2 + (g - tg) ** 2 + (b - tb) ** 2) ** 0.5 <= _NEAR:
-            hits += 1
-    frac = hits / n
-    if frac >= _MIN_FRAC:
-        return 1.0
-    return frac / _MIN_FRAC
+    radius_sq = _NEAR * _NEAR
+    for count, (r, g, b) in pixels:
+        if (r - tr) ** 2 + (g - tg) ** 2 + (b - tb) ** 2 <= radius_sq:
+            hits += count
+            if hits / n >= _MIN_FRAC:
+                return 1.0
+    return (hits / n) / _MIN_FRAC
 
 
 def load_rgb(path: str | Path) -> list[tuple[int, int, int]]:
@@ -587,15 +638,15 @@ def _bomb_refusal_pixels() -> int:
     return 2 * (int(limit) if limit else _DEFAULT_MAX_PIXELS)
 
 
-def _decompressed_length(idat: bytes, limit: int) -> int | None:
-    """Bytes the IDAT decompresses to, counted (not kept) and stopped at ``limit``. None if corrupt.
+def _decompressed_length(idat: bytes, limit: int, rows: bytearray | None = None) -> int | None:
+    """Count IDAT bytes up to ``limit``. Return None for corrupt streams.
 
     F-e9ad9f5d: this was ``zlib.decompressobj().decompress(idat)`` -- an unbounded allocation sized
     by the IHDR's declared width*height, a header field the caller controls. MEASURED with
     tracemalloc: a 291,662-byte PNG declaring 10000x10000 peaked at 587.8 MB here. The completeness
     question only needs a COUNT, never the pixels, so the stream is walked in ``_GUARD_CHUNK`` bites
-    and only the running total is kept. That makes the guard O(1) in memory at any declared size,
-    which is what lets it keep measuring everywhere Pillow would decode instead of standing down.
+    and by default only the running total is kept. The optional capture buffer is supplied
+    only for small RGB plates whose decompressed size is bounded by the caller.
     """
     obj = zlib.decompressobj()
     produced = 0
@@ -604,6 +655,10 @@ def _decompressed_length(idat: bytes, limit: int) -> int | None:
         while True:
             out = obj.decompress(pending, _GUARD_CHUNK)
             produced += len(out)
+            if rows is not None:
+                rows.extend(out)
+                if not obj.eof and produced >= limit:
+                    rows.clear()  # incomplete stream or trailing output: leave decoding to Pillow
             # Whatever max_length held back stays here; empty means the input is fully consumed
             # AND fully emitted, so there is nothing left to count.
             pending = obj.unconsumed_tail
@@ -629,7 +684,7 @@ def _short_png_error(path: str | Path, width: int, height: int, decoded: int) ->
     )
 
 
-def _png_complete_rows(data: bytes) -> tuple[int, int, int] | None:
+def _png_complete_rows(data: bytes, rows: bytearray | None = None) -> tuple[int, int, int] | None:
     """``(width, height, whole scanlines actually present in the IDAT)``, or None if unmeasurable.
 
     Deliberately lenient: this guards a branch that reads every format Pillow reads, so anything it
@@ -689,9 +744,10 @@ def _png_complete_rows(data: bytes) -> tuple[int, int, int] | None:
     ):
         return None
     row_bytes = 1 + (width * bit * _PNG_CHANNELS[color] + 7) // 8
-    # Counted, not kept, and stopped at the declared size: a truncated deflate stream must yield what
+    # Capture is opt-in for small RGB plates. A truncated deflate stream must yield what
     # it has rather than raise, because "it has fewer rows than IHDR promised" IS the measurement.
-    produced = _decompressed_length(b"".join(idat_parts), row_bytes * height)
+    capture = rows if color == 2 and bit == 8 and row_bytes * height <= 8 * 1024 * 1024 else None
+    produced = _decompressed_length(b"".join(idat_parts), row_bytes * height, capture)
     if produced is None:
         return None
     return (width, height, min(height, produced // row_bytes))

@@ -39,6 +39,8 @@ class FluxGenerator:
         self.steps = steps
         self._pipe = None
         self._pipe_kind: str | None = None
+        # Keep only the previous repair pipeline off device, never an unbounded model cache.
+        self._parked: tuple | None = None
 
     def _load(self, kind: str = "base"):
         if self._pipe is not None and self._pipe_kind == kind:
@@ -55,7 +57,14 @@ class FluxGenerator:
         try:
             device = select_device(torch)
             dtype = select_dtype(torch, device, prefer_bf16=True)
-            if kind == "inpaint":
+            cached = self._parked if self._parked and self._parked[0] == kind else None
+            self._parked = None
+            if self._pipe is not None:
+                self._parked = (self._pipe_kind, self._pipe.to("cpu"))
+                self._pipe = self._pipe_kind = None
+            if cached is not None:
+                pipe = cached[1]
+            elif kind == "inpaint":
                 from diffusers import FluxFillPipeline  # type: ignore
 
                 pipe = FluxFillPipeline.from_pretrained(self.fill_model_id, torch_dtype=dtype)
