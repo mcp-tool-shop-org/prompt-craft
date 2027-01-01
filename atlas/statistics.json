@@ -120,7 +120,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 6,
+      "qualifyingSourceCommits": 7,
       "rebaseline": null
     },
     {
@@ -136,12 +136,12 @@
           "scripts"
         ]
       },
-      "cohesion": 0.049023,
+      "cohesion": 0.053669,
       "cohesionDropped": false,
       "confidence": "full",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 43,
+      "qualifyingSourceCommits": 49,
       "rebaseline": null
     },
     {
@@ -158,12 +158,12 @@
           "scripts"
         ]
       },
-      "cohesion": 0.083457,
+      "cohesion": 0.091386,
       "cohesionDropped": false,
       "confidence": "full",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 51,
+      "qualifyingSourceCommits": 58,
       "rebaseline": null
     }
   ],
@@ -176,9 +176,14 @@
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 16,
-        "lines": 482,
+        "commits": 18,
+        "lines": 505,
         "path": ".github/workflows/ci.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": ".github/workflows/handbook.yml"
       },
       {
         "commits": 3,
@@ -186,8 +191,8 @@
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 9,
-        "lines": 725,
+        "commits": 10,
+        "lines": 748,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -211,8 +216,8 @@
         "path": "AGENTS.md"
       },
       {
-        "commits": 47,
-        "lines": 901,
+        "commits": 49,
+        "lines": 933,
         "path": "CHANGELOG.md"
       },
       {
@@ -261,8 +266,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 23,
-        "lines": 482,
+        "commits": 24,
+        "lines": 484,
         "path": "README.md"
       },
       {
@@ -311,8 +316,8 @@
         "path": "STANDARDS.md"
       },
       {
-        "commits": 7,
-        "lines": 309,
+        "commits": 8,
+        "lines": 315,
         "path": "atlas/README.md"
       },
       {
@@ -321,18 +326,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 7,
-        "lines": 1283,
+        "commits": 8,
+        "lines": 1299,
         "path": "atlas/page.json"
       },
       {
-        "commits": 7,
-        "lines": 2624,
+        "commits": 8,
+        "lines": 2727,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 7,
-        "lines": 16080,
+        "commits": 8,
+        "lines": 16100,
         "path": "atlas/structure.json"
       },
       {
@@ -376,13 +381,13 @@
         "path": "npm/bin/pcraft.mjs"
       },
       {
-        "commits": 2,
-        "lines": 23,
+        "commits": 3,
+        "lines": 27,
         "path": "npm/package-lock.json"
       },
       {
-        "commits": 6,
-        "lines": 52,
+        "commits": 7,
+        "lines": 54,
         "path": "npm/package.json"
       },
       {
@@ -391,8 +396,8 @@
         "path": "osv-scanner.toml"
       },
       {
-        "commits": 18,
-        "lines": 316,
+        "commits": 20,
+        "lines": 330,
         "path": "pyproject.toml"
       },
       {
@@ -416,13 +421,18 @@
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 5,
-        "lines": 15949,
+        "commits": 1,
+        "lines": 48,
+        "path": "site/check-contrast.mjs"
+      },
+      {
+        "commits": 6,
+        "lines": 16066,
         "path": "site/package-lock.json"
       },
       {
-        "commits": 2,
-        "lines": 24,
+        "commits": 3,
+        "lines": 29,
         "path": "site/package.json"
       },
       {
@@ -486,8 +496,8 @@
         "path": "site/src/styles/global.css"
       },
       {
-        "commits": 1,
-        "lines": 5,
+        "commits": 2,
+        "lines": 34,
         "path": "site/src/styles/starlight-custom.css"
       },
       {
@@ -496,8 +506,8 @@
         "path": "site/tsconfig.json"
       },
       {
-        "commits": 7,
-        "lines": 71,
+        "commits": 8,
+        "lines": 73,
         "path": "src/pcraft/__init__.py"
       },
       {
@@ -506,8 +516,8 @@
         "path": "src/pcraft/__main__.py"
       },
       {
-        "commits": 25,
-        "lines": 2575,
+        "commits": 26,
+        "lines": 2772,
         "path": "src/pcraft/cli/__init__.py"
       },
       {
@@ -556,8 +566,8 @@
         "path": "src/pcraft/core/contract/schema.py"
       },
       {
-        "commits": 1,
-        "lines": 313,
+        "commits": 2,
+        "lines": 317,
         "path": "src/pcraft/core/gate/batch.py"
       },
       {
@@ -676,8 +686,8 @@
         "path": "src/pcraft/core/synth/visual_inventory.py"
       },
       {
-        "commits": 1,
-        "lines": 4,
+        "commits": 2,
+        "lines": 7,
         "path": "src/pcraft/domains/image/__init__.py"
       },
       {
@@ -696,8 +706,8 @@
         "path": "src/pcraft/domains/image/generator/conditioning.py"
       },
       {
-        "commits": 9,
-        "lines": 246,
+        "commits": 10,
+        "lines": 257,
         "path": "src/pcraft/domains/image/generator/flux_generator.py"
       },
       {
@@ -711,13 +721,13 @@
         "path": "src/pcraft/domains/image/generator/reference_lock.py"
       },
       {
-        "commits": 12,
-        "lines": 486,
+        "commits": 13,
+        "lines": 561,
         "path": "src/pcraft/domains/image/generator/sdxl_generator.py"
       },
       {
-        "commits": 3,
-        "lines": 730,
+        "commits": 4,
+        "lines": 742,
         "path": "src/pcraft/domains/image/scaffold.py"
       },
       {
@@ -816,13 +826,13 @@
         "path": "src/pcraft/domains/image/verifier/dsg_expand.py"
       },
       {
-        "commits": 5,
-        "lines": 259,
+        "commits": 6,
+        "lines": 265,
         "path": "src/pcraft/domains/image/verifier/dsg_verifier.py"
       },
       {
-        "commits": 7,
-        "lines": 975,
+        "commits": 8,
+        "lines": 1093,
         "path": "src/pcraft/domains/image/verifier/palette_verifier.py"
       },
       {
@@ -886,8 +896,8 @@
         "path": "tests/test_amend_gate.py"
       },
       {
-        "commits": 12,
-        "lines": 1659,
+        "commits": 13,
+        "lines": 1685,
         "path": "tests/test_amend_image.py"
       },
       {
@@ -926,18 +936,18 @@
         "path": "tests/test_feat_checkpoint.py"
       },
       {
-        "commits": 11,
-        "lines": 1389,
+        "commits": 12,
+        "lines": 1425,
         "path": "tests/test_feat_cli.py"
       },
       {
-        "commits": 4,
-        "lines": 335,
+        "commits": 5,
+        "lines": 363,
         "path": "tests/test_feat_dsg.py"
       },
       {
-        "commits": 7,
-        "lines": 804,
+        "commits": 8,
+        "lines": 849,
         "path": "tests/test_feat_encoders.py"
       },
       {
@@ -946,8 +956,8 @@
         "path": "tests/test_feat_gepa.py"
       },
       {
-        "commits": 6,
-        "lines": 1017,
+        "commits": 7,
+        "lines": 1054,
         "path": "tests/test_feat_palette.py"
       },
       {
@@ -961,8 +971,8 @@
         "path": "tests/test_fuzz_corpus.py"
       },
       {
-        "commits": 7,
-        "lines": 286,
+        "commits": 8,
+        "lines": 322,
         "path": "tests/test_gate_exit.py"
       },
       {
@@ -1041,13 +1051,13 @@
         "path": "tests/test_unreached.py"
       },
       {
-        "commits": 9,
-        "lines": 1160,
+        "commits": 11,
+        "lines": 1187,
         "path": "tests/test_verify_legs.py"
       },
       {
-        "commits": 1,
-        "lines": 3401,
+        "commits": 3,
+        "lines": 3504,
         "path": "uv.lock"
       },
       {
@@ -1061,9 +1071,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-09T04:31:21.198Z",
+  "generatedAt": "2027-01-01T08:35:56.705Z",
   "generatedFrom": {
-    "commit": "c3a42d579d502f26cd007639b4ad36cb43e614b7"
+    "commit": "b268f4ac6568990b4582f3fe535225584ae741ed"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1126,9 +1136,9 @@
     {
       "a": "README.es.md",
       "b": "README.md",
-      "either": 24,
+      "either": 25,
       "shared": 15,
-      "strength": 0.625
+      "strength": 0.6
     },
     {
       "a": "README.es.md",
@@ -1189,9 +1199,9 @@
     {
       "a": "README.fr.md",
       "b": "README.md",
-      "either": 24,
+      "either": 25,
       "shared": 15,
-      "strength": 0.625
+      "strength": 0.6
     },
     {
       "a": "README.fr.md",
@@ -1245,9 +1255,9 @@
     {
       "a": "README.hi.md",
       "b": "README.md",
-      "either": 24,
+      "either": 25,
       "shared": 15,
-      "strength": 0.625
+      "strength": 0.6
     },
     {
       "a": "README.hi.md",
@@ -1294,9 +1304,9 @@
     {
       "a": "README.it.md",
       "b": "README.md",
-      "either": 24,
+      "either": 25,
       "shared": 15,
-      "strength": 0.625
+      "strength": 0.6
     },
     {
       "a": "README.it.md",
@@ -1336,9 +1346,9 @@
     {
       "a": "README.ja.md",
       "b": "README.md",
-      "either": 24,
+      "either": 25,
       "shared": 15,
-      "strength": 0.625
+      "strength": 0.6
     },
     {
       "a": "README.ja.md",
@@ -1378,37 +1388,37 @@
     {
       "a": "README.md",
       "b": "README.pt-BR.md",
-      "either": 24,
+      "either": 25,
       "shared": 15,
-      "strength": 0.625
+      "strength": 0.6
     },
     {
       "a": "README.md",
       "b": "README.pypi.md",
-      "either": 23,
-      "shared": 15,
-      "strength": 0.652174
-    },
-    {
-      "a": "README.md",
-      "b": "README.zh.md",
       "either": 24,
       "shared": 15,
       "strength": 0.625
     },
     {
       "a": "README.md",
+      "b": "README.zh.md",
+      "either": 25,
+      "shared": 15,
+      "strength": 0.6
+    },
+    {
+      "a": "README.md",
       "b": "npm/README.md",
-      "either": 23,
+      "either": 24,
       "shared": 14,
-      "strength": 0.608696
+      "strength": 0.583333
     },
     {
       "a": "README.md",
       "b": "site/src/content/docs/handbook/index.md",
-      "either": 23,
+      "either": 24,
       "shared": 14,
-      "strength": 0.608696
+      "strength": 0.583333
     },
     {
       "a": "README.pt-BR.md",
@@ -1476,43 +1486,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
@@ -1525,16 +1535,16 @@
     {
       "a": "npm/package.json",
       "b": "site/src/site-config.ts",
-      "either": 7,
+      "either": 8,
       "shared": 4,
-      "strength": 0.571429
+      "strength": 0.5
     },
     {
       "a": "npm/package.json",
       "b": "src/pcraft/__init__.py",
-      "either": 8,
-      "shared": 4,
-      "strength": 0.5
+      "either": 9,
+      "shared": 5,
+      "strength": 0.555556
     },
     {
       "a": "site/src/content/docs/handbook/cli.md",
@@ -1553,9 +1563,9 @@
     {
       "a": "site/src/content/docs/handbook/contracts.md",
       "b": "tests/test_feat_encoders.py",
-      "either": 9,
+      "either": 10,
       "shared": 5,
-      "strength": 0.555556
+      "strength": 0.5
     },
     {
       "a": "site/src/content/docs/handbook/getting-started.md",
@@ -1602,9 +1612,9 @@
     {
       "a": "src/pcraft/core/gate/exit_contract.py",
       "b": "tests/test_gate_exit.py",
-      "either": 9,
+      "either": 10,
       "shared": 6,
-      "strength": 0.666667
+      "strength": 0.6
     },
     {
       "a": "src/pcraft/core/gate/exit_contract.py",
@@ -1623,13 +1633,6 @@
     {
       "a": "src/pcraft/core/gate/harness.py",
       "b": "tests/test_compile_questions.py",
-      "either": 12,
-      "shared": 6,
-      "strength": 0.5
-    },
-    {
-      "a": "src/pcraft/core/gate/harness.py",
-      "b": "tests/test_gate_exit.py",
       "either": 12,
       "shared": 6,
       "strength": 0.5
@@ -1671,24 +1674,17 @@
     },
     {
       "a": "src/pcraft/domains/image/verifier/dsg_verifier.py",
-      "b": "tests/test_gate_harness.py",
-      "either": 8,
-      "shared": 4,
-      "strength": 0.5
-    },
-    {
-      "a": "src/pcraft/domains/image/verifier/palette_verifier.py",
-      "b": "tests/test_feat_palette.py",
+      "b": "tests/test_feat_dsg.py",
       "either": 7,
       "shared": 4,
       "strength": 0.571429
     },
     {
-      "a": "src/pcraft/gate_report.py",
-      "b": "tests/test_gate_exit.py",
+      "a": "src/pcraft/domains/image/verifier/palette_verifier.py",
+      "b": "tests/test_feat_palette.py",
       "either": 8,
-      "shared": 4,
-      "strength": 0.5
+      "shared": 5,
+      "strength": 0.625
     },
     {
       "a": "src/pcraft/gate_report.py",
@@ -1714,13 +1710,13 @@
     {
       "a": "tests/test_verify_legs.py",
       "b": "verify.py",
-      "either": 11,
+      "either": 13,
       "shared": 7,
-      "strength": 0.636364
+      "strength": 0.538462
     }
   ],
   "parameters": {
-    "appliedChangesetLimit": 49.25,
+    "appliedChangesetLimit": 49.75,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -1729,16 +1725,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-08T10:31:14-05:00",
-    "inScopeFiles": 197,
+    "headDate": "2026-12-31T22:44:34-05:00",
+    "inScopeFiles": 199,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 89,
+    "qualifyingCommits": 100,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-11T15:31:14.000Z",
+    "since": "2026-07-05T03:44:34.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
@@ -1754,7 +1750,7 @@
     ],
     "sourceFileReach": 20,
     "sourceFileRise": 25,
-    "sourceFilesReachingStrongFloor": 13,
+    "sourceFilesReachingStrongFloor": 14,
     "strength": 0.5,
     "windowDays": 180
   },
