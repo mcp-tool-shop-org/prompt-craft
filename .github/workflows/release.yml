@@ -149,10 +149,11 @@ jobs:
               # Published releases are immutable. An incomplete one must stop both registries.
               gh release view "$TAG" --repo "$GH_REPO" --json assets > "$RUNNER_TEMP/assets.json"
               for artifact in release-assets/*; do
-                if ! jq -e --arg name "$(basename "$artifact")" \
+                asset_name="$(basename "$artifact")"
+                if ! jq -e --arg name "$asset_name" \
                   'any(.assets[]; .name == $name and .state == "uploaded" and .size > 0)' \
                   "$RUNNER_TEMP/assets.json" >/dev/null; then
-                  echo "::error::Published release $TAG lacks a completed $(basename "$artifact") asset -- stop publication and review the immutable release. Use a fresh version and approve staging on its tag before publishing."
+                  echo "::error::Published release $TAG lacks a completed $asset_name asset -- stop publication and review the immutable release. Use a fresh version and approve staging on its tag before publishing."
                   exit 1
                 fi
               done
