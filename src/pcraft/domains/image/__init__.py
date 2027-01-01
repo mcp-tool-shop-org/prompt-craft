@@ -28,7 +28,8 @@ class ImagePlugin:
         from .verifier.palette_verifier import Tier0Router
         from .verifier.vqascore_verifier import VQAScoreVerifier
 
-        return {0: Tier0Router(), 1: VQAScoreVerifier(), 2: DSGVerifier()}
+        tier_one = VQAScoreVerifier()
+        return {0: Tier0Router(), 1: tier_one, 2: DSGVerifier(shared_vqa=tier_one)}
 
     def encoder_rules_path(self) -> Path:
         return RULES_PATH
