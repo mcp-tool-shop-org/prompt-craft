@@ -81,10 +81,13 @@ class SDXLGenerator:
         self._face_analyzer = face_analyzer
         self._pipe = None
         self._pipe_kind: str | None = None
+        # Keep only the previous repair pipeline off device, never an unbounded model cache.
+        self._parked: tuple | None = None
         # F-cfb2f360: LoRA adapter names this generator bound onto the CURRENTLY cached pipeline.
         # Tracked because the pipeline is reused across repair iterations and nothing in the repo
         # ever unbound them -- see _clear_lora_adapters.
         self._lora_adapters: list[str] = []
+        self._lora_key: tuple | None = None
 
     def _load(self, kind: str = "base"):
         if self._pipe is not None and self._pipe_kind == kind:
@@ -103,6 +106,20 @@ class SDXLGenerator:
         try:
             device = select_device(torch)
             dtype = select_dtype(torch, device)
+            cached = self._parked if self._parked and self._parked[0] == kind else None
+            self._parked = None
+            if self._pipe is not None:
+                self._parked = (
+                    self._pipe_kind, self._pipe.to("cpu"), self._lora_adapters, self._lora_key
+                )
+                self._pipe = self._pipe_kind = None
+                self._lora_adapters = []
+                self._lora_key = None
+            if cached is not None:
+                self._pipe = cached[1].to(device)
+                self._pipe_kind = kind
+                self._lora_adapters, self._lora_key = cached[2:]
+                return self._pipe
             pipe = self._build_pipe(kind, dtype)
             parts = kind.split("_")
             if "instantid" in parts:
@@ -134,33 +151,22 @@ class SDXLGenerator:
             ) from err
         return self._pipe
 
+    @staticmethod
+    def _adapter_key(loras: list[dict]) -> tuple | None:
+        """Reuse only ordered, unchanged local weights. Scales are applied on every call."""
+        key = []
+        for ref in loras:
+            path = Path(ref["plate"])
+            try:
+                stat = path.stat()
+            except OSError:
+                return None
+            key.append((str(path.absolute()), stat.st_ino, stat.st_size, stat.st_mtime_ns))
+        return tuple(key)
+
     def _clear_lora_adapters(self, pipe) -> None:
-        """Return the cached pipeline to a clean adapter state before binding LoRA again.
-
-        F-cfb2f360: LoRA weights were re-loaded onto the SAME cached pipeline under the SAME fixed
-        ``adapter_name`` on every repair iteration, and nothing in the repo ever unloaded them.
-        ``_load()`` short-circuits on a matching kind, and ``generate()`` called
-        ``load_lora_weights(..., adapter_name=f'lora_{i}')`` unconditionally. The reuse is not
-        incidental: ``orchestrate._repair_ladder`` drives ``generate()`` up to
-        ``inpaints + reprompts + rerolls`` times on ONE generator instance, and STRENGTHEN_IDENTITY /
-        REROLL_NEW_SEED / RESYNTH_REWEIGHT all leave the conditioning SHAPE unchanged, so
-        ``cond.pipeline_kind()`` returns the same 'lora' string and the cache hits every time.
-
-        MEASURED with a fake torch and a stub pipe (no GPU, no diffusers, no weights): three
-        generates at identity_weight_bump 0.0 / 0.15 / 0.30 -- exactly the ladder's ``bump += 0.15``
-        sequence -- produced kind='lora' every time, ONE pipe build, and ``load_lora_weights`` called
-        three times with the same ('...front.png', 'lora_0') pair. A grep across src/ for
-        ``unload_lora_weights`` / ``delete_adapters`` / ``disable_lora`` / ``unload_ip_adapter``
-        returned ZERO hits. Both ways it can break are defects: if diffusers refuses a duplicate
-        adapter_name (its PeftAdapterMixin checks peft_config for the name) then every LoRA contract
-        fails on its FIRST repair attempt with RUNTIME_GENERATE_FAILED -- the amend loop, the
-        feature, cannot run at all on the lora path -- and if it stacks instead, the pipeline
-        accumulates adapters across iterations with no way back to a clean state.
-
-        Adapter state is explicit now rather than incidental. If the pipeline exposes no way to
-        unbind, that is refused BY NAME: silently re-binding anyway is the defect itself, and a
-        real diffusers pipeline exposes both of these.
-        """
+        """Drop previously bound adapters before changing the ordered set of files."""
+        self._lora_key = None
         if not self._lora_adapters:
             return
         names = list(self._lora_adapters)
@@ -318,23 +324,24 @@ class SDXLGenerator:
 
             loras = cond.lora_refs(conditioning)
             if loras:
-                # F-cfb2f360: drop whatever a PREVIOUS generate() bound to this cached pipeline
-                # before binding again, so a re-bind under the same adapter_name is idempotent
-                # instead of a collision-or-stack.
-                self._clear_lora_adapters(pipe)
+                key = self._adapter_key(loras)
+                reuse = key is not None and key == self._lora_key
+                if not reuse:
+                    self._clear_lora_adapters(pipe)
                 names: list[str] = []
                 weights: list[float] = []
                 bump = float(conditioning.get("identity_weight_bump") or 0.0)
                 for i, ref in enumerate(loras):
                     name = f"lora_{i}"
                     weight = min(1.0, max(0.0, float(ref.get("weight") or 0.6) + bump))
-                    pipe.load_lora_weights(ref["plate"], adapter_name=name)
-                    # Recorded per successful bind, not once at the end: a failure part-way through
-                    # still leaves an accurate record of what is actually on the pipeline.
-                    self._lora_adapters.append(name)
+                    if not reuse:
+                        pipe.load_lora_weights(ref["plate"], adapter_name=name)
+                        # Keep partial binds visible for cleanup if a later load fails.
+                        self._lora_adapters.append(name)
                     names.append(name)
                     weights.append(weight)
                 pipe.set_adapters(names, adapter_weights=weights)
+                self._lora_key = key
                 applied["lora"] = [
                     {"plate": r["plate"], "scale": w} for r, w in zip(loras, weights, strict=True)
                 ]
