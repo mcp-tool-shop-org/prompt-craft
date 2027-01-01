@@ -9,6 +9,14 @@ A version here marks **a state of the gate** — what it can check, what it refu
 has never been able to prove. The `[image]` path has now executed once on the 5090
 (2026-08-18). The GPU-free core is still the suite.
 
+## [Unreleased]
+
+### Fixed
+
+- Multi-image `pcraft gate` now uses the library's batch exit rule. If any
+  image cannot be read or scored, the command exits 4 and keeps the other
+  images' verdicts. A contract with no required atoms still exits 1.
+
 ## [1.0.2] - 2026-12-08
 
 ### Security & Supply Chain

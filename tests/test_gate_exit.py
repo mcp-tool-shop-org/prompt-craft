@@ -11,6 +11,7 @@ from typer.testing import CliRunner
 from pcraft.cli import app
 from pcraft.core.contract.compile_questions import compile_questions
 from pcraft.core.gate import harness
+from pcraft.core.gate.batch import evaluate_batch
 from pcraft.core.gate.exit_contract import error_from_transcript
 from pcraft.core.gate.preflight import preflight_image
 from pcraft.core.gate.thresholds import Zone
@@ -125,6 +126,41 @@ def _all_optional(resolved):
     for negation in resolved.must_not:
         negation.severity = _Sev.optional
     return resolved
+
+
+@pytest.mark.parametrize("score,scored_exit", [(0.99, 0), (0.05, 2), (0.60, 3)])
+@pytest.mark.parametrize("missing_first", [False, True])
+def test_batch_cli_preserves_scored_rows_and_prioritizes_unreadable_inputs(
+    tmp_path, monkeypatch, score, scored_exit, missing_first
+):
+    import json
+
+    from pcraft.domains.image import ImagePlugin
+
+    monkeypatch.setattr(ImagePlugin, "verifiers", lambda self: passing_verifiers(scores={"weapon": score}))
+    good = str(write_solid_png(tmp_path / "scored.png"))
+    other = str(write_solid_png(tmp_path / "other.png"))
+    missing = str(tmp_path / "missing.png")
+    cli = CliRunner()
+    scored = cli.invoke(app, ["gate", good, other, "--json"])
+    assert scored.exit_code == scored_exit, scored.output
+    paths = [missing, good] if missing_first else [good, missing]
+    mixed = cli.invoke(app, ["gate", *paths, "--json"])
+    assert mixed.exit_code == 4, mixed.output
+    rows = json.loads(mixed.stdout)
+    assert [row["image_path"] for row in rows] == paths
+    assert rows[paths.index(missing)]["error"]["code"] == "IO_GATE_INPUT"
+    assert rows[paths.index(good)]["verdicts"] == json.loads(scored.stdout)[0]["verdicts"]
+
+
+def test_batch_refuses_optional_only_contract_even_with_a_missing_image(sprite_example, tmp_path):
+    _s, resolved, thresholds, _c = sprite_example
+    dag = compile_questions(_all_optional(resolved))
+    paths = [tmp_path / "missing.png", write_solid_png(tmp_path / "scored.png")]
+    with pytest.raises(PromptCraftError) as exc:
+        evaluate_batch(dag, paths, passing_verifiers(), thresholds, generator_family="stable-diffusion")
+    assert exc.value.code == "CONTRACT_NO_REQUIRED_ATOM"
+    assert exc.value.exit_code == 1
 
 
 def test_a_contract_with_no_required_atom_is_not_reported_as_a_missing_verifier(sprite_example):

@@ -242,6 +242,10 @@ def _gate_one(
     refusal = error_from_transcript(transcript)
     if refusal is None:
         return BatchImageResult(image_path=path, transcript=transcript)
+    # A contract with no required atoms is refused after evaluating the
+    # transcript. It is a batch-wide error, outside the per-image precedence.
+    if refusal.code.startswith(_BATCH_WIDE_PREFIXES):
+        raise refusal
     return BatchImageResult(
         image_path=path, transcript=transcript, code=refusal.code, message=refusal.message,
         hint=refusal.hint, exit_code=refusal.exit_code,
