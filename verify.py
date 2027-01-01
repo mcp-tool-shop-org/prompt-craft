@@ -260,6 +260,10 @@ def _venv_python(venv_dir: Path) -> Path:
 # right after the plain `suite` leg passed -- the fix is in src/, not in the test, and
 # reading the shared template sends a contributor to the wrong file.
 _LEG_HINTS: dict[str, str] = {
+    "format": (
+        "Ruff found formatting differences. Run uv run ruff format src tests fuzz verify.py "
+        "and review the resulting diff before retrying verification."
+    ),
     "lint": (
         "ruff refused. The rule code and file:line are in the output above. Fix the code, "
         "or reject the rule deliberately in [tool.ruff.lint] with the reason written down "
