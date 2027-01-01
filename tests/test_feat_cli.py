@@ -953,27 +953,47 @@ def test_a_batch_dir_that_is_not_a_directory_is_refused_by_name(tmp_path):
 
 
 def test_one_unreadable_image_does_not_void_the_other_results(tmp_path):
-    """F-8cfaf7ec's must-not-break (3), on this side of the seam: preflight is per image.
-    The worst SCORED outcome still decides, and the file nobody could read is named."""
+    """A missing file changes the exit status without erasing the scored verdict."""
     [good] = _pngs(tmp_path, "good.png")
     missing = tmp_path / "gone.png"
     result = runner.invoke(app, ["gate", str(good), str(missing)])
     text = (result.stdout or "") + (result.stderr or "")
-    assert result.exit_code in {2, 3}, (
-        f"one unreadable file collapsed the whole batch onto could-not-run: {text!r}"
-    )
+    assert result.exit_code == 4, text
+    assert "1 failed" in text or "1 unconfirmed" in text, text
     assert "gone.png" in text, f"the unreadable image was not named: {text!r}"
     assert "good.png" in text, text
 
 
 def test_a_batch_where_nothing_scored_is_could_not_run(tmp_path):
-    """The other half of the ruling: exit 4 only when NOTHING scored."""
+    """A completely unreadable batch also returns exit 4."""
     result = runner.invoke(
         app, ["gate", str(tmp_path / "gone-a.png"), str(tmp_path / "gone-b.png")]
     )
     text = (result.stdout or "") + (result.stderr or "")
     assert result.exit_code == 4, text
     assert "GATE_UNAVAILABLE" in text or "IO_GATE_INPUT" in text, text
+
+
+def test_batch_keeps_real_palette_pass_but_refuses_missing_input(tmp_path):
+    """An actual passing image must not hide a missing one in CI."""
+    [image] = _pngs(tmp_path, "grey.png")
+    contract = {
+        "id": "faction:grey",
+        "level": "faction",
+        "must_have": [{
+            "id": "palette", "claim": "ash grey", "check_type": "palette",
+            "severity": "required", "enum": ["#3a3a3a"],
+        }],
+    }
+    (tmp_path / "grey.contract.json").write_text(json.dumps(contract), encoding="utf-8")
+    args = ["gate", "--contract", "faction:grey", "--contracts-dir", str(tmp_path), "--json"]
+    single = runner.invoke(app, [*args, str(image)])
+    assert single.exit_code == 0, single.output
+    batch = runner.invoke(app, [*args, str(tmp_path / "missing.png"), "--batch", str(tmp_path)])
+    assert batch.exit_code == 4, batch.output
+    missing, passed = json.loads(batch.stdout)
+    assert missing["error"]["code"] == "IO_GATE_INPUT"
+    assert passed["verdicts"] == json.loads(single.stdout)["verdicts"]
 
 
 def test_a_batch_where_every_image_passes_exits_0(tmp_path, monkeypatch):
@@ -1044,8 +1064,8 @@ def test_gate_help_states_the_batch_aggregation_rule():
     body = _typer.main.get_command(app).commands["gate"].help or ""
     assert "--batch" in body, body
     lowered = body.lower()
-    assert "nothing scored" in lowered, f"the exit-4 condition is not stated: {body!r}"
-    assert "worst" in lowered, f"the worst-scored-outcome rule is not stated: {body!r}"
+    assert "exits 4 if any image could not run" in lowered, body
+    assert "failed check" in lowered and "unconfirmed (3)" in lowered, body
 
 
 # --------------------------------------------------------------------------- F-62e7d1f0

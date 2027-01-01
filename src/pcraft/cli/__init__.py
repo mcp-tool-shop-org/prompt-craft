@@ -23,7 +23,7 @@ import sys
 import textwrap
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, NamedTuple
+from typing import TYPE_CHECKING, Any
 
 import typer
 from pydantic import BaseModel, ConfigDict
@@ -64,6 +64,9 @@ from typer.core import TyperGroup
 from .. import package_version, version_coherence
 from ..errors import PromptCraftError, id_list, wrap_error
 from ..gate_report import format_transcript  # local helper (see below)
+
+if TYPE_CHECKING:
+    from ..core.gate.batch import BatchImageResult
 
 
 class _ExitContractGroup(TyperGroup):
@@ -560,47 +563,8 @@ BATCH_GLOB_DEFAULT = "*.png"
 """What ``--batch`` picks up when the operator does not say. Named, not inlined, so the
 default in the signature and the one the help string quotes cannot drift apart."""
 
-# ---------------------------------------------------------------- gate: the multi-image door
-#
-# F-76b0940b / F-8cfaf7ec. `pcraft gate` took exactly one image, so gating a turnaround was N
-# processes -- and each process built the verifier dict fresh, while every verifier caches its
-# scorer on the INSTANCE. N images was therefore N full loads of clip-flant5-xxl plus SigLIP2
-# plus the Tier-2 localizer, for a library that was already shaped for the batch:
-# `harness.evaluate(dag, image_path, verifiers, thresholds, *, generator_family)` takes an
-# ALREADY-CONSTRUCTED verifier dict and a per-call image_path. The CLI was the only thing that
-# was not, so the loop lives here and no new library primitive is needed for it.
-#
-# Three things this must not do, and the code below is arranged around them:
-#
-#   (1) a single `pcraft gate IMAGE` invocation is byte-identical -- same flags, same --json
-#       transcript OBJECT (not an array), same 0/1/2/3/4 exit codes, same order of operations
-#       (preflight before the store is even loaded). Batch mode is entered only when --batch
-#       is given or more than one IMAGE is named, and the single path below is the original
-#       body, unmoved;
-#   (2) the four-way exit contract is not collapsed. The batch gets its OWN stated aggregation
-#       rule (see the command's --help and `_batch_error`), and 4 keeps meaning could-not-run
-#       for the batch AS A WHOLE -- never "one image could not run" merged onto 2;
-#   (3) `preflight_image`'s refusal stays PER IMAGE. One unreadable file is listed by name and
-#       the other N-1 results stand. Only preflight is caught per image: a verifier-discipline
-#       refusal from inside evaluate() (GATE_SAME_FAMILY, GATE_CLIPSCORE_BANNED) is an andon
-#       halt for the whole run and is deliberately left to propagate.
-
-
-class _GateRow(NamedTuple):
-    """One image's outcome: the transcript it produced, or the refusal that stopped it.
-
-    ``error`` is the per-image exit-contract answer (``error_from_transcript``), or the
-    preflight refusal when the file could not be read at all. ``None`` means that image passed.
-    """
-
-    path: Path
-    transcript: Any | None
-    error: PromptCraftError | None
-
-
-_COULD_NOT_RUN_CODES = frozenset({"GATE_UNAVAILABLE", "IO_GATE_INPUT"})
-_UNCONFIRMED_CODES = frozenset({"PARTIAL_UNCONFIRMED", "PARTIAL_TIER_CENSUS"})
-
+# Keep target selection and output formatting in the CLI. The core owns
+# per-image preflight, verifier reuse and the batch exit contract.
 
 def _gate_targets(images: list[Path], batch: Path | None, pattern: str) -> list[Path]:
     """Every image this invocation gates, in a deterministic order, or a refusal.
@@ -652,32 +616,20 @@ def _gate_targets(images: list[Path], batch: Path | None, pattern: str) -> list[
     return ordered
 
 
-def _batch_summary(rows: list[_GateRow]) -> list[str]:
-    """The one line a reader looks at after N transcripts, plus the unreadable files.
-
-    The counts are the four outcomes the exit contract distinguishes, in the same order the
-    exit-code table lists them, so the summary and the exit code cannot be read as saying
-    different things. The unreadable images get their own row rather than a parenthetical:
-    they are the half of the run that produced no verdict at all, and burying them beside a
-    count is how "one file was missing" becomes invisible in a green log.
-
-    The skipped-atom census gets a row for the same reason (Phase 9, N4): a half-installed
-    gate can skip 15 of 18 required atom-checks while the counts above read "3 failed", and
-    this summary is the only line a batch user reads. The single-image path already prints
-    its census ("tiers executed: 1 of 2"); a batch must not say less than one image does.
-    """
+def _batch_summary(rows: list[BatchImageResult]) -> list[str]:
+    """Summarize every verdict, including unreadable images and skipped checks."""
     from ..core.gate.thresholds import Zone
 
-    passed = [r for r in rows if r.error is None]
-    failed = [r for r in rows if r.error is not None and r.error.code == "GATE_FAIL"]
-    unconfirmed = [r for r in rows if r.error is not None and r.error.code in _UNCONFIRMED_CODES]
-    unrun = [r for r in rows if r.error is not None and r.error.code in _COULD_NOT_RUN_CODES]
+    passed = [r for r in rows if r.passed]
+    failed = [r for r in rows if r.exit_code == 2]
+    unconfirmed = [r for r in rows if r.exit_code == 3]
+    unrun = [r for r in rows if r.could_not_run]
     lines = [
         f"{len(rows)} images: {len(passed)} passed, {len(failed)} failed, "
         f"{len(unconfirmed)} unconfirmed, {len(unrun)} could not run"
     ]
     if unrun:
-        lines.append("could not run: " + id_list(str(r.path) for r in unrun))
+        lines.append("could not run: " + id_list(r.image_path for r in unrun))
     skipped = 0
     required_total = 0
     for r in rows:
@@ -695,93 +647,18 @@ def _batch_summary(rows: list[_GateRow]) -> list[str]:
     return lines
 
 
-def _batch_error(rows: list[_GateRow]) -> PromptCraftError | None:
-    """The batch's aggregate exit contract. ``None`` means every image passed (exit 0).
-
-    THE RULE, stated once here and quoted in the command's --help:
-
-      * a contract that declares no required atom refuses the whole run (exit 1) -- it is the
-        same contract for every image, so no image can change the answer;
-      * could-not-run on ANY image makes the whole run exit 4 only if NOTHING scored;
-      * otherwise the worst SCORED outcome wins -- any failed required atom is 2, else any
-        unconfirmed roll-up is 3, else 0 -- and the images nobody could read are listed
-        rather than folded onto that number.
-
-    The CODES are the single-image ones, deliberately: STABILITY.md tells callers to parse the
-    code, and "a required atom failed" means the same thing whether one image or twenty were
-    graded. Only the MESSAGE is batch-shaped, naming how many and which.
-    """
-    unusable = next(
-        (r.error for r in rows if r.error is not None and r.error.code == "CONTRACT_NO_REQUIRED_ATOM"),
-        None,
-    )
-    if unusable is not None:
-        return unusable
-    scored = [r for r in rows if r.transcript is not None and r.transcript.scored_required()]
-    if not scored:
-        unrun = [r for r in rows if r.error is not None and r.error.code in _COULD_NOT_RUN_CODES]
-        return PromptCraftError(
-            "GATE_UNAVAILABLE",
-            f"no image produced a score on any required atom "
-            f"({len(rows)} image(s), {len(unrun)} of them could not be read or scored)",
-            hint="Nothing was graded, so this batch is could-not-run rather than a failure. "
-            "Run `pcraft doctor`: it names what a verifier needs -- the [image] extra, or "
-            "the model-tier packages no extra declares (t2v-metrics, ai-eyes-mcp) -- and "
-            "check that the images listed above are readable.",
-        )
-    failed = [r for r in rows if r.error is not None and r.error.code == "GATE_FAIL"]
-    if failed:
-        return PromptCraftError(
-            "GATE_FAIL",
-            f"{len(failed)} of {len(rows)} image(s) failed a required atom: "
-            + id_list(str(r.path) for r in failed),
-            hint="Each image's own transcript is printed above, with the atom, its score and "
-            "the band that graded it. Images that could not be read are counted separately "
-            "and never merged onto this code.",
-        )
-    unconfirmed = [r for r in rows if r.error is not None and r.error.code in _UNCONFIRMED_CODES]
-    if unconfirmed:
-        return PromptCraftError(
-            "PARTIAL_UNCONFIRMED",
-            f"{len(unconfirmed)} of {len(rows)} image(s) are unconfirmed after a real score: "
-            + id_list(str(r.path) for r in unconfirmed),
-            hint="This is the human band, not a pass. No image failed outright, so the batch "
-            "takes the worst SCORED outcome, which is this one.",
-        )
-    return None
-
-
-def _batch_documents(rows: list[_GateRow]) -> list[dict]:
-    """The ``--json`` array: one row per image, always keyed by the image it graded.
-
-    ``image_path`` is F-8cfaf7ec's additive field on ``GateTranscript`` and lands in the
-    core-gate-loop domain. This layer fills it in when the transcript does not carry it (or
-    carries the empty default), because the CLI is the thing that CHOSE the path it handed to
-    ``evaluate`` -- so a batch document says which pixels each verdict is about both before
-    and after that field exists, and never disagrees with it once it does.
-
-    An image that could not be read still gets a row. Dropping it would leave a caller
-    counting N-1 rows for N arguments with nothing saying which one went missing -- exactly
-    the ambiguity AssetRecord.image_path was added to end. Those rows carry ``error`` and no
-    verdicts, which is what actually happened.
-    """
+def _batch_documents(rows: list[BatchImageResult]) -> list[dict]:
+    """Emit one transcript or coded refusal per image, in argument order."""
     docs: list[dict] = []
     for row in rows:
         if row.transcript is not None:
             doc = json.loads(row.transcript.model_dump_json())
-            if not doc.get("image_path"):
-                doc["image_path"] = str(row.path)
-        elif row.error is not None:
-            doc = {
-                "image_path": str(row.path),
-                "error": {"code": row.error.code, "message": row.error.message},
-            }
+            doc["image_path"] = row.image_path
         else:
-            # Not constructible by the loop that fills `rows` -- an image either produced a
-            # transcript or produced the refusal that stopped it. The row is emitted anyway
-            # rather than dropped: "one row per image" is the property a caller counts on, and
-            # a silently short array is the exact ambiguity this document exists to remove.
-            doc = {"image_path": str(row.path)}
+            doc = {
+                "image_path": row.image_path,
+                "error": {"code": row.code, "message": row.message},
+            }
         docs.append(doc)
     return docs
 
@@ -821,12 +698,10 @@ def gate(
     them, printing a transcript per image, then a summary line; --json then emits
     an ARRAY of transcripts, each keyed by the image_path it graded.
 
-    A batch aggregates the same codes by this rule: could-not-run on ANY image
-    makes the whole run exit 4 only if NOTHING scored. Otherwise the worst SCORED
-    outcome wins -- a failed required atom anywhere is 2, else an unconfirmed
-    roll-up anywhere is 3, else 0 -- and the images that could not be read are
-    listed by name instead of being folded onto that code. An empty batch is
-    exit 1, never 0: gating nothing is not gating cleanly.
+    A batch exits 4 if any image could not run, even when others passed
+    or failed. Each image keeps its own result. Otherwise a failed check
+    takes precedence (2), followed by unconfirmed (3), then all passed (0).
+    Empty batches and unusable contracts are refused (1).
     """
     import pcraft.domains.image  # noqa: F401  (registers the plugin)
 
@@ -862,32 +737,22 @@ def gate(
             if err is not None:
                 _emit(err, debug)
             return
-        rows: list[_GateRow] = []
-        for path in targets:
-            try:
-                preflight_image(path)
-            except PromptCraftError as unreadable:
-                # Per image, on purpose (must-not-break 3): one file nobody can open does not
-                # void the other N-1 verdicts. Only THIS refusal is caught here -- a verifier
-                # discipline failure inside evaluate() below is an andon halt and propagates.
-                rows.append(_GateRow(path=path, transcript=None, error=unreadable))
-                continue
-            transcript = harness.evaluate(dag, str(path), verifiers, table, generator_family=family)
-            rows.append(
-                _GateRow(path=path, transcript=transcript, error=error_from_transcript(transcript))
-            )
+        from ..core.gate.batch import error_from_batch, evaluate_batch
+
+        report = evaluate_batch(dag, targets, verifiers, table, generator_family=family)
+        rows = report.results
         for row in rows:
-            _say(f"image: {row.path}", as_json=as_json)
+            _say(f"image: {row.image_path}", as_json=as_json)
             if row.transcript is not None:
                 _say(format_transcript(row.transcript, dag=dag), as_json=as_json)
-            elif row.error is not None:
-                _say(f"  {row.error.code}: {row.error.message}", as_json=as_json)
+            else:
+                _say(f"  {row.code}: {row.message}", as_json=as_json)
             _say("", as_json=as_json)
         for line in _batch_summary(rows):
             _say(line, as_json=as_json)
         if as_json:
             _emit_json(_batch_documents(rows))
-        err = _batch_error(rows)
+        err = error_from_batch(report)
         if err is not None:
             _emit(err, debug)
     except PromptCraftError as err:
