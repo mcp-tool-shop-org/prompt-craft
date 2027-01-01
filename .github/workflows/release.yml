@@ -1,9 +1,8 @@
 # Publishing prompt-craft — PyPI, npm, and signed immutable GitHub Release, from a tag, by OIDC.
 #
 # WHY THERE IS NO PUSH TRIGGER. Publishing is irreversible: a version number, once taken
-# on either registry, is taken forever. A push trigger would make every commit a candidate
-# for that. The release event is a deliberate human act, which is the kind of thing that
-# should be able to reach a registry.
+# on either registry, is taken forever. Stage new releases by dispatching on a tag with
+# dry_run=false. A published release can proceed only if its assets are already complete.
 #
 # `workflow_dispatch` defaults `dry_run: true`, so an accidental dispatch proves the gates
 # without entering the `release` environment, staging a release, or reaching any registry.
@@ -95,6 +94,7 @@ jobs:
 
   stage-draft:
     needs: verify
+    environment: release
     runs-on: ubuntu-latest
     timeout-minutes: 15
     if: ${{ github.event_name != 'workflow_dispatch' || !inputs.dry_run }}
@@ -134,7 +134,7 @@ jobs:
             cosign sign-blob --yes --bundle "${artifact}.sigstore.json" "${artifact}"
           done
 
-      - name: Stage signed assets onto draft GitHub Release
+      - name: Stage draft assets or verify the published asset set
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -146,8 +146,20 @@ jobs:
             if [ "$IS_DRAFT" = "true" ]; then
               gh release upload "$TAG" release-assets/* --clobber --repo "$GH_REPO"
             else
-              echo "Immutable release $TAG is already published; skipping asset mutation."
+              # Published releases are immutable. An incomplete one must stop both registries.
+              gh release view "$TAG" --repo "$GH_REPO" --json assets > "$RUNNER_TEMP/assets.json"
+              for artifact in release-assets/*; do
+                if ! jq -e --arg name "$(basename "$artifact")" \
+                  'any(.assets[]; .name == $name and .state == "uploaded" and .size > 0)' \
+                  "$RUNNER_TEMP/assets.json" >/dev/null; then
+                  echo "::error::Published release $TAG lacks a completed $(basename "$artifact") asset -- stop publication and review the immutable release. Use a fresh version and approve staging on its tag before publishing."
+                  exit 1
+                fi
+              done
             fi
+          elif [ "$GITHUB_EVENT_NAME" = "release" ]; then
+            echo "::error::Cannot inspect published release $TAG -- verify release visibility and permissions before retrying this run."
+            exit 1
           else
             gh release create "$TAG" \
               --repo "$GH_REPO" \
