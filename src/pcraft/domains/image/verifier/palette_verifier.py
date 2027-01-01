@@ -46,6 +46,39 @@ _PALETTE_READ_HINT = (
 )
 
 
+def _read_rgb_image(path: str | Path):
+    """Read a checked RGB image, or return None for the stdlib-only installation."""
+    try:
+        from PIL import Image  # type: ignore
+    except ImportError:
+        return None
+
+    # Read one snapshot for both the short-row guard and Pillow. For ordinary
+    # unfiltered RGB plates reuse the guard's bounded decode, including its row checks.
+    data = Path(path).read_bytes()
+    with Image.open(BytesIO(data)) as source:
+        width, height = source.size
+        rows = bytearray()
+        measured = _png_complete_rows(data, rows)
+        if measured is not None:
+            w, h, count = measured
+            if count < h:
+                raise _short_png_error(path, w, h, count * w)
+        stride = 1 + 3 * width
+        if (
+            measured == (width, height, height)
+            and source.mode == "RGB"
+            and len(rows) == stride * height
+            and not any(rows[::stride])
+        ):
+            del rows[::stride]
+            image = Image.frombytes("RGB", source.size, bytes(rows))
+        else:
+            image = source.convert("RGB")
+        rows.clear()
+    return image
+
+
 class PaletteVerifier:
     family = "palette-hist"
     tier = 0
@@ -135,9 +168,8 @@ class PaletteVerifier:
     def _measure(
         self, path: str, atom_id: str, region: str | None, colours: list[tuple[int, int, int]]
     ) -> list[float] | None:
-        try:
-            from PIL import Image  # type: ignore
-        except ImportError:
+        image = _read_rgb_image(path)
+        if image is None:
             pixels, width, height = load_rgb_sized(path)
             if region is not None:
                 box = region_window(width, height, region, atom_id=atom_id)
@@ -145,29 +177,7 @@ class PaletteVerifier:
                 pixels = crop_pixels(pixels, width, height, box)
             return [_presence(pixels, rgb) for rgb in colours] if pixels else None
 
-        # Read one snapshot for both the short-row guard and Pillow. For ordinary
-        # unfiltered RGB plates reuse the guard's bounded decode, including its row checks.
-        data = Path(path).read_bytes()
-        with Image.open(BytesIO(data)) as source:
-            width, height = source.size
-            rows = bytearray()
-            measured = _png_complete_rows(data, rows)
-            if measured is not None:
-                w, h, count = measured
-                if count < h:
-                    raise _short_png_error(path, w, h, count * w)
-            stride = 1 + 3 * width
-            if (
-                measured == (width, height, height)
-                and source.mode == "RGB"
-                and len(rows) == stride * height
-                and not any(rows[::stride])
-            ):
-                del rows[::stride]
-                image = Image.frombytes("RGB", source.size, bytes(rows))
-            else:
-                image = source.convert("RGB")
-            rows.clear()
+        width, height = image.size
         if region is not None:
             box = region_window(width, height, region, atom_id=atom_id)
             self.last_region = {"region": region, "box": box, "frame": (width, height)}

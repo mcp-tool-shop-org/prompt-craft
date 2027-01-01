@@ -16,6 +16,7 @@ import pcraft.domains.image  # noqa: F401
 from pcraft.core.contract.compile_questions import CheckType, Polarity, Question, Severity
 from pcraft.core.contract.schema import Spatial, SpatialKind
 from pcraft.core.plugin import get
+from pcraft.domains.image import scaffold as sc
 from pcraft.domains.image.generator.reference_lock import assemble
 from pcraft.domains.image.verifier import palette_verifier as pv
 from pcraft.domains.image.verifier.palette_verifier import PaletteVerifier, Tier0Router
@@ -48,6 +49,7 @@ def test_palette_reuses_unfiltered_scanlines(tmp_path, monkeypatch):
         pytest.fail("unfiltered plate should reuse the verified RGB rows")
 
     monkeypatch.setattr(PngImagePlugin.PngImageFile, "convert", duplicate_decode)
+    assert sc.dominant_hex(path) == ["#3a3a3a"]
     verifier = PaletteVerifier()
     assert verifier.score(str(path), _q(["#3a3a3a", "#ffffff", "#00ff00"])) == 0.3333
 
@@ -1038,3 +1040,87 @@ def test_the_router_carries_the_screens_full_frame_note_too(tmp_path):
     router.score(path, q)
     detail = router.score_detail(path, q)
     assert detail and "chest-center" in detail and "full frame" in detail.lower()
+
+
+@pytest.mark.parametrize("stdlib", [False, True])
+def test_scaffold_short_plate_and_fallback(tmp_path, monkeypatch, stdlib):
+    if stdlib:
+        _hide_pillow(monkeypatch)
+    path = tmp_path / "plate.png"
+    path.write_bytes(_png(10, 10, rows=2))
+    with pytest.raises(PromptCraftError) as exc:
+        sc.dominant_hex(path)
+    assert exc.value.code == "RUNTIME_VERIFIER_CALL_FAILED"
+    path.write_bytes(_png(10, 10, rows=10))
+    assert sc.dominant_hex(path) == ["#3a3a3a"]
+
+
+@_needs_pillow
+def test_scaffold_weights_ties_and_presence_floor(tmp_path):
+    from PIL import Image
+
+    # Reverse the tied colours in raster order. The first bucket averages
+    # 2.5 (round to even), then the nearby red member is suppressed.
+    pixels = (
+        [(255, 255, 255)] * 490
+        + [(1, 0, 0)] * 245
+        + [(4, 0, 0)] * 245
+        + [(16, 0, 0)] * 13
+        + [(0, 255, 0)] * 4
+        + [(0, 0, 255)] * 3
+    )
+    image = Image.new("RGB", (100, 10))
+    image.putdata(pixels)
+    path = tmp_path / "ties.png"
+    image.save(path)
+    assert sc.dominant_hex(path) == ["#020000", "#ffffff", "#00ff00"]
+    assert sc.dominant_hex(path, max_colours=1) == ["#020000"]
+
+
+@_needs_pillow
+def test_scaffold_combines_partial_tiles_before_rounding(tmp_path):
+    from PIL import Image
+
+    # 8192 distinct shades force the tiled path. The two 4096-pixel
+    # buckets tie and their means are neighbours, so only the first survives.
+    pixels = [(r, g, b) for r in range(32) for g in range(16) for b in range(16)]
+    image = Image.new("RGB", (129, 129))
+    image.putdata(pixels + [(250, 250, 250)] * (129**2 - len(pixels)))
+    path = tmp_path / "tiles.png"
+    image.save(path)
+    assert sc.dominant_hex(path) == ["#fafafa", "#080808"]
+
+
+def test_scaffold_measures_each_plate_once_per_call(tmp_path, monkeypatch):
+    first = write_solid_png(tmp_path / "first.png", (255, 0, 0), size=8)
+    second = write_solid_png(tmp_path / "second.png", (0, 255, 0), size=8)
+    sheet = sc.ReferenceSheet(
+        tmp_path,
+        "team",
+        "hero",
+        first,
+        second,
+        "test",
+        (
+            sc.Trait("coat", "palette", "faction"),
+            sc.Trait("hat", "palette", "faction"),
+            sc.Trait("boots", "palette", "character"),
+        ),
+    )
+    calls = []
+    measure = sc.dominant_hex
+
+    def spy(plate, **kwargs):
+        calls.append(Path(plate))
+        return measure(plate, **kwargs)
+
+    monkeypatch.setattr(sc, "dominant_hex", spy)
+    seeded = sc._seed_atoms(sheet, max_colours=4)
+    assert calls == [first, second]
+    coat, hat = seeded.faction_atoms
+    assert coat.enum == hat.enum == ["#ff0000"]
+    assert coat.enum is not hat.enum
+    assert seeded.character_atoms[0].enum == ["#00ff00"]
+    write_solid_png(first, (0, 0, 255), size=8)
+    assert sc._seed_atoms(sheet, max_colours=4).palette_enum == ["#0000ff"]
+    assert calls == [first, second, first, second]

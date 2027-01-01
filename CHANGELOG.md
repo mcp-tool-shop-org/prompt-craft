@@ -11,6 +11,12 @@ has never been able to prove. The `[image]` path has now executed once on the 50
 
 ## [Unreleased]
 
+### Changed
+
+- Reference scaffolding now measures each shared palette plate once per call.
+  With Pillow installed, it counts colours in bounded histograms while preserving
+  the ordered palette and rejecting incomplete PNG rows.
+
 ### Fixed
 
 - Multi-image `pcraft gate` now uses the library's batch exit rule. If any
