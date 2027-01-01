@@ -5,7 +5,7 @@
     python verify.py --installed  # after pip install -e ".[dev]"
     python verify.py --audit      # + the dependency audit (needs the network)
 
-Legs: version coherence (--installed only), lint, typecheck, the suite,
+Legs: version coherence (--installed only), format, lint, typecheck, the suite,
 the suite under -O (gates must still raise), the wheel and sdist, and a
 smoke of that built wheel installed into a throwaway venv.
 --basetemp is always set so Windows dead-symlink cleanup does not look
@@ -400,6 +400,12 @@ def main(argv: list[str] | None = None) -> int:
         # and mypy aborting on a numpy stub while still reading as configured. It was
         # closed while both tools were already clean on it, which is the only cheap
         # moment to close such a thing.
+        _run(
+            "format",
+            [py, "-m", "ruff", "format", "--check", "src", "tests", "fuzz", "verify.py"],
+            env,
+            ran,
+        )
         _run("lint", [py, "-m", "ruff", "check", "src", "tests", "fuzz", "verify.py"], env, ran)
         _run("typecheck", [py, "-m", "mypy", "src", "verify.py"], env, ran)
         pytest = [py, "-m", "pytest", "-W", "error", "-q", f"--basetemp={scratch / 't'}"]

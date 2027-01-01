@@ -32,10 +32,14 @@ uv run python verify.py --installed
 Run individual checks directly:
 
 ```bash
+uv run ruff format --check src tests fuzz verify.py
 uv run ruff check src tests fuzz verify.py
 uv run mypy src verify.py
 uv run pytest -W error -q
 ```
+
+Opt into staged Python format checks with `git config --local core.hooksPath .githooks`.
+The hook uses the same locked Ruff version as CI and checks only staged content.
 
 ## Dependency Audits and Repository Map
 

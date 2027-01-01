@@ -1,4 +1,4 @@
-# Studio Actions rules: ubuntu-latest only, paths-gated, workflow_dispatch
+# Studio Actions rules: ubuntu-latest only, paths-gated pushes, workflow_dispatch
 # fallback, concurrency with cancel-in-progress. One OS.
 name: ci
 
@@ -11,6 +11,7 @@ on:
       - "pyproject.toml"
       - "uv.lock"
       - "verify.py"
+      - ".githooks/**"
       - ".github/workflows/**"
       - "atlas/**"
       - "site/package.json"
@@ -18,21 +19,9 @@ on:
       - "site/astro.config.mjs"
       # Codecov reads its status and comment settings from this file.
       - "codecov.yml"
+  # Report verification on every PR to main, including documentation-only changes.
   pull_request:
-    paths:
-      - "src/**"
-      - "tests/**"
-      - "fuzz/**"
-      - "pyproject.toml"
-      - "uv.lock"
-      - "verify.py"
-      - ".github/workflows/**"
-      - "atlas/**"
-      - "site/package.json"
-      - "site/package-lock.json"
-      - "site/astro.config.mjs"
-      # Codecov reads its status and comment settings from this file.
-      - "codecov.yml"
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -86,7 +75,7 @@ jobs:
       - name: Lint (ruff)
         run: uv run ruff check src tests fuzz verify.py
 
-      - name: Verify (lint, typecheck, pytest -W error, -O, build, wheel smoke)
+      - name: Verify (ruff format --check, lint, typecheck, pytest -W error, -O, build, wheel smoke)
         id: tests
         run: uv run python verify.py --installed
 

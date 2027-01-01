@@ -204,7 +204,7 @@ def test_the_suite_is_still_a_leg():
 def test_static_legs_run_before_the_suite():
     """Ordering is deliberate: seconds-long checks should not queue behind the suite."""
     labels = list(_verify_legs())
-    for fast in ("lint", "typecheck"):
+    for fast in ("format", "lint", "typecheck"):
         assert fast in labels, f"verify.py has no {fast!r} leg"
         assert labels.index(fast) < labels.index("suite"), (
             f"{fast!r} leg runs after the suite; put the fast static checks first"

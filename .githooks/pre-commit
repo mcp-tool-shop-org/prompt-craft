@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+git diff --cached --name-only -z --diff-filter=ACMR -- src tests fuzz verify.py |
+while IFS= read -r -d '' path; do
+  case "$path" in
+    *.py|*.pyi)
+      git show ":$path" | uv run --frozen --extra dev ruff format --check --stdin-filename "$path" -
+      ;;
+  esac
+done
