@@ -13,6 +13,7 @@ import pytest
 
 from pcraft.core.contract.compile_questions import Polarity, Question, compile_questions
 from pcraft.core.contract.schema import CheckType, Severity
+from pcraft.domains.image import ImagePlugin
 from pcraft.domains.image.verifier.dsg_expand import claim_of, template_expand
 from pcraft.domains.image.verifier.dsg_verifier import ENTITY_ABSENT, DSGVerifier
 from pcraft.errors import PromptCraftError
@@ -50,6 +51,33 @@ def _install_fake_answerer(monkeypatch, scores: dict[str, float] | float):
     fake.VQAScore = _Answerer
     monkeypatch.setitem(sys.modules, "t2v_metrics", fake)
     return seen
+
+
+@pytest.mark.parametrize("order", [(1, 2), (2, 1)])
+def test_plugin_shares_one_lazy_answerer_per_verifier_set(monkeypatch, order):
+    seen = _install_fake_answerer(monkeypatch, 0.8)
+    module = sys.modules["t2v_metrics"]
+    construct = module.VQAScore
+    loads = []
+
+    def counted(model):
+        loads.append(model)
+        return construct(model=model)
+
+    monkeypatch.setattr(module, "VQAScore", counted)
+    tiers = ImagePlugin().verifiers()
+    assert not loads
+    for tier in order:
+        assert tiers[tier].score("fixture.png", _q("Is the tabard crimson?")) is not None
+    assert len(seen) >= 2
+    assert loads == [tiers[1].model_id]
+    assert tiers[2]._get_answerer() is tiers[1]._get_scorer()
+
+    other = DSGVerifier(answerer_model="other", shared_vqa=tiers[1])
+    assert other._get_answerer() is not tiers[1]._get_scorer()
+    assert loads == [tiers[1].model_id, "other"]
+    assert ImagePlugin().verifiers()[1]._get_scorer() is not tiers[1]._get_scorer()
+    assert len(loads) == 3
 
 
 def test_weapon_claim_expands_to_entity_attribute_and_relation():
