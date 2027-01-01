@@ -1320,6 +1320,32 @@ def _scaffold(tmp_path, out=None, **overrides):
     )
 
 
+@pytest.mark.parametrize("field", ["faction_plate", "character_plate", "palette"])
+def test_sheet_only_binds_plates_inside_its_directory(tmp_path, field):
+    external = _plate_png(tmp_path / "outside.png", [_ASH, _BONE])
+    value = "../" + external.name
+    if field == "palette":
+        overrides = {"traits": [{"id": "palette", "kind": "palette", "plate": value}]}
+    else:
+        overrides = {field: value}
+    with pytest.raises(PromptCraftError) as exc:
+        _scaffold(tmp_path, **overrides)
+    assert exc.value.code == "INPUT_SCAFFOLD_PLATE"
+    assert not (tmp_path / "contracts").exists()
+
+
+def test_sheet_rejects_absolute_names_and_links_to_external_plates(tmp_path):
+    from pcraft.domains.image.scaffold import read_reference_sheet
+
+    external = _plate_png(tmp_path / "outside.png", [_ASH, _BONE])
+    sheet = _sheet(tmp_path, character_plate="link.png")
+    (sheet.parent / "link.png").symlink_to(external)
+    for value in ["link.png", str(external), str(sheet.parent / "plates" / "face.png")]:
+        with pytest.raises(PromptCraftError) as exc:
+            read_reference_sheet(_sheet(tmp_path, character_plate=value))
+        assert exc.value.code == "INPUT_SCAFFOLD_PLATE"
+
+
 def test_the_scaffold_emits_both_halves_and_they_load_back_through_the_loader(tmp_path):
     """Emit BOTH, and prove it by the only means that counts: re-read the written files through
     the SAME ContractStore/_read_contract/resolve() path a hand-written pair goes through. A
