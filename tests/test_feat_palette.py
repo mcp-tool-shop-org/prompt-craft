@@ -28,6 +28,43 @@ _HAS_PILLOW = importlib.util.find_spec("PIL") is not None
 _needs_pillow = pytest.mark.skipif(not _HAS_PILLOW, reason="the Pillow branch needs Pillow installed")
 
 
+def test_weighted_presence_preserves_fraction_and_stops_at_the_floor():
+    def counts():
+        yield 4, (36, 0, 0)
+        pytest.fail("already reached the presence floor")
+
+    assert pv._weighted_presence(counts(), 1000, (0, 0, 0)) == 1.0
+    assert pv._weighted_presence([(3, (36, 0, 0)), (997, (37, 0, 0))], 1000, (0, 0, 0)) == 0.75
+    assert pv._presence([], (0, 0, 0)) == 0.0
+
+
+@_needs_pillow
+def test_palette_reuses_unfiltered_scanlines(tmp_path, monkeypatch):
+    from PIL import PngImagePlugin
+
+    path = write_solid_png(tmp_path / "plate.png", (58, 58, 58), size=1024)
+
+    def duplicate_decode(*args, **kwargs):
+        pytest.fail("unfiltered plate should reuse the verified RGB rows")
+
+    monkeypatch.setattr(PngImagePlugin.PngImageFile, "convert", duplicate_decode)
+    verifier = PaletteVerifier()
+    assert verifier.score(str(path), _q(["#3a3a3a", "#ffffff", "#00ff00"])) == 0.3333
+
+
+@_needs_pillow
+def test_high_entropy_palette_matches_full_reference(tmp_path):
+    from PIL import Image
+
+    path = tmp_path / "many-colours.png"
+    pixels = [(i % 256, i // 256, 120) for i in range(128 * 128)]
+    image = Image.new("RGB", (128, 128))
+    image.putdata(pixels)
+    image.save(path)
+    expected = pv._presence(pixels, (10, 50, 120))
+    assert PaletteVerifier().score(str(path), _q(["#0a3278"])) == round(expected, 4)
+
+
 def _q(enum: list[str]) -> Question:
     return Question(
         atom_id="palette",
