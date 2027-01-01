@@ -41,7 +41,9 @@ def is_mock_identity(identifier: str) -> bool:
     return identifier.split("@", 1)[0].startswith(MOCK_ID_PREFIXES)
 
 
-def write_solid_png(path: str | Path, rgb: tuple[int, int, int] = (58, 58, 58), size: int = 64) -> Path:
+def write_solid_png(
+    path: str | Path, rgb: tuple[int, int, int] = (58, 58, 58), size: int = 64
+) -> Path:
     """Write a minimal valid solid-colour PNG (pure stdlib -- no Pillow)."""
     w = h = size
     row = bytes([0]) + bytes(rgb) * w  # filter byte 0 + RGB pixels
@@ -49,7 +51,9 @@ def write_solid_png(path: str | Path, rgb: tuple[int, int, int] = (58, 58, 58), 
 
     def chunk(typ: bytes, data: bytes) -> bytes:
         body = typ + data
-        return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+        return (
+            struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+        )
 
     png = (
         b"\x89PNG\r\n\x1a\n"
@@ -70,11 +74,17 @@ class StubGenerator:
     generator_id = "stub.sdxl.v0"
     family = "stable-diffusion"
 
-    def __init__(self, out_dir: str | Path = "records/_stub_images", color: tuple[int, int, int] = (58, 58, 58)):
+    def __init__(
+        self,
+        out_dir: str | Path = "records/_stub_images",
+        color: tuple[int, int, int] = (58, 58, 58),
+    ):
         self.out_dir = Path(out_dir)
         self.color = color
 
-    def generate(self, prompt: str, negative_prompt: str, conditioning: dict, seed: int) -> GenerationResult:
+    def generate(
+        self, prompt: str, negative_prompt: str, conditioning: dict, seed: int
+    ) -> GenerationResult:
         # INPAINT_REGION keeps the seed and varies the file so the named action is
         # not a byte-identical regenerate of stub_seed{N}.png.
         suffix = "_inpaint" if conditioning.get("inpaint_from") else ""

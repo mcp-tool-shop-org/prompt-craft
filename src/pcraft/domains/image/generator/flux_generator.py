@@ -98,7 +98,9 @@ class FluxGenerator:
         path.write_text(json.dumps(graph, indent=2), encoding="utf-8")
         return path
 
-    def generate(self, prompt: str, negative_prompt: str, conditioning: dict, seed: int) -> GenerationResult:
+    def generate(
+        self, prompt: str, negative_prompt: str, conditioning: dict, seed: int
+    ) -> GenerationResult:
         conditioning = cond.assert_refs_readable(conditioning, generator_id=self.generator_id)
         cond.refuse_unimplemented_identity(self.generator_id, conditioning)
         # F-43da2300 (ordering): a wrong-family identity lock is refused BEFORE the reference branch

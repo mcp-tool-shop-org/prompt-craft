@@ -272,8 +272,7 @@ def refuse_unmeasured_identity_family(generator_id: str, family: str, conditioni
     if lora_refs(conditioning):
         raise PromptCraftError(
             "GATE_CONDITIONING_UNSUPPORTED",
-            f"{generator_id} (family={family}) cannot apply method=lora. "
-            "That is the SDXL encoder.",
+            f"{generator_id} (family={family}) cannot apply method=lora. That is the SDXL encoder.",
             hint="Load a LoRA on SDXL, or use method=reference on Flux.",
         )
     if instantid_refs(conditioning):

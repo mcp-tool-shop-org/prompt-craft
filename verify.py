@@ -80,6 +80,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
+
 def _declared_version() -> str:
     """The version pyproject declares.
 
@@ -133,9 +134,7 @@ def _installed_extras() -> list[str]:
     data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     groups = data["project"].get("optional-dependencies", {})
     return sorted(
-        name
-        for name, reqs in groups.items()
-        if all(_is_installed(_req_name(r)) for r in reqs)
+        name for name, reqs in groups.items() if all(_is_installed(_req_name(r)) for r in reqs)
     )
 
 
@@ -190,13 +189,10 @@ def _audit(py: str, env: dict[str, str], ran: list[str]) -> tuple[list, list]:
     function of the tree. It runs last for the reason ci.yml already gives: a red audit
     on a tree whose suite is broken tells you nothing about the dependency.
     """
-    cmd = [py, "-m", "pip_audit", "--skip-editable", "--format=json",
-           "--progress-spinner", "off"]
+    cmd = [py, "-m", "pip_audit", "--skip-editable", "--format=json", "--progress-spinner", "off"]
     print(f"-- dependency audit: {' '.join(cmd)}")
     print(f"   extras installed: {', '.join(_installed_extras()) or 'none'}")
-    proc = subprocess.run(
-        cmd, cwd=ROOT, env=env, capture_output=True, text=True, check=False
-    )
+    proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, check=False)
     try:
         payload = json.loads(proc.stdout)
     except json.JSONDecodeError:
@@ -367,7 +363,7 @@ def main(argv: list[str] | None = None) -> int:
         "--audit",
         action="store_true",
         help="also run the dependency audit (needs the network; off by default so "
-             "the gate stays hermetic and a function of the tree)",
+        "the gate stays hermetic and a function of the tree)",
     )
     args = ap.parse_args(argv)
 
@@ -422,8 +418,12 @@ def main(argv: list[str] | None = None) -> int:
         _run("suite", pytest, env, ran)
         env_o = env.copy()
         env_o["PYTHONOPTIMIZE"] = "1"
-        _run("suite under -O", [py, "-O", "-m", "pytest", "-q",
-                                f"--basetemp={scratch / 'to'}"], env_o, ran)
+        _run(
+            "suite under -O",
+            [py, "-O", "-m", "pytest", "-q", f"--basetemp={scratch / 'to'}"],
+            env_o,
+            ran,
+        )
         dist = scratch / "dist"
         dist.mkdir()
         _run("build", [py, "-m", "build", "--outdir", str(dist)], env, ran)
@@ -446,8 +446,12 @@ def main(argv: list[str] | None = None) -> int:
         # and a function of the tree; the cost is that it proves nothing about whether the
         # wheel's DEPENDENCY METADATA resolves on a clean machine, which is stated in the
         # smoke script's docstring rather than left to be assumed either way.
-        _run("wheel smoke venv",
-             [py, "-m", "venv", "--system-site-packages", str(venv_dir)], smoke_env, ran)
+        _run(
+            "wheel smoke venv",
+            [py, "-m", "venv", "--system-site-packages", str(venv_dir)],
+            smoke_env,
+            ran,
+        )
         venv_py = str(_venv_python(venv_dir))
         if Path(sys.prefix).resolve() != Path(sys.base_prefix).resolve():
             import sysconfig
@@ -466,14 +470,36 @@ def main(argv: list[str] | None = None) -> int:
         # editable, and --force-reinstall would UNINSTALL it from there -- breaking the
         # developer's environment as a side effect of verifying. --ignore-installed simply
         # installs into the venv and leaves everything outside it alone (measured).
-        _run("wheel smoke install",
-             [venv_py, "-m", "pip", "install", "--no-deps", "--no-index",
-              "--ignore-installed", "--disable-pip-version-check", "--quiet",
-              str(wheels[0])], smoke_env, ran)
-        _run("wheel smoke",
-             [venv_py, str(ROOT / "scripts" / "wheel_smoke.py"),
-              "--tree", str(ROOT), "--expect-version", _declared_version()],
-             smoke_env, ran)
+        _run(
+            "wheel smoke install",
+            [
+                venv_py,
+                "-m",
+                "pip",
+                "install",
+                "--no-deps",
+                "--no-index",
+                "--ignore-installed",
+                "--disable-pip-version-check",
+                "--quiet",
+                str(wheels[0]),
+            ],
+            smoke_env,
+            ran,
+        )
+        _run(
+            "wheel smoke",
+            [
+                venv_py,
+                str(ROOT / "scripts" / "wheel_smoke.py"),
+                "--tree",
+                str(ROOT),
+                "--expect-version",
+                _declared_version(),
+            ],
+            smoke_env,
+            ran,
+        )
         if args.audit:
             caveats = _audit(py, env, ran)
     finally:

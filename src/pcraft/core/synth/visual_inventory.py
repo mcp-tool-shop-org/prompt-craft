@@ -95,8 +95,8 @@ def build_inventory(
     boost = set(boost_ids or [])
     rows: list[InventoryRow] = []
     for index, atom in enumerate(resolved.must_have):
-        rank = (0 if atom.severity is Severity.required else 100)
-        rank += (0 if atom.depends_on is None else 10)  # dependents after their parents
+        rank = 0 if atom.severity is Severity.required else 100
+        rank += 0 if atom.depends_on is None else 10  # dependents after their parents
         rank += index
         if atom.id in boost:
             rank -= 1000

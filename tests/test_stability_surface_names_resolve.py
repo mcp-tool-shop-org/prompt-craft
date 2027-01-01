@@ -102,31 +102,31 @@ def test_every_module_path_named_in_the_promise_imports():
 
 
 _PROMISED_SYMBOLS: list[tuple[str, str]] = [
-        ("pcraft", "package_version"),
-        ("pcraft.errors", "PromptCraftError"),
-        ("pcraft.errors", "exit_code_for"),
-        ("pcraft.sample", "load_sprite_example"),
-        ("pcraft.sample", "load_store"),
-        ("pcraft.sample", "load_workspace"),
-        ("pcraft.sample", "run_mock_loop"),
-        ("pcraft.core.contract.schema", "Contract"),
-        ("pcraft.core.contract.schema", "ResolvedContract"),
-        ("pcraft.core.contract.schema", "Atom"),
-        ("pcraft.core.contract.schema", "MustNot"),
-        ("pcraft.core.contract.schema", "Severity"),
-        ("pcraft.core.contract.schema", "CheckType"),
-        ("pcraft.core.receipt.asset_record", "AssetRecord"),
-        ("pcraft.core.receipt.asset_record", "load"),
-        ("pcraft.core.receipt.asset_record", "persist"),
-        ("pcraft.core.receipt.asset_record", "replay"),
-        ("pcraft.core.gate.harness", "GateTranscript"),
-        # F-41dfcced: promised by the harness row since it was written, checked by nothing until
-        # the doc -> test direction below started reading the table.
-        ("pcraft.core.gate.harness", "Verifier"),
-        ("pcraft.core.loop.retry_policy", "Verdict"),
-        ("pcraft.core.loop.retry_policy", "OutcomeClass"),
-        ("pcraft.core.loop.retry_policy", "RepairAction"),
-        ("pcraft.core.loop.retry_policy", "Attempt"),
+    ("pcraft", "package_version"),
+    ("pcraft.errors", "PromptCraftError"),
+    ("pcraft.errors", "exit_code_for"),
+    ("pcraft.sample", "load_sprite_example"),
+    ("pcraft.sample", "load_store"),
+    ("pcraft.sample", "load_workspace"),
+    ("pcraft.sample", "run_mock_loop"),
+    ("pcraft.core.contract.schema", "Contract"),
+    ("pcraft.core.contract.schema", "ResolvedContract"),
+    ("pcraft.core.contract.schema", "Atom"),
+    ("pcraft.core.contract.schema", "MustNot"),
+    ("pcraft.core.contract.schema", "Severity"),
+    ("pcraft.core.contract.schema", "CheckType"),
+    ("pcraft.core.receipt.asset_record", "AssetRecord"),
+    ("pcraft.core.receipt.asset_record", "load"),
+    ("pcraft.core.receipt.asset_record", "persist"),
+    ("pcraft.core.receipt.asset_record", "replay"),
+    ("pcraft.core.gate.harness", "GateTranscript"),
+    # F-41dfcced: promised by the harness row since it was written, checked by nothing until
+    # the doc -> test direction below started reading the table.
+    ("pcraft.core.gate.harness", "Verifier"),
+    ("pcraft.core.loop.retry_policy", "Verdict"),
+    ("pcraft.core.loop.retry_policy", "OutcomeClass"),
+    ("pcraft.core.loop.retry_policy", "RepairAction"),
+    ("pcraft.core.loop.retry_policy", "Attempt"),
 ]
 
 
@@ -175,7 +175,9 @@ def test_the_error_shape_exposes_code_message_and_hint():
             f"{attr} is exempted from the table check here but STABILITY.md no longer names it"
         )
     assert (err.code, err.message, err.hint) == (
-        "INPUT_STABILITY_PROBE", "probe message", "probe hint",
+        "INPUT_STABILITY_PROBE",
+        "probe message",
+        "probe hint",
     )
 
 

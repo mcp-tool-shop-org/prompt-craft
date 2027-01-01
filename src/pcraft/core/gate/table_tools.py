@@ -97,7 +97,9 @@ def lint(
     problems: list[str] = []
     for key in missing:
         near = difflib.get_close_matches(key, dead, n=1, cutoff=0.6)
-        did_you_mean = f" (this table declares {near[0]!r} -- did you mean {key!r}?)" if near else ""
+        did_you_mean = (
+            f" (this table declares {near[0]!r} -- did you mean {key!r}?)" if near else ""
+        )
         problems.append(
             f"band {key!r} is not declared, so every {key!r} atom grades against `default` "
             f"({table.default.high} / {table.default.low}) and nothing in the transcript says "
@@ -232,8 +234,7 @@ def diff(was: ThresholdTable, now: ThresholdTable) -> TableDiff:
             for k in sorted(set(was_bands) & set(now_bands))
             if (was_bands[k].high, was_bands[k].low) != (now_bands[k].high, now_bands[k].low)
         ],
-        default_retuned=(was.default.high, was.default.low)
-        != (now.default.high, now.default.low),
+        default_retuned=(was.default.high, was.default.low) != (now.default.high, now.default.low),
     )
 
 

@@ -48,7 +48,12 @@ class VQAScoreVerifier:
             try:
                 self._scorer = t2v_metrics.VQAScore(model=self.model_id)
             except Exception as err:
-                _LOG.debug("VQAScoreVerifier: scorer construction failed for model=%r: %s", self.model_id, err, exc_info=True)
+                _LOG.debug(
+                    "VQAScoreVerifier: scorer construction failed for model=%r: %s",
+                    self.model_id,
+                    err,
+                    exc_info=True,
+                )
                 raise PromptCraftError(
                     "RUNTIME_VERIFIER_INIT_FAILED",
                     f"VQAScore scorer failed to construct (model={self.model_id!r}): {err}",
@@ -80,7 +85,12 @@ class VQAScoreVerifier:
             result = scorer(images=[image_path], texts=[question.text])
             return float(result[0][0])
         except Exception as err:
-            _LOG.debug("VQAScoreVerifier: call-time failure scoring atom %r: %s", question.atom_id, err, exc_info=True)
+            _LOG.debug(
+                "VQAScoreVerifier: call-time failure scoring atom %r: %s",
+                question.atom_id,
+                err,
+                exc_info=True,
+            )
             raise PromptCraftError(
                 "RUNTIME_VERIFIER_CALL_FAILED",
                 f"VQAScore scorer raised while scoring atom {question.atom_id!r}: {err}",

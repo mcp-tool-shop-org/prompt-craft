@@ -125,7 +125,11 @@ class GateTranscript(BaseModel):
         return [v for v in self.verdicts if v.zone is Zone.FAIL and _counts(v)]
 
     def uncertain_required(self) -> list[AtomVerdict]:
-        return [v for v in self.verdicts if v.zone in (Zone.UNCERTAIN, Zone.SKIPPED, Zone.NA) and _counts(v)]
+        return [
+            v
+            for v in self.verdicts
+            if v.zone in (Zone.UNCERTAIN, Zone.SKIPPED, Zone.NA) and _counts(v)
+        ]
 
     def required_atoms(self) -> list[AtomVerdict]:
         """Every atom the gate is allowed to block on -- the denominator of "n of m scored".
@@ -176,7 +180,9 @@ def _counts(v: AtomVerdict) -> bool:
     return v.severity is Severity.required
 
 
-def _pick(check_type: CheckType, verifiers: dict[int, Verifier]) -> tuple[Verifier | None, int | None]:
+def _pick(
+    check_type: CheckType, verifiers: dict[int, Verifier]
+) -> tuple[Verifier | None, int | None]:
     """Pick the verifier for a check_type's OWN tier. No cross-tier fallback.
 
     ⚑ CORRECTED IN PLACE (F-175c3b3e). This used to fall forward to whichever tier WAS
@@ -275,8 +281,13 @@ def evaluate(
                 continue
             if parent.zone in (Zone.FAIL, Zone.NA, Zone.SKIPPED):
                 verdicts[q.atom_id] = AtomVerdict(
-                    atom_id=q.atom_id, polarity=q.polarity, severity=q.severity,
-                    score=None, zone=Zone.NA, tier_used=None, verifier_id=None,
+                    atom_id=q.atom_id,
+                    polarity=q.polarity,
+                    severity=q.severity,
+                    score=None,
+                    zone=Zone.NA,
+                    tier_used=None,
+                    verifier_id=None,
                     reason=f"parent {q.depends_on!r} did not pass ({parent.zone.value})",
                 )
                 continue
@@ -325,9 +336,15 @@ def evaluate(
         # and ``Band.describe`` reads the band in the direction this atom is actually asked.
         band = thresholds.band_for(band_key)
         verdicts[q.atom_id] = AtomVerdict(
-            atom_id=q.atom_id, polarity=q.polarity, severity=q.severity,
-            score=round(score, 4), zone=zone, tier_used=used_tier, tiers_consulted=tiers_consulted,
-            verifier_id=used_id, band_key=band_key,
+            atom_id=q.atom_id,
+            polarity=q.polarity,
+            severity=q.severity,
+            score=round(score, 4),
+            zone=zone,
+            tier_used=used_tier,
+            tiers_consulted=tiers_consulted,
+            verifier_id=used_id,
+            band_key=band_key,
             detail=_detail_for(used_verifier, image_path, q),
             reason=verdict_reason(score, zone, band_key, band, q.polarity),
         )
@@ -343,9 +360,7 @@ def evaluate(
     )
 
 
-def verdict_reason(
-    score: float, zone: Zone, band_key: str, band: Band, polarity: Polarity
-) -> str:
+def verdict_reason(score: float, zone: Zone, band_key: str, band: Band, polarity: Polarity) -> str:
     """The one sentence a scored verdict carries: the number, the zone, and the band that decided.
 
     Extracted from ``evaluate`` (F-dec37d4e) so the OFFLINE re-grade can compose the same line
@@ -360,7 +375,9 @@ def verdict_reason(
     return f"score {score:.4f} -> {zone.value} (band {band_key}: {band.describe(polarity)})"
 
 
-def _safe_score(verifier: Verifier, image_path: str, question: Question) -> tuple[float | None, str | None]:
+def _safe_score(
+    verifier: Verifier, image_path: str, question: Question
+) -> tuple[float | None, str | None]:
     """Call ``verifier.score`` and reject anything that is not a finite value in [0, 1].
 
     ``None`` (or a rejected value) is SKIPPED, never a silent PASS/FAIL/UNCERTAIN.
@@ -475,8 +492,14 @@ def _band_key(check_type: CheckType, verifier_id: str | None, thresholds: Thresh
 
 def _skipped(q, reason: str) -> AtomVerdict:
     return AtomVerdict(
-        atom_id=q.atom_id, polarity=q.polarity, severity=q.severity, score=None,
-        zone=Zone.SKIPPED, tier_used=None, verifier_id=None, reason=reason,
+        atom_id=q.atom_id,
+        polarity=q.polarity,
+        severity=q.severity,
+        score=None,
+        zone=Zone.SKIPPED,
+        tier_used=None,
+        verifier_id=None,
+        reason=reason,
     )
 
 

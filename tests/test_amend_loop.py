@@ -40,7 +40,13 @@ def _run(tmp_path, *, verifier_scores=None, generator=None, compensators=None):
     verifiers = passing_verifiers(scores=verifier_scores)
     config = LoopConfig(thresholds_version=thresholds.version, records_dir=str(tmp_path))
     return orchestrate.run(
-        resolved, synth, gen, verifiers, thresholds, config=config, compensators=compensators,
+        resolved,
+        synth,
+        gen,
+        verifiers,
+        thresholds,
+        config=config,
+        compensators=compensators,
     )
 
 
@@ -55,17 +61,26 @@ def test_inpaint_repair_keeps_the_seed_and_names_the_region(tmp_path):
     result = _run(tmp_path, verifier_scores={"weapon": 0.05})
     inpaint_attempts = [a for a in result.attempts if a.repair is RepairAction.INPAINT_REGION]
     if not inpaint_attempts:
-        dag = __import__("pcraft.core.contract.compile_questions", fromlist=["compile_questions"]).compile_questions
+        dag = __import__(
+            "pcraft.core.contract.compile_questions", fromlist=["compile_questions"]
+        ).compile_questions
         _s, resolved, _t, _c = load_sprite_example()
         compiled = dag(resolved)
         from pcraft.core.loop.retry_policy import RetryBudget
+
         t = GateTranscript(
             contract_id=resolved.id,
             overall=Zone.FAIL,
             verdicts=[
                 AtomVerdict(
-                    atom_id="weapon", polarity=Polarity.affirm, severity=Severity.required,
-                    score=0.05, zone=Zone.FAIL, tier_used=1, verifier_id="v", reason="x",
+                    atom_id="weapon",
+                    polarity=Polarity.affirm,
+                    severity=Severity.required,
+                    score=0.05,
+                    zone=Zone.FAIL,
+                    tier_used=1,
+                    verifier_id="v",
+                    reason="x",
                 )
             ],
             tier_census=TierCensus(required=[0, 1], executed=[0, 1]),
@@ -111,7 +126,9 @@ def test_escalation_door_refuses_to_persist_without_records_write(tmp_path):
     bound door. Before the fix, a registry with "escalation-ticket" but not "records-write" let
     this second, structurally identical persist() call through unguarded."""
     with pytest.raises(PromptCraftError) as exc:
-        _run(tmp_path, verifier_scores={"face": 0.05}, compensators=_registry_missing_records_write())
+        _run(
+            tmp_path, verifier_scores={"face": 0.05}, compensators=_registry_missing_records_write()
+        )
     assert exc.value.code == "STATE_NO_COMPENSATOR"
 
 
@@ -119,8 +136,16 @@ def test_escalation_door_refuses_to_persist_without_records_write(tmp_path):
 
 
 def _atom_verdict(**over) -> AtomVerdict:
-    base = {"atom_id": "a", "polarity": Polarity.affirm, "severity": Severity.required,
-                "score": 0.9, "zone": Zone.PASS, "tier_used": 1, "verifier_id": "v", "reason": "x"}
+    base = {
+        "atom_id": "a",
+        "polarity": Polarity.affirm,
+        "severity": Severity.required,
+        "score": 0.9,
+        "zone": Zone.PASS,
+        "tier_used": 1,
+        "verifier_id": "v",
+        "reason": "x",
+    }
     base.update(over)
     return AtomVerdict(**base)
 
@@ -137,7 +162,9 @@ def test_verdict_from_transcript_requires_a_complete_tier_census():
     again. Before the census check existed, verdict_from_transcript read only `overall` and
     would ADVANCE (and bind) on this transcript."""
     transcript = GateTranscript(
-        contract_id="c", overall=Zone.PASS, verdicts=[_atom_verdict()],
+        contract_id="c",
+        overall=Zone.PASS,
+        verdicts=[_atom_verdict()],
         tier_census=TierCensus(required=[0], executed=[]),  # n=0 < m=1
     )
     assert verdict_from_transcript(transcript) is Verdict.AMEND
@@ -148,7 +175,9 @@ def test_verdict_from_transcript_advances_on_a_complete_census():
     two separate facts (per the dispatch); this proves the census check is additive, not a
     replacement for the Zone.PASS requirement."""
     transcript = GateTranscript(
-        contract_id="c", overall=Zone.PASS, verdicts=[_atom_verdict()],
+        contract_id="c",
+        overall=Zone.PASS,
+        verdicts=[_atom_verdict()],
         tier_census=TierCensus(required=[1], executed=[1]),  # n=1 == m=1
     )
     assert verdict_from_transcript(transcript) is Verdict.ADVANCE
@@ -159,7 +188,8 @@ def test_an_incomplete_census_does_not_advance_even_with_no_scored_atoms():
     by the census check since overall is not PASS, but pinned here so the two independent gates
     (Zone, census) are both exercised by name rather than assumed from the PASS case alone."""
     transcript = GateTranscript(
-        contract_id="c", overall=Zone.UNAVAILABLE,
+        contract_id="c",
+        overall=Zone.UNAVAILABLE,
         verdicts=[_atom_verdict(score=None, zone=Zone.SKIPPED, tier_used=None, verifier_id=None)],
         tier_census=TierCensus(required=[1], executed=[]),
     )
@@ -186,11 +216,14 @@ def test_uncertain_zone_gets_the_same_verdict_as_fail():
     actual mapping the corrected docstring now describes, so the two can't silently drift apart
     again."""
     fail_t = GateTranscript(
-        contract_id="c", overall=Zone.FAIL, verdicts=[_atom_verdict(score=0.01, zone=Zone.FAIL)],
+        contract_id="c",
+        overall=Zone.FAIL,
+        verdicts=[_atom_verdict(score=0.01, zone=Zone.FAIL)],
         tier_census=TierCensus(required=[1], executed=[1]),
     )
     uncertain_t = GateTranscript(
-        contract_id="c", overall=Zone.UNCERTAIN,
+        contract_id="c",
+        overall=Zone.UNCERTAIN,
         verdicts=[_atom_verdict(score=0.5, zone=Zone.UNCERTAIN)],
         tier_census=TierCensus(required=[1], executed=[1]),
     )
@@ -265,7 +298,11 @@ def test_incomplete_census_does_not_burn_the_repair_ladder(tmp_path):
     # lone Tier-1: palette/siglip2 atoms SKIP, vqa atoms score, census 1 of 2
     verifiers = {1: ScriptedVerifier({"face": 0.05})}
     result = orchestrate.run(
-        resolved, synth, gen, verifiers, thresholds,
+        resolved,
+        synth,
+        gen,
+        verifiers,
+        thresholds,
         config=LoopConfig(thresholds_version=thresholds.version, records_dir=str(tmp_path)),
     )
     assert result.decision == "escalated"
@@ -318,15 +355,20 @@ def test_a_scored_fail_with_a_complete_census_still_repairs(tmp_path):
 def test_is_unrepairable_names_the_three_unrepairable_shapes():
     skipped = _atom_verdict(score=None, zone=Zone.SKIPPED, tier_used=None, verifier_id=None)
     unavailable = GateTranscript(
-        contract_id="c", overall=Zone.UNAVAILABLE, verdicts=[skipped],
+        contract_id="c",
+        overall=Zone.UNAVAILABLE,
+        verdicts=[skipped],
         tier_census=TierCensus(required=[1], executed=[]),
     )
     short = GateTranscript(
-        contract_id="c", overall=Zone.UNCERTAIN, verdicts=[_atom_verdict()],
+        contract_id="c",
+        overall=Zone.UNCERTAIN,
+        verdicts=[_atom_verdict()],
         tier_census=TierCensus(required=[0, 1], executed=[1]),
     )
     scored_fail = GateTranscript(
-        contract_id="c", overall=Zone.FAIL,
+        contract_id="c",
+        overall=Zone.FAIL,
         verdicts=[_atom_verdict(score=0.05, zone=Zone.FAIL)],
         tier_census=TierCensus(required=[1], executed=[1]),
     )
@@ -354,7 +396,12 @@ def _run_with_config(tmp_path, config, *, generator=None):
     synth = TemplateSynthesizer(compiled)
     gen = generator or StubGenerator(out_dir=tmp_path / "_stub_images")
     return orchestrate.run(
-        resolved, synth, gen, passing_verifiers(), thresholds, config=config,
+        resolved,
+        synth,
+        gen,
+        passing_verifiers(),
+        thresholds,
+        config=config,
     )
 
 
@@ -400,7 +447,9 @@ def test_an_unset_thresholds_version_asserts_nothing(tmp_path):
     set it."""
     result = _run_with_config(tmp_path, LoopConfig(records_dir=str(tmp_path)))
     assert result.decision == "bound"
-    assert LoopConfig().thresholds_version == "", "unset must be falsy, or the hook fires by default"
+    assert LoopConfig().thresholds_version == "", (
+        "unset must be falsy, or the hook fires by default"
+    )
 
 
 # --------------------------------------------------------------------------- F-09f30018
@@ -519,9 +568,16 @@ def test_the_exhaustion_error_chains_the_last_failure_as_its_cause(tmp_path):
     attempts, budget = [], RetryBudget()
     with pytest.raises(orchestrate._GenerationBlockedError) as exc:
         orchestrate._best_of_n(
-            resolved, synth_result, gen, passing_verifiers(), thresholds,
-            compile_questions(resolved), {}, LoopConfig(records_dir=str(tmp_path)),
-            attempts, budget,
+            resolved,
+            synth_result,
+            gen,
+            passing_verifiers(),
+            thresholds,
+            compile_questions(resolved),
+            {},
+            LoopConfig(records_dir=str(tmp_path)),
+            attempts,
+            budget,
         )
     err = exc.value.err
     assert err.code == "RUNTIME_GENERATE_EXHAUSTED"
@@ -539,7 +595,9 @@ def test_a_missing_dependency_is_not_retried_and_keeps_its_own_hint(tmp_path):
     Its own hint ("Install the GPU extra...") was then destroyed on the exact path where it is the
     answer. Classified non-retryable, the coded error escalates on the first raise and reaches the
     caller intact, hint included."""
-    gen = _AlwaysRaisesGenerator(lambda: PromptCraftError("DEP_IMAGE_MISSING", "torch is not installed"))
+    gen = _AlwaysRaisesGenerator(
+        lambda: PromptCraftError("DEP_IMAGE_MISSING", "torch is not installed")
+    )
     result = _run(tmp_path, generator=gen)
     assert result.decision == "escalated"
     assert gen.calls == 1, "a missing dependency is not a seed problem; retrying it is pure waste"
@@ -628,7 +686,9 @@ def test_a_semantic_generate_failure_still_records_its_attempt_row(tmp_path):
     being undone. What changes is that the generate which was called and failed leaves a row
     behind, exactly like its transient sibling.
     """
-    gen = _AlwaysRaisesGenerator(lambda: PromptCraftError("DEP_IMAGE_MISSING", "torch is not installed"))
+    gen = _AlwaysRaisesGenerator(
+        lambda: PromptCraftError("DEP_IMAGE_MISSING", "torch is not installed")
+    )
     result = _run(tmp_path, generator=gen)
     assert result.decision == "escalated"
     assert gen.calls == 1, "still no re-roll: a missing dependency is not a seed problem"
@@ -679,8 +739,16 @@ def test_a_semantic_failure_during_a_repair_records_the_repair_it_was_paying_for
     attempts: list = []
     with pytest.raises(orchestrate._GenerationBlockedError):
         orchestrate._repair_ladder(
-            resolved, synth_result, TemplateSynthesizer(compiled), blocked, verifiers,
-            thresholds, dag, {}, attempts, RetryBudget(),
+            resolved,
+            synth_result,
+            TemplateSynthesizer(compiled),
+            blocked,
+            verifiers,
+            thresholds,
+            dag,
+            {},
+            attempts,
+            RetryBudget(),
             # F-f99c78f8: a candidate is (generation, transcript, the SynthResult whose prompt
             # produced it). The third element exists so the receipt can name the prompt that made
             # the pixels rather than the prompt the run started with -- the repair ladder can
@@ -743,7 +811,9 @@ def test_the_module_docstring_claim_about_attempt_rows_holds_on_both_paths():
     corrected one file over in retry_policy.py by the same wave. Either the behaviour matches
     the sentence or the sentence matches the behaviour; this pins that they agree."""
     module_doc = orchestrate.__doc__ or ""
-    assert "Every failed generate" in module_doc, "the claim is the thing under test; do not delete it"
+    assert "Every failed generate" in module_doc, (
+        "the claim is the thing under test; do not delete it"
+    )
     assert "TRANSIENT and SEMANTIC alike" in module_doc, (
         "the docstring has to say the claim covers BOTH classes, or it is true of one path and "
         "asserted of the loop -- which is what F-521335b9 measured"

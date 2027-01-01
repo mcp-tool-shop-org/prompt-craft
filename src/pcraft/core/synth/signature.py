@@ -30,7 +30,9 @@ try:  # the real Signature is only defined when the [synth] extra is installed
 
         resolved_contract: str = dspy.InputField(desc="the resolved contract as JSON")
         encoder_rules: str = dspy.InputField(desc="domain encoder-craft rules (generated)")
-        visual_inventory: str = dspy.OutputField(desc="per-atom {depictable, front_load_rank, token}")
+        visual_inventory: str = dspy.OutputField(
+            desc="per-atom {depictable, front_load_rank, token}"
+        )
         prompt: str = dspy.OutputField(desc="the diffusion prompt; every token traces to an atom")
         negative_prompt: str = dspy.OutputField(desc="soft prior only; must_not is gate-enforced")
         atom_coverage: str = dspy.OutputField(desc="JSON {atom_id: phrase} for every required atom")
@@ -160,7 +162,9 @@ class DSPySynthesizer:
         )
         coverage_raw = getattr(pred, "atom_coverage", "") or "{}"
         try:
-            coverage = json.loads(coverage_raw) if isinstance(coverage_raw, str) else dict(coverage_raw)
+            coverage = (
+                json.loads(coverage_raw) if isinstance(coverage_raw, str) else dict(coverage_raw)
+            )
         except (TypeError, ValueError):
             coverage = {}
         inventory = build_inventory(resolved)

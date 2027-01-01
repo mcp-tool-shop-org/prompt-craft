@@ -143,7 +143,9 @@ def test_the_receipt_names_the_pixels_it_bound(tmp_path):
     res = run_mock_loop(records_dir=str(tmp_path))
     rec = load(tmp_path / f"{res.record.record_id}.json")
 
-    assert rec.image_path, "a 'bound' receipt that cannot say which file it scored is not provenance"
+    assert rec.image_path, (
+        "a 'bound' receipt that cannot say which file it scored is not provenance"
+    )
     from pathlib import Path
 
     assert Path(rec.image_path).exists()
@@ -190,7 +192,9 @@ def test_value_drift_does_not_tell_the_operator_to_point_at_the_file_that_just_f
     """The arm whose whole premise is that BOTH tables call themselves 'sprite.cal.v1'."""
     record, resolved, table = _bound(tmp_path)
     with pytest.raises(PromptCraftError) as exc:
-        replay(record, resolved, thresholds_version=None, thresholds=_retuned(table, vqa=(0.20, 0.05)))
+        replay(
+            record, resolved, thresholds_version=None, thresholds=_retuned(table, vqa=(0.20, 0.05))
+        )
     err = exc.value
     assert err.code == "STATE_REPLAY_DRIFT"
     assert "--thresholds" not in err.hint or "cannot" in err.hint, (
@@ -230,7 +234,9 @@ def test_dag_drift_says_the_contract_did_not_change(tmp_path):
         replay(tampered, resolved, thresholds_version=None)
     err = exc.value
     assert err.code == "STATE_REPLAY_DRIFT"
-    assert "version" in err.hint.lower(), "a DAG that differs under a matching hash is a build change"
+    assert "version" in err.hint.lower(), (
+        "a DAG that differs under a matching hash is a build change"
+    )
     assert "--thresholds" not in err.hint
 
 
@@ -257,8 +263,9 @@ def test_all_four_arms_still_answer_with_one_parseable_code_and_four_hints(tmp_p
 
     cases = [
         lambda: replay(record, resolved, thresholds_version="sprite.cal.v2"),
-        lambda: replay(record, resolved, thresholds_version=None,
-                       thresholds=_retuned(table, vqa=(0.20, 0.05))),
+        lambda: replay(
+            record, resolved, thresholds_version=None, thresholds=_retuned(table, vqa=(0.20, 0.05))
+        ),
         lambda: replay(record, tampered_contract, thresholds_version=None),
         lambda: replay(tampered_dag, resolved, thresholds_version=None),
     ]
@@ -479,7 +486,7 @@ def test_scan_lists_every_receipt_and_keys_on_contents_not_filenames(tmp_path):
 
 
 def test_an_unreadable_receipt_is_a_row_not_the_end_of_the_report(tmp_path):
-    """"The first bad file ends the report" is the exact failure the shell-loop workaround has.
+    """ "The first bad file ends the report" is the exact failure the shell-loop workaround has.
     A damaged receipt is reported AS a row, with its own code, and the scan keeps going."""
     from pcraft.core.receipt.index import scan
 
@@ -498,7 +505,7 @@ def test_an_unreadable_receipt_is_a_row_not_the_end_of_the_report(tmp_path):
 
 
 def test_a_receipt_from_the_future_keeps_its_own_code_in_the_listing(tmp_path):
-    """"Written by a newer prompt-craft" is not "corrupt", and the listing must not merge them."""
+    """ "Written by a newer prompt-craft" is not "corrupt", and the listing must not merge them."""
     import json
 
     from pcraft.core.receipt.index import scan
@@ -567,7 +574,7 @@ def test_the_query_filters_on_fields_that_exist_on_receipts(tmp_path):
 
 
 def test_stale_is_a_comparison_against_todays_contract_hash(tmp_path):
-    """"Which receipts are now stale against today's contract" had no mechanical answer. The
+    """ "Which receipts are now stale against today's contract" had no mechanical answer. The
     comparison is a pure read against a hash the caller supplies -- the index resolves nothing
     and re-hashes nothing behind the operator's back."""
     from pcraft.core.receipt.index import RecordQuery, scan

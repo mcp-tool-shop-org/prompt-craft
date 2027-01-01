@@ -109,12 +109,19 @@ def test_a_required_vqa_atom_is_skipped_not_graded_on_the_siglip2_scale(sprite_e
     band = thresholds.band_for("vqa")
     assert (band.low, band.high) == (0.40, 0.80)  # pin the real shipped band this defect exploited
     q = Question(
-        atom_id="pose", text="Does this show the pose?",
-        check_type=CheckType.vqa, polarity=Polarity.affirm, severity=Severity.required,
+        atom_id="pose",
+        text="Does this show the pose?",
+        check_type=CheckType.vqa,
+        polarity=Polarity.affirm,
+        severity=Severity.required,
     )
     dag = QuestionDAG(contract_id="test:pin-175c3b3e-vqa", questions=[q])
-    siglip_verifier = ScriptedVerifier(lambda _q: 0.12, family="siglip2", tier=0, verifier_id="scripted.siglip2.v0")
-    t = harness.evaluate(dag, "x.png", {0: siglip_verifier}, thresholds, generator_family="stable-diffusion")
+    siglip_verifier = ScriptedVerifier(
+        lambda _q: 0.12, family="siglip2", tier=0, verifier_id="scripted.siglip2.v0"
+    )
+    t = harness.evaluate(
+        dag, "x.png", {0: siglip_verifier}, thresholds, generator_family="stable-diffusion"
+    )
     v = t.verdicts[0]
     assert v.zone is Zone.SKIPPED  # not a false FAIL against a band it was never calibrated for
     assert v.score is None
@@ -134,12 +141,19 @@ def test_a_required_siglip2_atom_is_skipped_not_graded_on_the_vqa_scale(sprite_e
     band = thresholds.band_for("siglip2")
     assert (band.low, band.high) == (0.01, 0.10)  # pin the real shipped band this defect exploited
     q = Question(
-        atom_id="silhouette", text="Does this show the silhouette?",
-        check_type=CheckType.siglip2, polarity=Polarity.affirm, severity=Severity.required,
+        atom_id="silhouette",
+        text="Does this show the silhouette?",
+        check_type=CheckType.siglip2,
+        polarity=Polarity.affirm,
+        severity=Severity.required,
     )
     dag = QuestionDAG(contract_id="test:pin-175c3b3e-siglip2", questions=[q])
-    vqa_verifier = ScriptedVerifier(lambda _q: 0.5, family="clip-flant5", tier=1, verifier_id="scripted.vqa.v0")
-    t = harness.evaluate(dag, "x.png", {1: vqa_verifier}, thresholds, generator_family="stable-diffusion")
+    vqa_verifier = ScriptedVerifier(
+        lambda _q: 0.5, family="clip-flant5", tier=1, verifier_id="scripted.vqa.v0"
+    )
+    t = harness.evaluate(
+        dag, "x.png", {1: vqa_verifier}, thresholds, generator_family="stable-diffusion"
+    )
     v = t.verdicts[0]
     assert v.zone is Zone.SKIPPED  # not a false PASS against a band it was never calibrated for
     assert v.score is None
@@ -161,13 +175,22 @@ def test_a_required_siglip2_atom_is_skipped_not_graded_on_the_vqa_scale(sprite_e
 def test_escalation_still_credits_the_atoms_required_tier_in_the_census(sprite_example):
     _s, _resolved, thresholds, _c = sprite_example
     q = Question(
-        atom_id="face", text="Does this show the face?",
-        check_type=CheckType.vqa, polarity=Polarity.affirm, severity=Severity.required,
+        atom_id="face",
+        text="Does this show the face?",
+        check_type=CheckType.vqa,
+        polarity=Polarity.affirm,
+        severity=Severity.required,
     )
     dag = QuestionDAG(contract_id="test:pin-d9b28ca6", questions=[q])
-    tier1 = ScriptedVerifier(lambda _q: 0.6, family="clip-flant5", tier=1, verifier_id="scripted.vqa.v0")  # UNCERTAIN -> escalates
-    tier2 = ScriptedVerifier(lambda _q: 0.9, family="dsg-qg", tier=2, verifier_id="scripted.dsg.v0")  # confirms PASS
-    t = harness.evaluate(dag, "x.png", {1: tier1, 2: tier2}, thresholds, generator_family="stable-diffusion")
+    tier1 = ScriptedVerifier(
+        lambda _q: 0.6, family="clip-flant5", tier=1, verifier_id="scripted.vqa.v0"
+    )  # UNCERTAIN -> escalates
+    tier2 = ScriptedVerifier(
+        lambda _q: 0.9, family="dsg-qg", tier=2, verifier_id="scripted.dsg.v0"
+    )  # confirms PASS
+    t = harness.evaluate(
+        dag, "x.png", {1: tier1, 2: tier2}, thresholds, generator_family="stable-diffusion"
+    )
     v = t.verdicts[0]
     assert v.tier_used == 2  # the escalated tier still decides the verdict/score
     assert v.zone is Zone.PASS
@@ -204,9 +227,15 @@ def test_escalation_still_credits_the_atoms_required_tier_in_the_census(sprite_e
 
 def _one_atom_verdict(**overrides) -> AtomVerdict:
     base = {
-        "atom_id": "palette", "polarity": Polarity.affirm, "severity": Severity.required,
-        "score": 0.95, "zone": Zone.PASS, "tier_used": 1, "tiers_consulted": [1],
-        "verifier_id": "scripted.vqa.v0", "reason": "score 0.9500 -> PASS",
+        "atom_id": "palette",
+        "polarity": Polarity.affirm,
+        "severity": Severity.required,
+        "score": 0.95,
+        "zone": Zone.PASS,
+        "tier_used": 1,
+        "tiers_consulted": [1],
+        "verifier_id": "scripted.vqa.v0",
+        "reason": "score 0.9500 -> PASS",
     }
     base.update(overrides)
     return AtomVerdict(**base)
@@ -214,7 +243,9 @@ def _one_atom_verdict(**overrides) -> AtomVerdict:
 
 def test_exit_contract_refuses_exit_zero_when_the_census_is_short():
     transcript = GateTranscript(
-        contract_id="test:census-gap", overall=Zone.PASS, verdicts=[_one_atom_verdict()],
+        contract_id="test:census-gap",
+        overall=Zone.PASS,
+        verdicts=[_one_atom_verdict()],
         tier_census=TierCensus(required=[0, 1], executed=[1]),  # Tier-0 never ran
     )
     err = error_from_transcript(transcript)
@@ -225,7 +256,9 @@ def test_exit_contract_refuses_exit_zero_when_the_census_is_short():
 
 def test_exit_contract_allows_exit_zero_when_the_census_is_complete():
     transcript = GateTranscript(
-        contract_id="test:census-complete", overall=Zone.PASS, verdicts=[_one_atom_verdict()],
+        contract_id="test:census-complete",
+        overall=Zone.PASS,
+        verdicts=[_one_atom_verdict()],
         tier_census=TierCensus(required=[1], executed=[1]),
     )
     assert error_from_transcript(transcript) is None
@@ -271,17 +304,26 @@ def _parent_child_dag(*, depends_on: str, parent_severity: Severity) -> Question
         contract_id="test:pin-19f97de2",
         questions=[
             Question(
-                atom_id="tabard", text="Does this show a crimson tabard?",
-                check_type=CheckType.vqa, polarity=Polarity.affirm, severity=parent_severity,
+                atom_id="tabard",
+                text="Does this show a crimson tabard?",
+                check_type=CheckType.vqa,
+                polarity=Polarity.affirm,
+                severity=parent_severity,
             ),
             Question(
-                atom_id="sigil", text="Does this show a sigil on the tabard?",
-                check_type=CheckType.vqa, polarity=Polarity.affirm, severity=Severity.required,
+                atom_id="sigil",
+                text="Does this show a sigil on the tabard?",
+                check_type=CheckType.vqa,
+                polarity=Polarity.affirm,
+                severity=Severity.required,
                 depends_on=depends_on,
             ),
             Question(
-                atom_id="silhouette", text="Does this show the silhouette?",
-                check_type=CheckType.vqa, polarity=Polarity.affirm, severity=Severity.required,
+                atom_id="silhouette",
+                text="Does this show the silhouette?",
+                check_type=CheckType.vqa,
+                polarity=Polarity.affirm,
+                severity=Severity.required,
             ),
         ],
     )
@@ -304,7 +346,9 @@ def test_an_intact_failing_parent_still_forces_the_child_to_na(sprite_example):
     for a parent that could not be resolved at all, so the two causes stay distinguishable in
     the transcript."""
     _s, _resolved, thresholds, _c = sprite_example
-    t, verdicts = _evaluate_sigil_dag(thresholds, depends_on="tabard", parent_severity=Severity.required)
+    t, verdicts = _evaluate_sigil_dag(
+        thresholds, depends_on="tabard", parent_severity=Severity.required
+    )
     assert verdicts["tabard"].zone is Zone.FAIL
     assert verdicts["sigil"].zone is Zone.NA
     assert verdicts["sigil"].score is None
@@ -397,12 +441,18 @@ def _cyclic_dag(*, self_edge: bool = False) -> QuestionDAG:
         contract_id="test:pin-2b317b56",
         questions=[
             Question(
-                atom_id="tabard", text="Does this show a crimson tabard?",
-                check_type=CheckType.vqa, polarity=Polarity.affirm, severity=Severity.required,
+                atom_id="tabard",
+                text="Does this show a crimson tabard?",
+                check_type=CheckType.vqa,
+                polarity=Polarity.affirm,
+                severity=Severity.required,
             ),
             Question(
-                atom_id="sigil", text="Does this show a sigil on the tabard?",
-                check_type=CheckType.vqa, polarity=Polarity.affirm, severity=Severity.required,
+                atom_id="sigil",
+                text="Does this show a sigil on the tabard?",
+                check_type=CheckType.vqa,
+                polarity=Polarity.affirm,
+                severity=Severity.required,
                 depends_on="tabard",
             ),
         ],
@@ -414,7 +464,10 @@ def _cyclic_dag(*, self_edge: bool = False) -> QuestionDAG:
 def _evaluate_cyclic(thresholds, *, self_edge: bool = False):
     v = ScriptedVerifier(family="clip-flant5", tier=1, verifier_id="scripted.vqa.v0")
     return harness.evaluate(
-        _cyclic_dag(self_edge=self_edge), "x.png", {1: v}, thresholds,
+        _cyclic_dag(self_edge=self_edge),
+        "x.png",
+        {1: v},
+        thresholds,
         generator_family="stable-diffusion",
     )
 
@@ -563,11 +616,19 @@ def _flagged_transcript(overall: Zone) -> GateTranscript:
         verdicts=[
             _one_atom_verdict(atom_id="face", score=0.05, zone=Zone.FAIL),
             _one_atom_verdict(
-                atom_id="palette", score=0.55, zone=Zone.UNCERTAIN, tier_used=1,
+                atom_id="palette",
+                score=0.55,
+                zone=Zone.UNCERTAIN,
+                tier_used=1,
             ),
             _one_atom_verdict(
-                atom_id="weapon", score=None, zone=Zone.SKIPPED, tier_used=None,
-                tiers_consulted=[], verifier_id=None, reason="no verifier available for tier",
+                atom_id="weapon",
+                score=None,
+                zone=Zone.SKIPPED,
+                tier_used=None,
+                tiers_consulted=[],
+                verifier_id=None,
+                reason="no verifier available for tier",
             ),
         ],
         tier_census=TierCensus(required=[0, 1], executed=[0, 1]),
@@ -575,7 +636,8 @@ def _flagged_transcript(overall: Zone) -> GateTranscript:
 
 
 @pytest.mark.parametrize(
-    "overall", [Zone.UNCERTAIN, Zone.FAIL, Zone.UNAVAILABLE, Zone.NA],
+    "overall",
+    [Zone.UNCERTAIN, Zone.FAIL, Zone.UNAVAILABLE, Zone.NA],
     ids=["uncertain", "fail", "unavailable", "other"],
 )
 def test_the_contrastive_checkpoint_text_prints_on_a_cp437_console(overall):
@@ -617,9 +679,7 @@ def test_every_printable_string_literal_in_this_domain_encodes_on_a_cp437_consol
             except UnicodeEncodeError as err:
                 bad = text[err.start : err.end]
                 offenders.append(f"{path.name}:{lineno}: {bad!r} (U+{ord(bad[0]):04X})")
-    assert not offenders, (
-        "string literals a cp437 console cannot print:\n" + "\n".join(offenders)
-    )
+    assert not offenders, "string literals a cp437 console cannot print:\n" + "\n".join(offenders)
 
 
 def test_every_printable_string_literal_in_this_domain_is_pure_ascii():
@@ -705,7 +765,10 @@ def _failing_transcript(resolved, thresholds):
 
     dag = compile_questions(resolved)
     t = harness.evaluate(
-        dag, "x.png", passing_verifiers(scores={"palette": 0.333}), thresholds,
+        dag,
+        "x.png",
+        passing_verifiers(scores={"palette": 0.333}),
+        thresholds,
         generator_family="stable-diffusion",
     )
     return dag, t
@@ -786,9 +849,16 @@ def _shapes(resolved, thresholds):
         ("one FAIL", {"palette": 0.333}),
         ("multi UNCERTAIN", {"palette": 0.60, "skin": 0.60}),
     ):
-        yield name, dag, harness.evaluate(
-            dag, "x.png", passing_verifiers(scores=scores), thresholds,
-            generator_family="stable-diffusion",
+        yield (
+            name,
+            dag,
+            harness.evaluate(
+                dag,
+                "x.png",
+                passing_verifiers(scores=scores),
+                thresholds,
+                generator_family="stable-diffusion",
+            ),
         )
 
 
@@ -810,8 +880,13 @@ def test_a_wrapped_continuation_never_reaches_column_zero(sprite_example):
     from pcraft.gate_report import format_transcript
 
     _s, resolved, thresholds, _c = sprite_example
-    headers = ("gate overall:", "thresholds:", "tiers executed:", "unconfirmed / failed:",
-               "other atoms:")
+    headers = (
+        "gate overall:",
+        "thresholds:",
+        "tiers executed:",
+        "unconfirmed / failed:",
+        "other atoms:",
+    )
     for name, dag, t in _shapes(resolved, thresholds):
         for line in format_transcript(t, dag=dag).splitlines():
             if line.startswith(headers):
@@ -828,7 +903,10 @@ def test_the_why_and_the_claim_hang_at_one_shared_indent(sprite_example):
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
     t = harness.evaluate(
-        dag, "x.png", passing_verifiers(scores={"palette": 0.333}), thresholds,
+        dag,
+        "x.png",
+        passing_verifiers(scores={"palette": 0.333}),
+        thresholds,
         generator_family="stable-diffusion",
     )
     lines = format_transcript(t, dag=dag).splitlines()
@@ -878,10 +956,14 @@ def _pass_overall_with_failing_atoms(resolved, thresholds):
         return 0.005 if q.atom_id == "no_rival_colours" else 0.95
 
     t = harness.evaluate(
-        dag, "x.png",
-        {0: ScriptedVerifier(scorer, family="siglip2", tier=0),
-         1: ScriptedVerifier(scorer, family="clip-flant5", tier=1)},
-        thresholds, generator_family="stable-diffusion",
+        dag,
+        "x.png",
+        {
+            0: ScriptedVerifier(scorer, family="siglip2", tier=0),
+            1: ScriptedVerifier(scorer, family="clip-flant5", tier=1),
+        },
+        thresholds,
+        generator_family="stable-diffusion",
     )
     return dag, t
 
@@ -927,7 +1009,11 @@ def test_an_all_passing_run_grows_no_grouping_header(sprite_example):
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
     t = harness.evaluate(
-        dag, "x.png", passing_verifiers(), thresholds, generator_family="stable-diffusion",
+        dag,
+        "x.png",
+        passing_verifiers(),
+        thresholds,
+        generator_family="stable-diffusion",
     )
     assert t.overall is Zone.PASS
     assert all(v.zone is Zone.PASS for v in t.verdicts)

@@ -209,7 +209,9 @@ def test_sdxl_refuses_a_missing_pose_ref():
 def test_sdxl_refuses_a_missing_identity_plate():
     gen = SDXLGenerator()
     with pytest.raises(PromptCraftError) as exc:
-        gen.generate("p", "n", {"identity_refs": [{"plate": "ref.png", "method": "ip_adapter"}]}, seed=1)
+        gen.generate(
+            "p", "n", {"identity_refs": [{"plate": "ref.png", "method": "ip_adapter"}]}, seed=1
+        )
     assert exc.value.code == "GATE_CONDITIONING_REF_MISSING"
     assert "identity" in (exc.value.hint or "").lower()
     assert "Drop pose_refs" not in (exc.value.hint or "")
@@ -256,7 +258,9 @@ def test_flux_refuses_nonempty_identity_refs(tmp_path):
     plate = write_solid_png(tmp_path / "ref.png")
     gen = FluxGenerator()
     with pytest.raises(PromptCraftError) as exc:
-        gen.generate("p", "n", {"identity_refs": [{"plate": str(plate), "method": "ip_adapter"}]}, seed=1)
+        gen.generate(
+            "p", "n", {"identity_refs": [{"plate": str(plate), "method": "ip_adapter"}]}, seed=1
+        )
     assert exc.value.code == "GATE_CONDITIONING_UNSUPPORTED"
 
 
@@ -330,7 +334,9 @@ def test_sdxl_select_device_failure_is_classified_not_unboundlocal(monkeypatch):
 
 def test_sdxl_load_failure_on_to_is_classified_not_raw(monkeypatch):
     _install_fake_torch(monkeypatch, cuda_available=True)
-    _install_fake_diffusers(monkeypatch, pipeline_attr="StableDiffusionXLPipeline", pipe_cls=_RaisingOnToPipe)
+    _install_fake_diffusers(
+        monkeypatch, pipeline_attr="StableDiffusionXLPipeline", pipe_cls=_RaisingOnToPipe
+    )
     gen = SDXLGenerator()
     with pytest.raises(PromptCraftError) as exc:
         gen._load()
@@ -401,7 +407,9 @@ def test_flux_sampler_names_itself_as_the_pipeline_default(monkeypatch, tmp_path
 
 def test_sdxl_call_time_failure_is_classified(monkeypatch):
     _install_fake_torch(monkeypatch, cuda_available=False)
-    _install_fake_diffusers(monkeypatch, pipeline_attr="StableDiffusionXLPipeline", pipe_cls=_RaisingOnCallPipe)
+    _install_fake_diffusers(
+        monkeypatch, pipeline_attr="StableDiffusionXLPipeline", pipe_cls=_RaisingOnCallPipe
+    )
     gen = SDXLGenerator()
     with pytest.raises(PromptCraftError) as exc:
         gen.generate("p", "n", {}, seed=1)
@@ -1267,7 +1275,9 @@ def _plate_png(path, colours, size: int = 60):
 
     def chunk(typ: bytes, data: bytes) -> bytes:
         body = typ + data
-        return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+        return (
+            struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+        )
 
     blob = (
         b"\x89PNG\r\n\x1a\n"
@@ -1359,9 +1369,13 @@ def test_the_scaffold_emits_both_halves_and_they_load_back_through_the_loader(tm
     resolved = store.resolve("char:ashen-reaver")
     assert resolved.lineage == ["faction:ashen-pact", "char:ashen-reaver"]
     ids = [a.id for a in resolved.must_have]
-    assert ids == ["tabard", "sigil", "palette", "face", "gait"], "faction atoms first, then the child"
+    assert ids == ["tabard", "sigil", "palette", "face", "gait"], (
+        "faction atoms first, then the child"
+    )
     assert [m.id for m in resolved.must_not] == ["no_smooth_human_face", "no_shield"]
-    assert len(resolved.identity_refs) == 2, "the faction costume plate composes with the face plate"
+    assert len(resolved.identity_refs) == 2, (
+        "the faction costume plate composes with the face plate"
+    )
 
 
 def test_a_seeded_atom_is_visibly_a_stub_and_never_required(tmp_path):
@@ -1375,7 +1389,9 @@ def test_a_seeded_atom_is_visibly_a_stub_and_never_required(tmp_path):
     assert not resolved.required_atoms(), "nothing an author has not reviewed may block a bind"
     stubs = {a.id: a for a in resolved.must_have}
     assert stubs["gait"].claim.startswith("TODO"), "an unwritten claim says so in its own text"
-    assert stubs["face"].claim == "a visible orcish face with tusks", "an authored claim is verbatim"
+    assert stubs["face"].claim == "a visible orcish face with tusks", (
+        "an authored claim is verbatim"
+    )
     assert set(result.stub_atom_ids) == {"tabard", "sigil", "palette", "gait"}
 
 
@@ -1385,7 +1401,11 @@ def test_the_stub_shows_the_shape_rather_than_making_the_author_discover_it(tmp_
     import json
 
     _scaffold(tmp_path)
-    data = json.loads((tmp_path / "contracts" / "characters" / "ashen-reaver.character.contract.json").read_text(encoding="utf-8"))
+    data = json.loads(
+        (tmp_path / "contracts" / "characters" / "ashen-reaver.character.contract.json").read_text(
+            encoding="utf-8"
+        )
+    )
     gait = next(a for a in data["must_have"] if a["id"] == "gait")
     assert "spatial" in gait and gait["spatial"] is None
     assert "depends_on" in gait and gait["depends_on"] is None
@@ -1398,7 +1418,10 @@ def test_each_trait_kind_gets_the_image_domains_own_defaults(tmp_path):
     from pcraft.core.contract.loader import ContractStore
 
     _scaffold(tmp_path)
-    atoms = {a.id: a for a in ContractStore([tmp_path / "contracts"]).resolve("char:ashen-reaver").must_have}
+    atoms = {
+        a.id: a
+        for a in ContractStore([tmp_path / "contracts"]).resolve("char:ashen-reaver").must_have
+    }
     assert atoms["tabard"].check_type.value == "vqa"
     assert atoms["tabard"].spatial.ref == "torso"
     assert atoms["sigil"].spatial.ref == "chest-center"
@@ -1417,7 +1440,10 @@ def test_the_palette_enum_is_measured_from_the_plate_and_the_verifier_accepts_it
     from pcraft.domains.image.verifier.palette_verifier import _colours_or_refuse
 
     result = _scaffold(tmp_path)
-    atoms = {a.id: a for a in ContractStore([tmp_path / "contracts"]).resolve("char:ashen-reaver").must_have}
+    atoms = {
+        a.id: a
+        for a in ContractStore([tmp_path / "contracts"]).resolve("char:ashen-reaver").must_have
+    }
     enum = atoms["palette"].enum
     assert set(enum) == {"#3a3a3a", "#d9d4c8", "#7a1f1f"}, "the three bands actually in the plate"
     assert enum == [m.lower() for m in enum], "one spelling, so a text search finds it"
@@ -1440,7 +1466,10 @@ def test_the_seeded_enum_is_never_mixed_hex_and_text(tmp_path):
 
     atoms = {
         a.id: a
-        for a in (_scaffold(tmp_path) and ContractStore([tmp_path / "contracts"]).resolve("char:ashen-reaver").must_have)
+        for a in (
+            _scaffold(tmp_path)
+            and ContractStore([tmp_path / "contracts"]).resolve("char:ashen-reaver").must_have
+        )
     }
     assert all(m.startswith("#") for m in atoms["palette"].enum)
 
@@ -1451,7 +1480,11 @@ def test_the_note_says_the_hexes_are_a_measurement_not_canon(tmp_path):
     import json
 
     _scaffold(tmp_path)
-    faction = json.loads((tmp_path / "contracts" / "factions" / "ashen-pact.faction.contract.json").read_text(encoding="utf-8"))
+    faction = json.loads(
+        (tmp_path / "contracts" / "factions" / "ashen-pact.faction.contract.json").read_text(
+            encoding="utf-8"
+        )
+    )
     note = faction["_note"].lower()
     assert "measured" in note and "plate" in note
     assert "not canon" in note
@@ -1464,7 +1497,9 @@ def test_the_drift_cues_become_must_not_atoms_in_the_authors_own_words(tmp_path)
     not measured on this stack, and promotion is the intended direction."""
     from pcraft.core.contract.loader import ContractStore
 
-    resolved = _scaffold(tmp_path) and ContractStore([tmp_path / "contracts"]).resolve("char:ashen-reaver")
+    resolved = _scaffold(tmp_path) and ContractStore([tmp_path / "contracts"]).resolve(
+        "char:ashen-reaver"
+    )
     cues = {m.id: m for m in resolved.must_not}
     assert cues["no_shield"].claim == "a shield", "the id loses the article; the claim never does"
     assert all(m.severity.value == "optional" for m in cues.values())
@@ -1526,7 +1561,9 @@ def test_the_sheet_is_json_and_says_so(tmp_path):
     assert "json" in (exc.value.hint or "").lower()
 
 
-def test_the_skeleton_comes_from_the_core_primitive_when_the_build_carries_one(monkeypatch, tmp_path):
+def test_the_skeleton_comes_from_the_core_primitive_when_the_build_carries_one(
+    monkeypatch, tmp_path
+):
     """This is the image-domain HALF of the scaffold: the defaults, the trait mapping, the measured
     palette. The contract SKELETON belongs to core/contract (F-a9d86551), so when that primitive is
     present it is used, and the result says which one ran -- a fallback nobody can see is a fork."""

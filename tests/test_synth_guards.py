@@ -22,7 +22,9 @@ def test_template_synth_every_token_traces_to_an_atom(sprite_example):
 def test_anti_prose_dump_guard_rejects_untraceable_tokens(sprite_example):
     _s, resolved, _t, _c = sprite_example
     inventory = build_inventory(resolved)
-    polluted = "a grey-ash tabard worn over the torso, epic cinematic masterpiece trending on artstation"
+    polluted = (
+        "a grey-ash tabard worn over the torso, epic cinematic masterpiece trending on artstation"
+    )
     with pytest.raises(PromptCraftError) as exc:
         assert_tokens_trace(polluted, inventory)
     assert exc.value.code == "SYNTH_PROSE_DUMP"
@@ -151,9 +153,9 @@ def test_the_shipped_rules_file_changes_nothing_because_it_declares_no_block(spr
 
     _s, resolved, _t, compiled = sprite_example
     synth = TemplateSynthesizer(compiled)
-    assert synth.synthesize(resolved, _encoder_rules()).prompt == synth.synthesize(
-        resolved, ""
-    ).prompt
+    assert (
+        synth.synthesize(resolved, _encoder_rules()).prompt == synth.synthesize(resolved, "").prompt
+    )
 
 
 def test_domain_declared_boilerplate_replaces_the_image_specific_default(sprite_example):

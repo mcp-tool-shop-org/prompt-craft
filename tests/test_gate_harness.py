@@ -30,7 +30,9 @@ def test_all_pass_rolls_up_pass(sprite_example):
     # Both required tiers registered: a lone Tier-1 verifier no longer covers Tier-0 atoms
     # (a missing wanted tier is SKIPPED, not fallen forward), so a PASS assertion has to
     # actually run the gate it claims passed.
-    t = harness.evaluate(dag, "x.png", passing_verifiers(), thresholds, generator_family="stable-diffusion")
+    t = harness.evaluate(
+        dag, "x.png", passing_verifiers(), thresholds, generator_family="stable-diffusion"
+    )
     assert t.overall is Zone.PASS
     assert t.tier_census.n == t.tier_census.m
 
@@ -132,7 +134,9 @@ def test_score_exception_is_skipped_not_a_crash(sprite_example):
 def test_evaluate_stamps_the_thresholds_version(sprite_example):
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
-    t = harness.evaluate(dag, "x.png", passing_verifiers(), thresholds, generator_family="stable-diffusion")
+    t = harness.evaluate(
+        dag, "x.png", passing_verifiers(), thresholds, generator_family="stable-diffusion"
+    )
     assert t.thresholds_version == thresholds.version == "sprite.cal.v1"
 
 
@@ -184,7 +188,9 @@ def test_an_instrument_that_names_no_band_keeps_the_check_type_band(sprite_examp
     silent re-scale, wearing the first one's fix as a disguise."""
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
-    t = harness.evaluate(dag, "x.png", passing_verifiers(), thresholds, generator_family="stable-diffusion")
+    t = harness.evaluate(
+        dag, "x.png", passing_verifiers(), thresholds, generator_family="stable-diffusion"
+    )
     v = _verdict(t, "palette")
     assert v.verifier_id == "scripted.siglip2.v0"
     assert v.band_key == "palette"
@@ -207,7 +213,10 @@ def test_a_verdict_reason_names_the_numbers_its_band_graded_by(sprite_example):
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
     t = harness.evaluate(
-        dag, "x.png", passing_verifiers(scores={"palette": 0.333}), thresholds,
+        dag,
+        "x.png",
+        passing_verifiers(scores={"palette": 0.333}),
+        thresholds,
         generator_family="stable-diffusion",
     )
     palette = {v.atom_id: v for v in t.verdicts}["palette"]
@@ -223,7 +232,10 @@ def test_two_atoms_on_different_scales_are_now_distinguishable(sprite_example):
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
     t = harness.evaluate(
-        dag, "x.png", passing_verifiers(scores={"tabard": 0.05}), thresholds,
+        dag,
+        "x.png",
+        passing_verifiers(scores={"tabard": 0.05}),
+        thresholds,
         generator_family="stable-diffusion",
     )
     by_id = {v.atom_id: v for v in t.verdicts}
@@ -238,7 +250,11 @@ def test_a_negate_atoms_band_is_not_reported_with_the_affirm_reading(sprite_exam
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
     t = harness.evaluate(
-        dag, "x.png", passing_verifiers(), thresholds, generator_family="stable-diffusion",
+        dag,
+        "x.png",
+        passing_verifiers(),
+        thresholds,
+        generator_family="stable-diffusion",
     )
     negate = {v.atom_id: v for v in t.verdicts}["no_rival_colours"]
     assert "PASS >=" not in negate.reason, "0.10 is where a must_not probe FAILS, not passes"
@@ -422,8 +438,9 @@ def test_a_transcript_names_the_image_it_graded(sprite_example):
     exactly this reason (F-f99c78f8); the transcript never got the same treatment."""
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
-    t = harness.evaluate(dag, "plate.png", passing_verifiers(), thresholds,
-                         generator_family="stable-diffusion")
+    t = harness.evaluate(
+        dag, "plate.png", passing_verifiers(), thresholds, generator_family="stable-diffusion"
+    )
     assert t.image_path == "plate.png"
 
 
@@ -440,8 +457,9 @@ def test_batch_gates_every_image_and_keeps_each_transcript(sprite_example, tmp_p
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
     paths = _images(tmp_path, 3)
-    report = evaluate_batch(dag, paths, passing_verifiers(), thresholds,
-                            generator_family="stable-diffusion")
+    report = evaluate_batch(
+        dag, paths, passing_verifiers(), thresholds, generator_family="stable-diffusion"
+    )
     assert [r.image_path for r in report.results] == paths
     assert all(r.transcript is not None for r in report.results)
     assert [r.transcript.image_path for r in report.results] == paths
@@ -458,8 +476,9 @@ def test_one_unreadable_image_does_not_void_the_other_results(sprite_example, tm
     good = _images(tmp_path, 2)
     paths = [good[0], str(tmp_path / "does-not-exist.png"), good[1]]
 
-    report = evaluate_batch(dag, paths, passing_verifiers(), thresholds,
-                            generator_family="stable-diffusion")
+    report = evaluate_batch(
+        dag, paths, passing_verifiers(), thresholds, generator_family="stable-diffusion"
+    )
     assert len(report.results) == 3
     assert report.results[0].transcript is not None and report.results[0].passed
     assert report.results[2].transcript is not None and report.results[2].passed
@@ -478,8 +497,13 @@ def test_could_not_run_is_never_merged_onto_a_fail(sprite_example, tmp_path):
     good = _images(tmp_path, 1)
     paths = [good[0], str(tmp_path / "gone.png")]
 
-    report = evaluate_batch(dag, paths, passing_verifiers(scores={"weapon": 0.05}), thresholds,
-                            generator_family="stable-diffusion")
+    report = evaluate_batch(
+        dag,
+        paths,
+        passing_verifiers(scores={"weapon": 0.05}),
+        thresholds,
+        generator_family="stable-diffusion",
+    )
     assert report.results[0].code == "GATE_FAIL"
     assert report.results[1].code == "IO_GATE_INPUT"
     assert report.exit_code() == COULD_NOT_RUN, "a could-not-run image must never be reported as 2"
@@ -495,8 +519,9 @@ def test_a_batch_where_nothing_ran_says_so_as_a_whole(sprite_example, tmp_path):
     dag = compile_questions(resolved)
     paths = [str(tmp_path / "a.png"), str(tmp_path / "b.png")]
 
-    report = evaluate_batch(dag, paths, passing_verifiers(), thresholds,
-                            generator_family="stable-diffusion")
+    report = evaluate_batch(
+        dag, paths, passing_verifiers(), thresholds, generator_family="stable-diffusion"
+    )
     assert report.all_unrunnable()
     assert report.exit_code() == COULD_NOT_RUN
     assert "none of the 2" in error_from_batch(report).message
@@ -507,8 +532,13 @@ def test_an_unconfirmed_batch_keeps_its_own_code(sprite_example, tmp_path):
     dag = compile_questions(resolved)
     paths = _images(tmp_path, 2)
 
-    report = evaluate_batch(dag, paths, passing_verifiers(scores={"weapon": 0.60}), thresholds,
-                            generator_family="stable-diffusion")
+    report = evaluate_batch(
+        dag,
+        paths,
+        passing_verifiers(scores={"weapon": 0.60}),
+        thresholds,
+        generator_family="stable-diffusion",
+    )
     assert {r.code for r in report.results} == {"PARTIAL_UNCONFIRMED"}
     assert report.exit_code() == 3
     assert error_from_batch(report).code == "PARTIAL_UNCONFIRMED"
@@ -552,8 +582,13 @@ def test_the_external_verifier_guards_run_for_every_image_not_once_per_batch(
         return real(gen, fams)
 
     monkeypatch.setattr(harness, "assert_distinct_families", counting)
-    evaluate_batch(dag, _images(tmp_path, 4), passing_verifiers(), thresholds,
-                   generator_family="stable-diffusion")
+    evaluate_batch(
+        dag,
+        _images(tmp_path, 4),
+        passing_verifiers(),
+        thresholds,
+        generator_family="stable-diffusion",
+    )
     assert len(calls) == 4, "the guard must fire per image, not once for the batch"
 
 
@@ -573,8 +608,9 @@ def test_the_verifiers_are_constructed_once_for_the_whole_batch(sprite_example, 
             return super().score(image_path, question)
 
     v = _LazyLoader(family="clip-flant5", tier=1)
-    evaluate_batch(dag, _images(tmp_path, 5), {1: v}, thresholds,
-                   generator_family="stable-diffusion")
+    evaluate_batch(
+        dag, _images(tmp_path, 5), {1: v}, thresholds, generator_family="stable-diffusion"
+    )
     assert _LazyLoader.loads == 1, "the scorer must load once for the batch, not once per image"
 
 
@@ -588,8 +624,13 @@ def test_a_contract_defect_refuses_the_whole_batch_once(sprite_example, tmp_path
     dag.questions[1].depends_on = ids[0]
 
     with pytest.raises(PromptCraftError) as exc:
-        evaluate_batch(dag, _images(tmp_path, 3), passing_verifiers(), thresholds,
-                       generator_family="stable-diffusion")
+        evaluate_batch(
+            dag,
+            _images(tmp_path, 3),
+            passing_verifiers(),
+            thresholds,
+            generator_family="stable-diffusion",
+        )
     assert exc.value.code == "CONTRACT_CYCLIC_DEPENDS_ON"
 
 
@@ -597,8 +638,13 @@ def test_a_same_family_gate_refuses_the_whole_batch(sprite_example, tmp_path):
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
     with pytest.raises(PromptCraftError) as exc:
-        evaluate_batch(dag, _images(tmp_path, 2), passing_verifiers(), thresholds,
-                       generator_family="clip-flant5")
+        evaluate_batch(
+            dag,
+            _images(tmp_path, 2),
+            passing_verifiers(),
+            thresholds,
+            generator_family="clip-flant5",
+        )
     assert exc.value.code == "GATE_SAME_FAMILY"
 
 
@@ -607,8 +653,9 @@ def test_an_empty_batch_is_a_refusal_not_an_empty_pass(sprite_example):
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
     with pytest.raises(PromptCraftError) as exc:
-        evaluate_batch(dag, [], passing_verifiers(), thresholds,
-                       generator_family="stable-diffusion")
+        evaluate_batch(
+            dag, [], passing_verifiers(), thresholds, generator_family="stable-diffusion"
+        )
     assert exc.value.code == "INPUT_GATE_BATCH_EMPTY"
     assert exc.value.exit_code == 1
 
@@ -620,6 +667,7 @@ def test_a_regraded_transcript_still_names_its_image(sprite_example):
 
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
-    t = harness.evaluate(dag, "plate.png", passing_verifiers(), thresholds,
-                         generator_family="stable-diffusion")
+    t = harness.evaluate(
+        dag, "plate.png", passing_verifiers(), thresholds, generator_family="stable-diffusion"
+    )
     assert regrade_transcript(t, thresholds, dag=dag).image_path == "plate.png"

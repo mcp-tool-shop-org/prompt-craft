@@ -41,7 +41,9 @@ def declared_region(question: Question) -> str | None:
     return name or None
 
 
-def region_window(width: int, height: int, region: str, *, atom_id: str) -> tuple[int, int, int, int]:
+def region_window(
+    width: int, height: int, region: str, *, atom_id: str
+) -> tuple[int, int, int, int]:
     """``conditioning.region_box`` for a name that is actually recognised. Refuses by name.
 
     ``region_box`` is total -- an unknown name silently gets its centre box -- which is right for

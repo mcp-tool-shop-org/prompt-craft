@@ -58,7 +58,14 @@ runner = CliRunner()
         [],  # bare invocation -> Click's "Missing command."
         ["--nope"],  # unknown top-level option
     ],
-    ids=["missing-image", "missing-record", "bad-option-value", "unknown-command", "bare", "unknown-option"],
+    ids=[
+        "missing-image",
+        "missing-record",
+        "bad-option-value",
+        "unknown-command",
+        "bare",
+        "unknown-option",
+    ],
 )
 def test_usage_errors_exit_1_not_2(argv):
     result = runner.invoke(app, argv)
@@ -209,7 +216,10 @@ def test_format_transcript_flags_unavailable_when_mixed_with_a_pass():
     t = GateTranscript(
         contract_id="test:contract",
         overall=Zone.UNCERTAIN,
-        verdicts=[_mk_verdict("scored_ok", Zone.PASS), _mk_verdict("never_scored", Zone.UNAVAILABLE)],
+        verdicts=[
+            _mk_verdict("scored_ok", Zone.PASS),
+            _mk_verdict("never_scored", Zone.UNAVAILABLE),
+        ],
     )
     out = format_transcript(t)
     lines = out.splitlines()
@@ -370,9 +380,7 @@ def test_declared_help_and_docstrings_are_pure_ascii():
     option's help=) rather than what the renderer produced, so the class cannot come back
     through a string that happens not to be reachable on the terminal width of the day.
     """
-    offenders = [
-        (where, text) for where, text in _declared_help_strings() if not text.isascii()
-    ]
+    offenders = [(where, text) for where, text in _declared_help_strings() if not text.isascii()]
     assert not offenders, "non-ASCII in help text the CLI renders: " + "; ".join(
         f"{where}: " + " ".join(f"U+{ord(c):04X}" for c in text if not c.isascii())
         for where, text in offenders
@@ -821,7 +829,9 @@ def _list_json_under(store: Path, *, pythonioencoding: str | None):
 @pytest.mark.parametrize(
     "dirname", [_LATIN1_STORE, _OUTSIDE_STORE], ids=["in-legacy-codepage", "outside-codepage"]
 )
-def test_json_stdout_parses_whatever_codepage_the_console_reports(tmp_path, dirname, pythonioencoding):
+def test_json_stdout_parses_whatever_codepage_the_console_reports(
+    tmp_path, dirname, pythonioencoding
+):
     store = _non_ascii_store(tmp_path, dirname)
     proc = _list_json_under(store, pythonioencoding=pythonioencoding)
     tail = proc.stderr.decode("utf-8", "backslashreplace")[-400:]
@@ -848,7 +858,9 @@ def test_json_stdout_parses_whatever_codepage_the_console_reports(tmp_path, dirn
 @pytest.mark.parametrize(
     "pythonioencoding", [None, "cp437:strict"], ids=["ambient-console", "cp437-pinned"]
 )
-def test_the_human_banner_degrades_readably_instead_of_taking_the_command_down(tmp_path, pythonioencoding):
+def test_the_human_banner_degrades_readably_instead_of_taking_the_command_down(
+    tmp_path, pythonioencoding
+):
     """The other half: stderr must still say something, and say it without raising.
 
     Under `--json` the banner is the only human-readable output there is. Losing it to a
@@ -901,7 +913,9 @@ def test_image_name_leaves_an_ordinary_pair_exactly_as_it_was():
     }
 
 
-@pytest.mark.parametrize("raw", ["=cloud.png", "local.png=", "="], ids=["no-local", "no-cloud", "bare"])
+@pytest.mark.parametrize(
+    "raw", ["=cloud.png", "local.png=", "="], ids=["no-local", "no-cloud", "bare"]
+)
 def test_image_name_still_refuses_an_empty_side(raw):
     from pcraft.cli import _parse_image_names
     from pcraft.errors import PromptCraftError
@@ -1379,7 +1393,9 @@ def test_the_commands_a_script_calls_name_their_exit_codes_in_help(command, code
 # npm/bin/pcraft.mjs already uses the registry form (lines 137, 206).
 
 
-def test_the_dep_image_missing_hint_leads_with_the_install_the_readme_documents(monkeypatch, tmp_path):
+def test_the_dep_image_missing_hint_leads_with_the_install_the_readme_documents(
+    monkeypatch, tmp_path
+):
     from pcraft import sample
 
     monkeypatch.setattr(sample, "image_extra_present", lambda: False)
@@ -1597,7 +1613,7 @@ def test_the_commentary_under_an_exit_table_is_separated_from_it(cmd):
     block = _exit_code_block(cmd)
     entries = [i for i, line in enumerate(block) if _EXIT_ENTRY.match(line)]
     assert entries, "no entries parsed at all"
-    tail = block[entries[-1] + 1:]
+    tail = block[entries[-1] + 1 :]
     if any(line.strip() for line in tail):
         assert not tail[0].strip(), (
             f"`pcraft {cmd} --help` runs commentary straight on from the last exit code "
@@ -1672,7 +1688,7 @@ def _reason_block(out):
     lines = out.splitlines()
     i = next(i for i, ln in enumerate(lines) if ln.startswith("decision:"))
     j = next(j for j, ln in enumerate(lines) if ln.startswith("attempts:"))
-    return [ln for ln in lines[i + 1:j] if ln.strip()]
+    return [ln for ln in lines[i + 1 : j] if ln.strip()]
 
 
 def test_the_decision_line_is_one_readable_line(tmp_path):
@@ -1736,9 +1752,13 @@ def test_a_wrapped_bullet_continues_under_its_own_text(tmp_path):
     continuations = []
     for k, text_col in label_rows:
         j = k + 1
-        while j < len(block) and block[j].strip() and not re.match(
-            r"^\s+(claim|thought|chose):\s|^\s+\S+\s+(PASS|FAIL|UNCERTAIN|NA|SKIPPED)\b",
-            block[j],
+        while (
+            j < len(block)
+            and block[j].strip()
+            and not re.match(
+                r"^\s+(claim|thought|chose):\s|^\s+\S+\s+(PASS|FAIL|UNCERTAIN|NA|SKIPPED)\b",
+                block[j],
+            )
         ):
             continuations.append((block[j], text_col))
             j += 1
@@ -1774,9 +1794,7 @@ def test_the_last_line_is_the_receipt_path_and_nothing_else(tmp_path):
     out = _stdout_at(["bind", "--records-dir", str(tmp_path / "recs")])
     last = [ln for ln in out.splitlines() if ln.strip()][-1]
     assert "hash" not in last, f"the hash still shares the last line: {last!r}"
-    assert Path(last.strip()).is_file(), (
-        f"the last line is not a readable receipt path: {last!r}"
-    )
+    assert Path(last.strip()).is_file(), f"the last line is not a readable receipt path: {last!r}"
 
 
 def test_the_receipt_gets_its_own_block(tmp_path):
@@ -1787,7 +1805,7 @@ def test_the_receipt_gets_its_own_block(tmp_path):
     lines = out.splitlines()
     i = next(i for i, ln in enumerate(lines) if ln.rstrip() == "receipt:")
     assert not lines[i - 1].strip(), (
-        f"no blank line above the receipt block: {lines[i - 2:i + 1]!r}"
+        f"no blank line above the receipt block: {lines[i - 2 : i + 1]!r}"
     )
     assert lines[i + 1].strip().startswith("hash:"), (
         f"the hash did not get its own labelled line: {lines[i + 1]!r}"
@@ -1835,7 +1853,7 @@ def test_doctor_does_not_say_missing_twice():
     assert rows, "doctor reported no extras at all"
     for line in rows:
         assert "missing  missing" not in line, line
-        assert "[" not in line[line.index("]"):], f"repr leaked: {line!r}"
+        assert "[" not in line[line.index("]") :], f"repr leaked: {line!r}"
         assert "'" not in line, f"repr leaked: {line!r}"
 
 

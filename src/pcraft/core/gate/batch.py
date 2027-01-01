@@ -211,9 +211,7 @@ def evaluate_batch(
             "no images were passed to the batch gate, so nothing was decided",
         )
 
-    results = [
-        _gate_one(dag, path, verifiers, thresholds, generator_family) for path in paths
-    ]
+    results = [_gate_one(dag, path, verifiers, thresholds, generator_family) for path in paths]
     return BatchGateReport(
         contract_id=dag.contract_id,
         thresholds_version=thresholds.version,
@@ -232,9 +230,7 @@ def _gate_one(
     single-image path calls them, so this image's answer is the answer it would have got alone."""
     try:
         preflight_image(path)
-        transcript = evaluate(
-            dag, path, verifiers, thresholds, generator_family=generator_family
-        )
+        transcript = evaluate(dag, path, verifiers, thresholds, generator_family=generator_family)
     except PromptCraftError as err:
         if err.code in _BATCH_WIDE_CODES or err.code.startswith(_BATCH_WIDE_PREFIXES):
             raise
@@ -247,14 +243,21 @@ def _gate_one(
     if refusal.code.startswith(_BATCH_WIDE_PREFIXES):
         raise refusal
     return BatchImageResult(
-        image_path=path, transcript=transcript, code=refusal.code, message=refusal.message,
-        hint=refusal.hint, exit_code=refusal.exit_code,
+        image_path=path,
+        transcript=transcript,
+        code=refusal.code,
+        message=refusal.message,
+        hint=refusal.hint,
+        exit_code=refusal.exit_code,
     )
 
 
 def _refused(path: str, err: PromptCraftError) -> BatchImageResult:
     return BatchImageResult(
-        image_path=path, code=err.code, message=err.message, hint=err.hint,
+        image_path=path,
+        code=err.code,
+        message=err.message,
+        hint=err.hint,
         exit_code=err.exit_code,
     )
 

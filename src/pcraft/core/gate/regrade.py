@@ -164,9 +164,7 @@ class RegradeReport(BaseModel):
             moves: dict[str, list[str]] = {}
             for a in self.flips:
                 moves.setdefault(f"{a.was.value} -> {a.now.value}", []).append(a.atom_id)
-            head = "; ".join(
-                f"{', '.join(ids)}: {move}" for move, ids in moves.items()
-            )
+            head = "; ".join(f"{', '.join(ids)}: {move}" for move, ids in moves.items())
         tail = [f"{len(self.blocking_flips)} blocking flip(s)"]
         if self.was_overall is not self.now_overall:
             tail.append(f"overall {self.was_overall.value} -> {self.now_overall.value}")

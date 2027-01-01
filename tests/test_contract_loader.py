@@ -20,7 +20,11 @@ def _faction(**over):
     return Contract(
         id="faction:x",
         level="faction",
-        must_have=[Atom(id="tabard", claim="a tabard", check_type=CheckType.vqa, severity=Severity.required)],
+        must_have=[
+            Atom(
+                id="tabard", claim="a tabard", check_type=CheckType.vqa, severity=Severity.required
+            )
+        ],
         **over,
     )
 
@@ -53,8 +57,14 @@ def test_character_inherits_and_composes_identity(sprite_example):
 def test_relaxing_a_faction_required_atom_is_fail_closed():
     faction = _faction()
     character = Contract(
-        id="char:y", level="character", extends="faction:x",
-        must_have=[Atom(id="tabard", claim="a tabard", check_type=CheckType.vqa, severity=Severity.optional)],
+        id="char:y",
+        level="character",
+        extends="faction:x",
+        must_have=[
+            Atom(
+                id="tabard", claim="a tabard", check_type=CheckType.vqa, severity=Severity.optional
+            )
+        ],
     )
     with pytest.raises(PromptCraftError) as exc:
         resolve(character, _lookup([faction, character]))
@@ -63,12 +73,19 @@ def test_relaxing_a_faction_required_atom_is_fail_closed():
 
 def test_raising_severity_is_allowed():
     faction = Contract(
-        id="faction:x", level="faction",
-        must_have=[Atom(id="hat", claim="a hat", check_type=CheckType.vqa, severity=Severity.optional)],
+        id="faction:x",
+        level="faction",
+        must_have=[
+            Atom(id="hat", claim="a hat", check_type=CheckType.vqa, severity=Severity.optional)
+        ],
     )
     character = Contract(
-        id="char:y", level="character", extends="faction:x",
-        must_have=[Atom(id="hat", claim="a hat", check_type=CheckType.vqa, severity=Severity.required)],
+        id="char:y",
+        level="character",
+        extends="faction:x",
+        must_have=[
+            Atom(id="hat", claim="a hat", check_type=CheckType.vqa, severity=Severity.required)
+        ],
     )
     out = resolve(character, _lookup([faction, character]))
     assert out.atom_by_id("hat").severity is Severity.required
@@ -225,7 +242,9 @@ def test_a_depends_on_pointing_at_a_must_not_id_is_accepted():
     faction = Contract(
         id="faction:x",
         level="faction",
-        must_have=[Atom(id="clean", claim="clean skin", check_type=CheckType.vqa, depends_on="no_scar")],
+        must_have=[
+            Atom(id="clean", claim="clean skin", check_type=CheckType.vqa, depends_on="no_scar")
+        ],
         must_not=[MustNot(id="no_scar", claim="a scar")],
     )
     out = resolve(faction, _lookup([faction]))

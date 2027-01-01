@@ -228,9 +228,7 @@ def build_checkpoint(
         head = f"{line.atom_id:16} {line.zone:9} {_score_text(line.score)}"
         if band:
             head = f"{head}   {band}"
-        parts.extend(
-            wrap_block(head, first=" " * _ENTRY_INDENT, hang=" " * _FIELD_INDENT)
-        )
+        parts.extend(wrap_block(head, first=" " * _ENTRY_INDENT, hang=" " * _FIELD_INDENT))
         for label, value in (
             ("claim:", line.claim),
             ("thought:", line.thought),
@@ -238,8 +236,6 @@ def build_checkpoint(
         ):
             if value:
                 parts.extend(
-                    wrap_field(
-                        label, value, indent=_FIELD_INDENT, label_width=_FIELD_LABEL_W
-                    )
+                    wrap_field(label, value, indent=_FIELD_INDENT, label_width=_FIELD_LABEL_W)
                 )
     return ContrastiveCheckpoint(thought=thought, chose=chose, lines=lines, text="\n".join(parts))

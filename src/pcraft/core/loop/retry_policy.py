@@ -43,10 +43,16 @@ class OutcomeClass(StrEnum):
 
 
 class RepairAction(StrEnum):
-    INPAINT_REGION = "inpaint_region"  # leaf-attribute fail, object present -> regional inpaint, same seed
-    RESYNTH_REWEIGHT = "resynth_reweight"  # composition / multiple fails -> re-synthesize, regenerate
+    INPAINT_REGION = (
+        "inpaint_region"  # leaf-attribute fail, object present -> regional inpaint, same seed
+    )
+    RESYNTH_REWEIGHT = (
+        "resynth_reweight"  # composition / multiple fails -> re-synthesize, regenerate
+    )
     REROLL_NEW_SEED = "reroll_new_seed"  # presence / anatomy fail -> reject + reroll, new seed
-    STRENGTHEN_IDENTITY = "strengthen_identity"  # identity/uniform atom failing -> raise IP-Adapter weight
+    STRENGTHEN_IDENTITY = (
+        "strengthen_identity"  # identity/uniform atom failing -> raise IP-Adapter weight
+    )
 
 
 class Attempt(BaseModel):
@@ -132,7 +138,9 @@ def verdict_from_transcript(transcript: GateTranscript) -> Verdict:
     return Verdict.AMEND
 
 
-def choose_repair(transcript: GateTranscript, budget: RetryBudget, dag: QuestionDAG) -> RepairAction:
+def choose_repair(
+    transcript: GateTranscript, budget: RetryBudget, dag: QuestionDAG
+) -> RepairAction:
     """Route the worst failed atom by its DAG level to a repair action (the repair ladder)."""
     failed = transcript.failed_required() or transcript.uncertain_required()
 

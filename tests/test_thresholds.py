@@ -308,8 +308,11 @@ def test_lint_never_objects_to_a_value_the_author_meant():
 
     wild = ThresholdTable(
         version="wild.v1",
-        bands={"vqa": Band(high=0.01, low=0.0), "siglip2": Band(high=1.0, low=1.0),
-               "palette": Band(high=0.5, low=0.5)},
+        bands={
+            "vqa": Band(high=0.01, low=0.0),
+            "siglip2": Band(high=1.0, low=1.0),
+            "palette": Band(high=0.5, low=0.5),
+        },
         default=Band(high=0.0, low=0.0),
     )
     assert lint(wild) == []
@@ -461,8 +464,12 @@ def _rows(spec):
 
     return [
         ScoredRow(
-            image=f"{atom}-{i}.png", contract="char:example", atom=atom,
-            label=label, score=score, band_key=band,
+            image=f"{atom}-{i}.png",
+            contract="char:example",
+            atom=atom,
+            label=label,
+            score=score,
+            band_key=band,
         )
         for i, (atom, label, score, band) in enumerate(spec)
     ]
@@ -521,7 +528,7 @@ def test_a_malformed_row_is_refused_by_name_and_by_line_number(tmp_path):
 
 
 def test_a_manifest_that_cannot_be_read_and_one_with_nothing_in_it_are_different_answers(tmp_path):
-    """"You pointed at nothing" and "there is nothing to calibrate on" have nothing in common as
+    """ "You pointed at nothing" and "there is nothing to calibrate on" have nothing in common as
     recoveries -- the same split IO_RECORD_READ / INPUT_EMPTY_STORE already draw."""
     from pcraft.core.gate.holdout import load_manifest
 
@@ -537,7 +544,9 @@ def test_a_manifest_that_cannot_be_read_and_one_with_nothing_in_it_are_different
     assert empty.value.hint
 
 
-def test_the_scored_companion_is_the_manifest_row_plus_a_score_and_the_band_that_graded_it(tmp_path):
+def test_the_scored_companion_is_the_manifest_row_plus_a_score_and_the_band_that_graded_it(
+    tmp_path,
+):
     """The second half of the seam: what the image domain emits after a verifier pass."""
     from pcraft.core.gate.holdout import (
         MANIFEST_FIELDS,
@@ -568,11 +577,16 @@ def test_the_separation_report_shows_each_label_class_and_where_a_band_would_sit
     instrument scored, and the two numbers that would separate them."""
     from pcraft.core.gate.holdout import separation_report
 
-    rows = _rows([
-        ("tabard", "present", 0.95, "vqa"), ("sigil", "present", 0.88, "vqa"),
-        ("skin", "present", 0.90, "vqa"), ("weapon", "absent", 0.05, "vqa"),
-        ("face", "absent", 0.20, "vqa"), ("cape", "borderline", 0.55, "vqa"),
-    ])
+    rows = _rows(
+        [
+            ("tabard", "present", 0.95, "vqa"),
+            ("sigil", "present", 0.88, "vqa"),
+            ("skin", "present", 0.90, "vqa"),
+            ("weapon", "absent", 0.05, "vqa"),
+            ("face", "absent", 0.20, "vqa"),
+            ("cape", "borderline", 0.55, "vqa"),
+        ]
+    )
     report = separation_report(rows)
     assert report.rows == 6
     band = next(b for b in report.bands if b.band_key == "vqa")
@@ -590,10 +604,14 @@ def test_classes_that_overlap_refuse_to_recommend_rather_than_splitting_the_diff
     the one thing a recommendation must never do."""
     from pcraft.core.gate.holdout import separation_report
 
-    rows = _rows([
-        ("a", "present", 0.40, "vqa"), ("b", "present", 0.45, "vqa"),
-        ("c", "absent", 0.60, "vqa"), ("d", "absent", 0.30, "vqa"),
-    ])
+    rows = _rows(
+        [
+            ("a", "present", 0.40, "vqa"),
+            ("b", "present", 0.45, "vqa"),
+            ("c", "absent", 0.60, "vqa"),
+            ("d", "absent", 0.30, "vqa"),
+        ]
+    )
     band = separation_report(rows).bands[0]
     assert band.separates is False
     assert band.recommended is None
@@ -628,13 +646,15 @@ def test_agreement_names_the_dangerous_class_a_candidate_table_would_admit():
     from pcraft.domains.image.subdomains.sprite import THRESHOLDS_PATH
 
     table = load_thresholds(THRESHOLDS_PATH)  # vqa 0.80 / 0.40
-    rows = _rows([
-        ("ok_present", "present", 0.95, "vqa"),
-        ("ok_absent", "absent", 0.05, "vqa"),
-        ("ok_border", "borderline", 0.60, "vqa"),
-        ("bad_absent", "absent", 0.95, "vqa"),
-        ("bad_present", "present", 0.10, "vqa"),
-    ])
+    rows = _rows(
+        [
+            ("ok_present", "present", 0.95, "vqa"),
+            ("ok_absent", "absent", 0.05, "vqa"),
+            ("ok_border", "borderline", 0.60, "vqa"),
+            ("bad_absent", "absent", 0.95, "vqa"),
+            ("bad_present", "present", 0.10, "vqa"),
+        ]
+    )
     report = agreement(rows, table)
     assert report.version == table.version
     assert report.fingerprint == table.fingerprint()
@@ -651,21 +671,30 @@ def test_a_sweep_ranks_candidate_tables_over_one_labelled_corpus_with_no_verifie
     from pcraft.core.gate.holdout import sweep
     from pcraft.core.gate.thresholds import Band, ThresholdTable
 
-    rows = _rows([
-        ("a", "present", 0.75, "vqa"), ("b", "present", 0.78, "vqa"),
-        ("c", "absent", 0.30, "vqa"), ("d", "absent", 0.35, "vqa"),
-    ])
+    rows = _rows(
+        [
+            ("a", "present", 0.75, "vqa"),
+            ("b", "present", 0.78, "vqa"),
+            ("c", "absent", 0.30, "vqa"),
+            ("d", "absent", 0.35, "vqa"),
+        ]
+    )
 
     def table(version, high, low):
         return ThresholdTable(
-            version=version, bands={"vqa": Band(high=high, low=low)},
+            version=version,
+            bands={"vqa": Band(high=high, low=low)},
             default=Band(high=0.7, low=0.4),
         )
 
     baseline = table("cal.v1", 0.80, 0.40)  # every present lands UNCERTAIN
     entries = sweep(
         rows,
-        {"tight": baseline, "fitted": table("cal.v2", 0.75, 0.35), "loose": table("cal.v3", 0.9, 0.05)},
+        {
+            "tight": baseline,
+            "fitted": table("cal.v2", 0.75, 0.35),
+            "loose": table("cal.v3", 0.9, 0.05),
+        },
         baseline=baseline,
     )
     by_name = {e.name: e for e in entries}
@@ -694,7 +723,8 @@ def test_scores_can_come_from_receipts_already_on_disk(tmp_path):
     ]
     result = scored_from_records(labelled, [rec])
     assert [(r.atom, r.score, r.band_key) for r in result.scored] == [
-        ("tabard", 0.95, "vqa"), ("palette", 0.95, "palette"),
+        ("tabard", 0.95, "vqa"),
+        ("palette", 0.95, "palette"),
     ]
     assert [r.atom for r in result.unscored] == ["ghost"], (
         "a labelled row no receipt scored is reported, never guessed at"
@@ -710,8 +740,14 @@ def test_reading_receipts_for_a_holdout_leaves_every_one_of_them_untouched(tmp_p
     path = tmp_path / f"{res.record.record_id}.json"
     before = path.read_bytes()
     scored_from_records(
-        [HoldoutRow(image=res.record.image_path, contract=res.record.contract_id,
-                    atom="tabard", label="present")],
+        [
+            HoldoutRow(
+                image=res.record.image_path,
+                contract=res.record.contract_id,
+                atom="tabard",
+                label="present",
+            )
+        ],
         [res.record],
     )
     assert path.read_bytes() == before

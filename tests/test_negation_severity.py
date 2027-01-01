@@ -60,7 +60,13 @@ def test_an_optional_negation_that_fails_does_not_block(sprite_example):
     def scorer(q):
         return 0.99  # high on a negate probe == the forbidden thing IS present
 
-    t = harness.evaluate(dag, "x.png", {0: ScriptedVerifier(scorer), 1: ScriptedVerifier(scorer)}, thresholds, generator_family="stable-diffusion")
+    t = harness.evaluate(
+        dag,
+        "x.png",
+        {0: ScriptedVerifier(scorer), 1: ScriptedVerifier(scorer)},
+        thresholds,
+        generator_family="stable-diffusion",
+    )
 
     violated = [v for v in t.verdicts if v.polarity.value == "negate" and v.zone is Zone.FAIL]
     assert violated, "the fixture must actually violate the negations or it proves nothing"
@@ -80,7 +86,11 @@ def test_a_required_negation_that_fails_still_blocks(sprite_example):
         mn.severity = Severity.required
     dag = compile_questions(resolved)
     t = harness.evaluate(
-        dag, "x.png", {0: ScriptedVerifier(lambda _q: 0.99), 1: ScriptedVerifier(lambda _q: 0.99)}, thresholds, generator_family="stable-diffusion"
+        dag,
+        "x.png",
+        {0: ScriptedVerifier(lambda _q: 0.99), 1: ScriptedVerifier(lambda _q: 0.99)},
+        thresholds,
+        generator_family="stable-diffusion",
     )
     assert [v for v in t.failed_required() if v.polarity.value == "negate"]
     err = error_from_transcript(t)
@@ -99,7 +109,13 @@ def test_an_optional_negations_tier_is_not_a_required_tier(sprite_example):
     for atom in resolved.must_have:
         atom.severity = Severity.optional
     dag = compile_questions(resolved)
-    t = harness.evaluate(dag, "x.png", {1: ScriptedVerifier(lambda _q: 0.99)}, thresholds, generator_family="stable-diffusion")
+    t = harness.evaluate(
+        dag,
+        "x.png",
+        {1: ScriptedVerifier(lambda _q: 0.99)},
+        thresholds,
+        generator_family="stable-diffusion",
+    )
     assert t.tier_census.required == [], "no atom is required, so no tier is required"
 
 
@@ -111,7 +127,10 @@ def test_the_scaffold_contracts_declare_their_negations_optional():
     """
     expected = {
         f"{_CONTRACTS}/characters/example.character.contract.json": {"no_human_face", "no_shield"},
-        f"{_CONTRACTS}/factions/example.faction.contract.json": {"no_rival_colours", "no_modern_gear"},
+        f"{_CONTRACTS}/factions/example.faction.contract.json": {
+            "no_rival_colours",
+            "no_modern_gear",
+        },
     }
     for path, ids in expected.items():
         with Path(path).open(encoding="utf-8") as fh:
@@ -126,11 +145,14 @@ def _faction_child(base_sev: Severity, child_sev: Severity):
     from pcraft.core.contract.schema import Contract
 
     faction = Contract(
-        id="f:test", level="faction",
+        id="f:test",
+        level="faction",
         must_not=[MustNot(id="no_gun", claim="a firearm", severity=base_sev)],
     )
     child = Contract(
-        id="c:test", level="character", extends="f:test",
+        id="c:test",
+        level="character",
+        extends="f:test",
         must_not=[MustNot(id="no_gun", claim="a firearm", severity=child_sev)],
     )
     return resolve(child, lambda i: faction if i == "f:test" else None)

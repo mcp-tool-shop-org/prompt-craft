@@ -72,7 +72,9 @@ class SDXLGenerator:
         self.model_id = model_id
         self.out_dir = Path(out_dir)
         self.steps = steps
-        self.sampler = sampler  # the REQUEST; see _SAMPLER_UNAPPLIED_NOTE -- never wired to a scheduler
+        self.sampler = (
+            sampler  # the REQUEST; see _SAMPLER_UNAPPLIED_NOTE -- never wired to a scheduler
+        )
         self.controlnet_id = controlnet_id
         self.ip_adapter_repo = ip_adapter_repo
         self.ip_adapter_subfolder = ip_adapter_subfolder
@@ -96,7 +98,9 @@ class SDXLGenerator:
             import diffusers  # noqa: F401
             import torch
         except Exception as err:
-            raise PromptCraftError("DEP_IMAGE_MISSING", "SDXL needs the [image] extra (torch + diffusers)") from err
+            raise PromptCraftError(
+                "DEP_IMAGE_MISSING", "SDXL needs the [image] extra (torch + diffusers)"
+            ) from err
 
         # F-10b380ba: previously neither device nor dtype were selected, so the pipeline loaded to
         # CPU in float32 by default (documented diffusers behaviour) with nothing logging that fact.
@@ -110,7 +114,10 @@ class SDXLGenerator:
             self._parked = None
             if self._pipe is not None:
                 self._parked = (
-                    self._pipe_kind, self._pipe.to("cpu"), self._lora_adapters, self._lora_key
+                    self._pipe_kind,
+                    self._pipe.to("cpu"),
+                    self._lora_adapters,
+                    self._lora_key,
                 )
                 self._pipe = self._pipe_kind = None
                 self._lora_adapters = []
@@ -227,12 +234,16 @@ class SDXLGenerator:
         if wants_inpaint:
             from diffusers import StableDiffusionXLInpaintPipeline  # type: ignore
 
-            return StableDiffusionXLInpaintPipeline.from_pretrained(self.model_id, torch_dtype=dtype)
+            return StableDiffusionXLInpaintPipeline.from_pretrained(
+                self.model_id, torch_dtype=dtype
+            )
         from diffusers import StableDiffusionXLPipeline  # type: ignore
 
         return StableDiffusionXLPipeline.from_pretrained(self.model_id, torch_dtype=dtype)
 
-    def generate(self, prompt: str, negative_prompt: str, conditioning: dict, seed: int) -> GenerationResult:
+    def generate(
+        self, prompt: str, negative_prompt: str, conditioning: dict, seed: int
+    ) -> GenerationResult:
         conditioning = cond.assert_refs_readable(conditioning, generator_id=self.generator_id)
         cond.refuse_reference_identity(self.generator_id, conditioning)
         cond.refuse_unimplemented_identity(self.generator_id, conditioning)
@@ -255,7 +266,12 @@ class SDXLGenerator:
                 "generator": generator,
             }
             applied: dict = {
-                "kind": kind, "pose": [], "ip_adapter": [], "lora": [], "instantid": [], "inpaint": None,
+                "kind": kind,
+                "pose": [],
+                "ip_adapter": [],
+                "lora": [],
+                "instantid": [],
+                "inpaint": None,
                 # F-60b76831: every other key here records a bucket that FIRED, so a method=none
                 # ref -- a documented skip (cond._SKIP_METHODS) -- appeared in no sub-list at all,
                 # and an operator had to diff conditioning["identity_refs"] against three separate

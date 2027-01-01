@@ -164,14 +164,18 @@ def load_thresholds(path: str | Path) -> ThresholdTable:
         ) from err
     except UnicodeDecodeError as err:
         raise PromptCraftError(
-            "IO_THRESHOLDS_READ", f"could not read thresholds {p}: not valid UTF-8 ({err})", cause=err
+            "IO_THRESHOLDS_READ",
+            f"could not read thresholds {p}: not valid UTF-8 ({err})",
+            cause=err,
         ) from err
     except json.JSONDecodeError as err:
         # F-5592ffad, the IO_RECORD_READ shape applied to its sibling: "you pointed at nothing"
         # and "this file is damaged" arrived as one byte-identical sentence, so the message could
         # not distinguish the two even though the recovery differs.
         raise PromptCraftError(
-            "IO_THRESHOLDS_READ", f"could not read thresholds {p}: not valid JSON ({err})", cause=err
+            "IO_THRESHOLDS_READ",
+            f"could not read thresholds {p}: not valid JSON ({err})",
+            cause=err,
         ) from err
     if not isinstance(data, dict):
         raise PromptCraftError(

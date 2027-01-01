@@ -446,7 +446,9 @@ class PromptCraftError(Exception):
         """Includes the underlying traceback. Only behind --debug."""
         text = self.to_safe_text()
         if self.cause is not None:
-            tb = "".join(traceback.format_exception(type(self.cause), self.cause, self.cause.__traceback__))
+            tb = "".join(
+                traceback.format_exception(type(self.cause), self.cause, self.cause.__traceback__)
+            )
             text += f"\n  caused by:\n{tb}"
         return text
 

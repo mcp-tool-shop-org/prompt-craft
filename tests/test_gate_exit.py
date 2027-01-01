@@ -23,8 +23,20 @@ def test_could_not_run_and_ran_and_failed_are_different_exits(sprite_example):
     """Nominated chip. GATE_UNAVAILABLE must not share an exit code with GATE_FAIL."""
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
-    skipped = harness.evaluate(dag, "x.png", {1: ScriptedVerifier(lambda _q: None)}, thresholds, generator_family="stable-diffusion")
-    failed = harness.evaluate(dag, "x.png", {1: ScriptedVerifier({"tabard": 0.05})}, thresholds, generator_family="stable-diffusion")
+    skipped = harness.evaluate(
+        dag,
+        "x.png",
+        {1: ScriptedVerifier(lambda _q: None)},
+        thresholds,
+        generator_family="stable-diffusion",
+    )
+    failed = harness.evaluate(
+        dag,
+        "x.png",
+        {1: ScriptedVerifier({"tabard": 0.05})},
+        thresholds,
+        generator_family="stable-diffusion",
+    )
     err_skip = error_from_transcript(skipped)
     err_fail = error_from_transcript(failed)
     assert err_skip is not None and err_fail is not None
@@ -106,7 +118,9 @@ def test_a_clean_pass_has_no_error(sprite_example):
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
     # Both required tiers registered -- a clean pass must mean the whole gate ran.
-    t = harness.evaluate(dag, "x.png", passing_verifiers(), thresholds, generator_family="stable-diffusion")
+    t = harness.evaluate(
+        dag, "x.png", passing_verifiers(), thresholds, generator_family="stable-diffusion"
+    )
     assert t.overall is Zone.PASS
     assert t.tier_census.n == t.tier_census.m
     assert error_from_transcript(t) is None
@@ -137,7 +151,9 @@ def test_batch_cli_preserves_scored_rows_and_prioritizes_unreadable_inputs(
 
     from pcraft.domains.image import ImagePlugin
 
-    monkeypatch.setattr(ImagePlugin, "verifiers", lambda self: passing_verifiers(scores={"weapon": score}))
+    monkeypatch.setattr(
+        ImagePlugin, "verifiers", lambda self: passing_verifiers(scores={"weapon": score})
+    )
     good = str(write_solid_png(tmp_path / "scored.png"))
     other = str(write_solid_png(tmp_path / "other.png"))
     missing = str(tmp_path / "missing.png")
@@ -158,7 +174,9 @@ def test_batch_refuses_optional_only_contract_even_with_a_missing_image(sprite_e
     dag = compile_questions(_all_optional(resolved))
     paths = [tmp_path / "missing.png", write_solid_png(tmp_path / "scored.png")]
     with pytest.raises(PromptCraftError) as exc:
-        evaluate_batch(dag, paths, passing_verifiers(), thresholds, generator_family="stable-diffusion")
+        evaluate_batch(
+            dag, paths, passing_verifiers(), thresholds, generator_family="stable-diffusion"
+        )
     assert exc.value.code == "CONTRACT_NO_REQUIRED_ATOM"
     assert exc.value.exit_code == 1
 
@@ -169,7 +187,9 @@ def test_a_contract_with_no_required_atom_is_not_reported_as_a_missing_verifier(
     extra 'so a verifier can score'. Fail-closed is right; that diagnosis is not."""
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(_all_optional(resolved))
-    t = harness.evaluate(dag, "x.png", passing_verifiers(), thresholds, generator_family="stable-diffusion")
+    t = harness.evaluate(
+        dag, "x.png", passing_verifiers(), thresholds, generator_family="stable-diffusion"
+    )
     assert all(v.zone is Zone.PASS for v in t.verdicts), "premise: the gate ran fully"
 
     err = error_from_transcript(t)
@@ -263,7 +283,10 @@ def test_a_fully_scored_failure_does_not_claim_a_half_installed_gate(sprite_exam
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
     t = harness.evaluate(
-        dag, "x.png", passing_verifiers(scores={"weapon": 0.05}), thresholds,
+        dag,
+        "x.png",
+        passing_verifiers(scores={"weapon": 0.05}),
+        thresholds,
         generator_family="stable-diffusion",
     )
     err = error_from_transcript(t)

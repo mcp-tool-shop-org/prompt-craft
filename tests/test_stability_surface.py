@@ -49,7 +49,7 @@ def test_a_receipt_written_before_the_field_existed_still_loads(tmp_path):
 
 
 def test_a_receipt_from_the_future_is_refused_by_a_named_code_not_as_corruption(tmp_path):
-    """"Written by a newer prompt-craft" and "corrupt" are different answers and must not
+    """ "Written by a newer prompt-craft" and "corrupt" are different answers and must not
     collapse onto one code — the first is a well-formed file and re-binding it would destroy
     a perfectly good receipt."""
     res = run_mock_loop(records_dir=str(tmp_path))
@@ -77,7 +77,9 @@ def test_a_receipt_from_the_future_is_refused_by_a_named_code_not_as_corruption(
     # left with the re-bind advice from the code they were explicitly not given.
     assert excinfo.value.hint, "a distinct code with no distinct guidance is half a refusal"
     assert "hint:" in excinfo.value.to_safe_text()
-    assert "re-bind" in excinfo.value.hint.lower(), "the actionable half is: do not re-bind this file"
+    assert "re-bind" in excinfo.value.hint.lower(), (
+        "the actionable half is: do not re-bind this file"
+    )
 
 
 def test_every_error_hint_prints_on_a_legacy_windows_console():
@@ -332,8 +334,10 @@ def test_every_error_construction_site_in_src_resolves_a_hint():
                 continue
             func = node.func
             name = (
-                func.id if isinstance(func, ast.Name)
-                else func.attr if isinstance(func, ast.Attribute)
+                func.id
+                if isinstance(func, ast.Name)
+                else func.attr
+                if isinstance(func, ast.Attribute)
                 else None
             )
             if name == "PromptCraftError":
@@ -412,9 +416,12 @@ def test_the_install_hints_name_the_distribution_that_actually_publishes():
     wrong = {
         code: hint
         for code, hint in DEFAULT_HINTS.items()
-        if "pip install prompt-craft " in hint or hint.rstrip(".").endswith("pip install prompt-craft")
+        if "pip install prompt-craft " in hint
+        or hint.rstrip(".").endswith("pip install prompt-craft")
     }
-    assert not wrong, f"these name a distribution that is not what pyproject publishes: {sorted(wrong)}"
+    assert not wrong, (
+        f"these name a distribution that is not what pyproject publishes: {sorted(wrong)}"
+    )
 
 
 def test_the_receipt_path_hint_is_backed_by_a_field_that_carries_it():
@@ -464,9 +471,7 @@ def test_no_rendered_error_line_overflows_a_standard_terminal():
     offenders = []
     for code in sorted(DEFAULT_HINTS):
         rendered = PromptCraftError(code, "a message of ordinary length").to_safe_text()
-        offenders += [
-            (code, len(ln)) for ln in rendered.splitlines()[1:] if len(ln) > _HINT_WIDTH
-        ]
+        offenders += [(code, len(ln)) for ln in rendered.splitlines()[1:] if len(ln) > _HINT_WIDTH]
     assert not offenders, f"hint lines still overflow: {offenders}"
 
 
@@ -487,7 +492,9 @@ def test_the_hint_block_never_reaches_the_error_column():
 def test_a_wrapped_hint_hangs_under_its_own_label():
     from pcraft.errors import PromptCraftError
 
-    lines = PromptCraftError("GATE_FAIL", "required atom 'palette' failed").to_safe_text().splitlines()
+    lines = (
+        PromptCraftError("GATE_FAIL", "required atom 'palette' failed").to_safe_text().splitlines()
+    )
     hint_lines = [ln for ln in lines if ln.startswith("  hint:") or ln.startswith(" " * 8)]
     assert len(hint_lines) > 1, "GATE_FAIL's hint is 379 characters; it has to wrap"
     assert hint_lines[0].startswith("  hint: ")
@@ -502,7 +509,9 @@ def test_a_multi_sentence_hint_starts_each_sentence_on_a_fresh_line():
     """37 of 43 hints are multi-sentence and 15 carry three or more; read as steps, not prose."""
     from pcraft.errors import PromptCraftError
 
-    lines = PromptCraftError("GATE_FAIL", "required atom 'palette' failed").to_safe_text().splitlines()
+    lines = (
+        PromptCraftError("GATE_FAIL", "required atom 'palette' failed").to_safe_text().splitlines()
+    )
     starts = [ln.strip() for ln in lines if ln.startswith(" " * 8) or ln.startswith("  hint:")]
     assert any(s.startswith("If most required atoms are SKIPPED") for s in starts), (
         f"the second sentence must begin a line of its own: {starts}"
@@ -542,9 +551,15 @@ def test_the_inline_tier_census_hint_does_not_restate_its_exit_code_either():
         overall=Zone.PASS,
         verdicts=[
             AtomVerdict(
-                atom_id="tabard", polarity=Polarity.affirm, severity=Severity.required,
-                score=0.95, zone=Zone.PASS, tier_used=1, tiers_consulted=[1],
-                verifier_id="v", reason="score 0.9500 -> PASS",
+                atom_id="tabard",
+                polarity=Polarity.affirm,
+                severity=Severity.required,
+                score=0.95,
+                zone=Zone.PASS,
+                tier_used=1,
+                tiers_consulted=[1],
+                verifier_id="v",
+                reason="score 0.9500 -> PASS",
             )
         ],
         tier_census=TierCensus(required=[0, 1], executed=[1]),

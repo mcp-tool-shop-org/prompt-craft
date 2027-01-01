@@ -43,13 +43,7 @@ _EXAMPLE_THRESHOLDS = (
 ).read_bytes()
 
 _EXAMPLE_ARTIFACT = (
-    ROOT
-    / "src"
-    / "pcraft"
-    / "domains"
-    / "image"
-    / "compiled"
-    / "sprite.synth.v1.json"
+    ROOT / "src" / "pcraft" / "domains" / "image" / "compiled" / "sprite.synth.v1.json"
 ).read_bytes()
 
 
@@ -72,16 +66,29 @@ _CORPUS_SEEDS: tuple[bytes, ...] = (
     b'"just a string"',
     json.dumps({"id": "c1", "level": "faction", "must_have": []}).encode("utf-8"),
     json.dumps({"id": "c2", "level": "character", "extends": "c2"}).encode("utf-8"),
-    json.dumps({"$schema": "prompt-craft/contract.v99", "id": "c3", "level": "faction"}).encode("utf-8"),
-    json.dumps({"faction": "f", "character": "c", "traits": [{}], "drift_cues": 123}).encode("utf-8"),
-    json.dumps({"faction": "f", "character": "c", "traits": [{"id": "t", "kind": "pose"}], "faction_plate": "bad\x00.png"}).encode("utf-8"),
+    json.dumps({"$schema": "prompt-craft/contract.v99", "id": "c3", "level": "faction"}).encode(
+        "utf-8"
+    ),
+    json.dumps({"faction": "f", "character": "c", "traits": [{}], "drift_cues": 123}).encode(
+        "utf-8"
+    ),
+    json.dumps(
+        {
+            "faction": "f",
+            "character": "c",
+            "traits": [{"id": "t", "kind": "pose"}],
+            "faction_plate": "bad\x00.png",
+        }
+    ).encode("utf-8"),
     json.dumps({"label": "present", "score": 0.9, "band_key": "vqa"}).encode("utf-8"),
     b"\x89PNG\r\n\x1a\n",
     _malformed_png(b"short"),
     _malformed_png(struct.pack(">IIBBBBB", 0, 0, 8, 2, 0, 0, 0)),
     _malformed_png(struct.pack(">IIBBBBB", 100_000, 100_000, 8, 2, 0, 0, 0)),
     _malformed_png(struct.pack(">IIBBBBB", 2, 2, 8, 2, 0, 0, 0), b"not-zlib"),
-    _malformed_png(struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0), zlib.compress(b"\x00\xff\x00\x00")),
+    _malformed_png(
+        struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0), zlib.compress(b"\x00\xff\x00\x00")
+    ),
     b"--version\n",
     b"--help\n",
     b"schema\n",
@@ -135,7 +142,14 @@ def test_fuzz_regression_guards(tmp_path: Path) -> None:
     # 2. Scaffold sheet non-list drift_cues and NUL byte plate path raise PromptCraftError
     bad_cues = tmp_path / "cues.json"
     bad_cues.write_text(
-        json.dumps({"faction": "f", "character": "c", "traits": [{"id": "t", "kind": "pose"}], "drift_cues": 42}),
+        json.dumps(
+            {
+                "faction": "f",
+                "character": "c",
+                "traits": [{"id": "t", "kind": "pose"}],
+                "drift_cues": 42,
+            }
+        ),
         encoding="utf-8",
     )
     with pytest.raises(PromptCraftError) as exc:
@@ -144,12 +158,14 @@ def test_fuzz_regression_guards(tmp_path: Path) -> None:
 
     bad_plate = tmp_path / "plate.json"
     bad_plate.write_text(
-        json.dumps({
-            "faction": "f",
-            "character": "c",
-            "faction_plate": "bad\x00.png",
-            "traits": [{"id": "t", "kind": "pose"}],
-        }),
+        json.dumps(
+            {
+                "faction": "f",
+                "character": "c",
+                "faction_plate": "bad\x00.png",
+                "traits": [{"id": "t", "kind": "pose"}],
+            }
+        ),
         encoding="utf-8",
     )
     with pytest.raises(PromptCraftError) as exc:

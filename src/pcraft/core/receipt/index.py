@@ -286,8 +286,7 @@ def _row_from(path: Path, record: AssetRecord) -> RecordRow:
         retry_count=record.retry_count,
         overall=_zone_value(transcript.overall),
         flagged=[
-            v.atom_id
-            for v in (*transcript.failed_required(), *transcript.uncertain_required())
+            v.atom_id for v in (*transcript.failed_required(), *transcript.uncertain_required())
         ],
     )
 
