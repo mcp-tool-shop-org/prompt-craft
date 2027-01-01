@@ -41,7 +41,7 @@ import json
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from ...core.contract.loader import resolve
 from ...core.contract.schema import (
@@ -337,9 +337,15 @@ def _plate(root: Path, value, key: str) -> Path:
             "(the faction's costume, the character's face) and the contract binds them.",
         )
     try:
-        path = (root / str(value)).resolve()
+        relative = Path(str(value))
+        if relative.anchor or PureWindowsPath(str(value)).anchor:
+            raise ValueError("expected a relative plate path")
+        directory = root.resolve(strict=True)
+        path = (directory / relative).resolve()
+        if not path.is_relative_to(directory):
+            raise ValueError("plate resolves outside the reference sheet")
         is_file = path.is_file()
-    except (OSError, ValueError) as err:
+    except (OSError, RuntimeError, ValueError) as err:
         raise PromptCraftError(
             "INPUT_SCAFFOLD_PLATE",
             f"{key} '{value}' is not a valid path under {root}",
