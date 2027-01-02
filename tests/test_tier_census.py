@@ -27,10 +27,14 @@ def test_watchdog_counts_required_tiers_not_the_verdict(sprite_example):
     """
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
-    v = ScriptedVerifier()  # only tier 1 registered; Tier-0 (palette) no longer falls forward onto it
+    v = (
+        ScriptedVerifier()
+    )  # only tier 1 registered; Tier-0 (palette) no longer falls forward onto it
     t = harness.evaluate(dag, "x.png", {v.tier: v}, thresholds, generator_family="stable-diffusion")
     verdicts = {x.atom_id: x for x in t.verdicts}
-    assert verdicts["palette"].zone is Zone.SKIPPED  # Tier-0 never ran; not graded on Tier-1's scale
+    assert (
+        verdicts["palette"].zone is Zone.SKIPPED
+    )  # Tier-0 never ran; not graded on Tier-1's scale
     assert t.overall is Zone.UNCERTAIN  # no longer a silent PASS
     # The two facts stay separate (not folded into one another): the zone says UNCERTAIN on its
     # own merits (a required atom SKIPped); the census independently still says 1 of 2.
@@ -57,7 +61,9 @@ def test_watchdog_does_not_credit_an_unrequired_escalation_tier(sprite_example):
     dag = compile_questions(resolved)
     t1 = ScriptedVerifier()
     t2 = ScriptedVerifier(family="dsg-qg", tier=2, verifier_id="scripted.dsg.v0")
-    t = harness.evaluate(dag, "x.png", {1: t1, 2: t2}, thresholds, generator_family="stable-diffusion")
+    t = harness.evaluate(
+        dag, "x.png", {1: t1, 2: t2}, thresholds, generator_family="stable-diffusion"
+    )
     assert 2 not in t.tier_census.required
     assert t.tier_census.executed == [1]
 
@@ -93,9 +99,15 @@ def test_the_transcript_header_states_the_census_the_way_the_rows_do(sprite_exam
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
     t = harness.evaluate(
-        dag, "x.png", passing_verifiers(), thresholds, generator_family="stable-diffusion",
+        dag,
+        "x.png",
+        passing_verifiers(),
+        thresholds,
+        generator_family="stable-diffusion",
     )
-    header = next(ln for ln in format_transcript(t).splitlines() if ln.startswith("tiers executed:"))
+    header = next(
+        ln for ln in format_transcript(t).splitlines() if ln.startswith("tiers executed:")
+    )
     assert header.startswith("tiers executed: 2 of 2"), header
     assert "T0 T1" in header, f"the rows say T0/T1 three lines below this one: {header!r}"
     _no_container_repr(header, "the transcript header")
@@ -110,9 +122,15 @@ def test_a_complete_census_does_not_reprint_the_count_it_already_stated(sprite_e
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
     t = harness.evaluate(
-        dag, "x.png", passing_verifiers(), thresholds, generator_family="stable-diffusion",
+        dag,
+        "x.png",
+        passing_verifiers(),
+        thresholds,
+        generator_family="stable-diffusion",
     )
-    header = next(ln for ln in format_transcript(t).splitlines() if ln.startswith("tiers executed:"))
+    header = next(
+        ln for ln in format_transcript(t).splitlines() if ln.startswith("tiers executed:")
+    )
     assert "missing" not in header, f"nothing is missing on a 2-of-2 run: {header!r}"
     assert "executed [" not in header
 
@@ -127,7 +145,9 @@ def test_a_short_census_names_what_is_missing_in_the_same_notation():
         verdicts=[],
         tier_census=TierCensus(required=[0, 1], executed=[1]),
     )
-    header = next(ln for ln in format_transcript(t).splitlines() if ln.startswith("tiers executed:"))
+    header = next(
+        ln for ln in format_transcript(t).splitlines() if ln.startswith("tiers executed:")
+    )
     assert "1 of 2" in header
     assert "required T0 T1" in header
     assert "missing T0" in header
@@ -160,9 +180,15 @@ def test_the_tier_census_refusal_uses_the_same_notation():
         overall=Zone.PASS,
         verdicts=[
             AtomVerdict(
-                atom_id="tabard", polarity=Polarity.affirm, severity=Severity.required,
-                score=0.95, zone=Zone.PASS, tier_used=1, tiers_consulted=[1],
-                verifier_id="v", reason="score 0.9500 -> PASS",
+                atom_id="tabard",
+                polarity=Polarity.affirm,
+                severity=Severity.required,
+                score=0.95,
+                zone=Zone.PASS,
+                tier_used=1,
+                tiers_consulted=[1],
+                verifier_id="v",
+                reason="score 0.9500 -> PASS",
             )
         ],
         tier_census=TierCensus(required=[0, 1], executed=[1]),
@@ -184,7 +210,10 @@ def test_the_could_not_run_refusal_joins_its_atom_ids_like_its_sibling(sprite_ex
     _s, resolved, thresholds, _c = sprite_example
     dag = compile_questions(resolved)
     t = harness.evaluate(
-        dag, "x.png", {1: ScriptedVerifier(lambda _q: None)}, thresholds,
+        dag,
+        "x.png",
+        {1: ScriptedVerifier(lambda _q: None)},
+        thresholds,
         generator_family="stable-diffusion",
     )
     err = error_from_transcript(t)

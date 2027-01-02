@@ -175,7 +175,12 @@ def test_child_cannot_rewrite_an_inherited_atoms_check_type():
         id="faction:x",
         level="faction",
         must_have=[
-            Atom(id="palette", claim="ash-grey colours", check_type=CheckType.palette, severity=Severity.required)
+            Atom(
+                id="palette",
+                claim="ash-grey colours",
+                check_type=CheckType.palette,
+                severity=Severity.required,
+            )
         ],
     )
     character = Contract(
@@ -183,7 +188,12 @@ def test_child_cannot_rewrite_an_inherited_atoms_check_type():
         level="character",
         extends="faction:x",
         must_have=[
-            Atom(id="palette", claim="ash-grey colours", check_type=CheckType.vqa, severity=Severity.required)
+            Atom(
+                id="palette",
+                claim="ash-grey colours",
+                check_type=CheckType.vqa,
+                severity=Severity.required,
+            )
         ],
     )
     with pytest.raises(PromptCraftError) as exc:
@@ -197,13 +207,19 @@ def test_raising_severity_does_not_license_a_content_swap():
     faction = Contract(
         id="faction:x",
         level="faction",
-        must_have=[Atom(id="hat", claim="a felt hat", check_type=CheckType.vqa, severity=Severity.optional)],
+        must_have=[
+            Atom(id="hat", claim="a felt hat", check_type=CheckType.vqa, severity=Severity.optional)
+        ],
     )
     character = Contract(
         id="char:y",
         level="character",
         extends="faction:x",
-        must_have=[Atom(id="hat", claim="a straw hat", check_type=CheckType.vqa, severity=Severity.required)],
+        must_have=[
+            Atom(
+                id="hat", claim="a straw hat", check_type=CheckType.vqa, severity=Severity.required
+            )
+        ],
     )
     with pytest.raises(PromptCraftError) as exc:
         resolve(character, _lookup([faction, character]))
@@ -219,13 +235,17 @@ def test_raising_severity_with_identical_content_is_still_allowed():
     faction = Contract(
         id="faction:x",
         level="faction",
-        must_have=[Atom(id="hat", claim="a hat", check_type=CheckType.vqa, severity=Severity.optional)],
+        must_have=[
+            Atom(id="hat", claim="a hat", check_type=CheckType.vqa, severity=Severity.optional)
+        ],
     )
     character = Contract(
         id="char:y",
         level="character",
         extends="faction:x",
-        must_have=[Atom(id="hat", claim="a hat", check_type=CheckType.vqa, severity=Severity.required)],
+        must_have=[
+            Atom(id="hat", claim="a hat", check_type=CheckType.vqa, severity=Severity.required)
+        ],
     )
     out = resolve(character, _lookup([faction, character]))
     assert out.atom_by_id("hat").severity is Severity.required
@@ -340,7 +360,9 @@ def test_child_cannot_silently_rewrite_an_inherited_depends_on():
         id="faction:x",
         level="faction",
         must_have=[
-            Atom(id="face", claim="a face", check_type=CheckType.siglip2, severity=Severity.required),
+            Atom(
+                id="face", claim="a face", check_type=CheckType.siglip2, severity=Severity.required
+            ),
             Atom(
                 id="scar",
                 claim="a scar on the face",
@@ -462,21 +484,31 @@ def test_contract_relaxation_from_the_loader_never_recommends_overriding_the_ato
     faction = Contract(
         id="faction:x",
         level="faction",
-        must_have=[Atom(id="hat", claim="a hat", check_type=CheckType.vqa, severity=Severity.required)],
+        must_have=[
+            Atom(id="hat", claim="a hat", check_type=CheckType.vqa, severity=Severity.required)
+        ],
     )
 
     # (a) severity-lowering path
     lowered = Contract(
-        id="char:a", level="character", extends="faction:x",
-        must_have=[Atom(id="hat", claim="a hat", check_type=CheckType.vqa, severity=Severity.optional)],
+        id="char:a",
+        level="character",
+        extends="faction:x",
+        must_have=[
+            Atom(id="hat", claim="a hat", check_type=CheckType.vqa, severity=Severity.optional)
+        ],
     )
     with pytest.raises(PromptCraftError) as exc_a:
         resolve(lowered, _lookup([faction, lowered]))
 
     # (b) content-substitution path
     swapped = Contract(
-        id="char:b", level="character", extends="faction:x",
-        must_have=[Atom(id="hat", claim="a cap", check_type=CheckType.vqa, severity=Severity.required)],
+        id="char:b",
+        level="character",
+        extends="faction:x",
+        must_have=[
+            Atom(id="hat", claim="a cap", check_type=CheckType.vqa, severity=Severity.required)
+        ],
     )
     with pytest.raises(PromptCraftError) as exc_b:
         resolve(swapped, _lookup([faction, swapped]))
@@ -590,13 +622,17 @@ def test_child_cannot_neutralize_an_inherited_identity_plate():
     faction = Contract(
         id="faction:x",
         level="faction",
-        identity_ref=IdentityRef(plate="plates/legion.png", method="lora", weight=0.8, scope="costume"),
+        identity_ref=IdentityRef(
+            plate="plates/legion.png", method="lora", weight=0.8, scope="costume"
+        ),
     )
     character = Contract(
         id="char:y",
         level="character",
         extends="faction:x",
-        identity_ref=IdentityRef(plate="plates/legion.png", method="none", weight=0.0, scope="costume"),
+        identity_ref=IdentityRef(
+            plate="plates/legion.png", method="none", weight=0.0, scope="costume"
+        ),
     )
     with pytest.raises(PromptCraftError) as exc:
         resolve(character, _lookup([faction, character]))
@@ -607,13 +643,17 @@ def test_distinct_identity_plates_still_compose():
     faction = Contract(
         id="faction:x",
         level="faction",
-        identity_ref=IdentityRef(plate="plates/costume.png", method="lora", weight=0.8, scope="costume"),
+        identity_ref=IdentityRef(
+            plate="plates/costume.png", method="lora", weight=0.8, scope="costume"
+        ),
     )
     character = Contract(
         id="char:y",
         level="character",
         extends="faction:x",
-        identity_ref=IdentityRef(plate="plates/face.png", method="ip_adapter", weight=0.6, scope="face"),
+        identity_ref=IdentityRef(
+            plate="plates/face.png", method="ip_adapter", weight=0.6, scope="face"
+        ),
     )
     out = resolve(character, _lookup([faction, character]))
     assert [ir.scope for ir in out.identity_refs] == ["costume", "face"]
@@ -649,9 +689,7 @@ def _bad_check_type_payload() -> dict:
         "$schema": "prompt-craft/contract.v1",
         "id": "faction:typo",
         "level": "faction",
-        "must_have": [
-            {"id": "tabard", "claim": "a tabard", "check_type": "not_a_real_check_type"}
-        ],
+        "must_have": [{"id": "tabard", "claim": "a tabard", "check_type": "not_a_real_check_type"}],
     }
 
 
@@ -975,8 +1013,12 @@ def test_validate_still_reports_ok_for_a_legitimate_multi_level_extends_chain(tm
             "must_have": [{"id": "tabard", "claim": "a tabard", "check_type": "vqa"}],
         },
     )
-    _write_contract(tmp_path, "mid.contract.json", _extends_payload("char:mid", "faction:root", atom="mid"))
-    _write_contract(tmp_path, "leaf.contract.json", _extends_payload("char:leaf", "char:mid", atom="leaf"))
+    _write_contract(
+        tmp_path, "mid.contract.json", _extends_payload("char:mid", "faction:root", atom="mid")
+    )
+    _write_contract(
+        tmp_path, "leaf.contract.json", _extends_payload("char:leaf", "char:mid", atom="leaf")
+    )
     result = runner.invoke(
         app, ["validate", "--contract", "char:leaf", "--contracts-dir", str(tmp_path)]
     )
@@ -1464,7 +1506,7 @@ def test_every_refusal_message_and_hint_encodes_on_a_cp437_console():
             try:
                 text.encode(_CONSOLE_ENCODING, errors="strict")
             except UnicodeEncodeError as err:
-                offenders.append(f"{where}: {err.reason} at {text[err.start:err.end]!r}")
+                offenders.append(f"{where}: {err.reason} at {text[err.start : err.end]!r}")
     assert not offenders, "user-facing text that a cp437 console cannot print:\n" + "\n".join(
         offenders
     )
@@ -1544,9 +1586,7 @@ def test_the_sweep_reaches_a_file_in_a_new_subpackage(tmp_path):
     # chr() keeps THIS file ASCII while the file it writes carries a real U+2014 -- the
     # em dash whose print on a cp437 console is the crash this whole section exists to stop.
     em_dash = chr(0x2014)
-    nested.write_text(
-        f'HINT = "install the backend {em_dash} then retry"\n', encoding="utf-8"
-    )
+    nested.write_text(f'HINT = "install the backend {em_dash} then retry"\n', encoding="utf-8")
 
     found = _sources_under(tmp_path)
     assert nested in found, "the shipped globs do not reach a new core/synth subpackage"
@@ -1832,9 +1872,7 @@ def test_the_diff_reports_a_severity_change_the_rewrite_check_handles_separately
 
     a = _resolved(must_have=[Atom(id="x", claim="one", check_type=CheckType.vqa)])
     b = _resolved(
-        must_have=[
-            Atom(id="x", claim="one", check_type=CheckType.vqa, severity=Severity.optional)
-        ]
+        must_have=[Atom(id="x", claim="one", check_type=CheckType.vqa, severity=Severity.optional)]
     )
     diff = diff_contracts(a, b)
     fields = diff.must_have.changed[0].fields
@@ -2018,9 +2056,7 @@ def test_lint_flags_a_palette_atom_whose_enum_names_no_hex():
     from pcraft.core.contract.lint import lint_contract
 
     resolved = _resolved(
-        must_have=[
-            Atom(id="p", claim="a scheme", check_type=CheckType.palette, enum=["crimson"])
-        ]
+        must_have=[Atom(id="p", claim="a scheme", check_type=CheckType.palette, enum=["crimson"])]
     )
     flagged = [a for a in lint_contract(resolved) if a.code == "LINT_PALETTE_ENUM_NOT_HEX"]
     assert [a.atom_id for a in flagged] == ["p"]

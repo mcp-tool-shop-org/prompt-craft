@@ -192,7 +192,9 @@ def _upload_row(raw: str | Path, role: str) -> UploadItem:
     )
 
 
-def upload_manifest(lock: ReferenceLock, *, fill_mask: str | Path | None = None) -> list[UploadItem]:
+def upload_manifest(
+    lock: ReferenceLock, *, fill_mask: str | Path | None = None
+) -> list[UploadItem]:
     """One row per LoadImage node the graph carries, in graph order. GPU-free, network-free.
 
     Built from the same two inputs ``build_graph`` reads, and then USED by ``build_graph`` to name
@@ -392,7 +394,9 @@ def build_graph(
         scheduler="simple",
         denoise=1.0,
     )
-    graph.add("kontext_out", "VAEDecode", samples=graph.link("kontext_sample"), vae=graph.link("vae"))
+    graph.add(
+        "kontext_out", "VAEDecode", samples=graph.link("kontext_sample"), vae=graph.link("vae")
+    )
 
     # Left panel of the diptych. Size comes from the Kontext output, not a guess.
     graph.add("diptych_size", "GetImageSize", image=graph.link("kontext_out"))

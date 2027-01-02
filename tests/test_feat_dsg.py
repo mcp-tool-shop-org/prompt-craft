@@ -240,7 +240,9 @@ def test_a_self_dependent_probe_is_a_cycle_too():
     assert exc.value.code == "CONTRACT_CYCLIC_DEPENDS_ON"
 
 
-def test_an_injected_cyclic_qg_is_refused_rather_than_read_as_an_unavailable_instrument(monkeypatch):
+def test_an_injected_cyclic_qg_is_refused_rather_than_read_as_an_unavailable_instrument(
+    monkeypatch,
+):
     """score() called expansion.topological() unguarded, in contrast to _ask() directly above it
     which classifies everything the answerer can throw. The RecursionError escaped unclassified and
     harness._safe_score turned it into 'dsg.localizer.v1 raised RecursionError' -- a SKIPPED verdict

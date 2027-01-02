@@ -119,7 +119,9 @@ def test_the_checkpoint_names_a_short_tier_census():
     )
     ck = build_checkpoint(transcript)
     text = ck.text.lower()
-    assert "1 of 2" in text or "tiers" in text, "the artifact must be able to state a non-Zone cause"
+    assert "1 of 2" in text or "tiers" in text, (
+        "the artifact must be able to state a non-Zone cause"
+    )
     # ⚑ REWRITTEN IN PLACE (F-6acc1597). This asserted the Python list repr -- '[0, 1]' and
     # '[1]' -- which was one of the four spellings of the tier census this product shipped, and
     # the two that printed raw container repr into a human artifact. The census now renders in
@@ -207,7 +209,9 @@ _ALL_REQUIRED = ("tabard", "sigil", "palette", "skin", "weapon", "face")
 
 
 def _escalating_run(tmp_path):
-    return run_mock_loop(records_dir=str(tmp_path), verifier_scores=dict.fromkeys(_ALL_REQUIRED, 0.05))
+    return run_mock_loop(
+        records_dir=str(tmp_path), verifier_scores=dict.fromkeys(_ALL_REQUIRED, 0.05)
+    )
 
 
 def test_the_checkpoint_is_structured_text_not_one_unbroken_line(tmp_path):
@@ -382,7 +386,7 @@ def test_each_flagged_atom_renders_its_fields_as_labelled_lines(tmp_path):
     labels = [
         ln.strip().split()[0]
         for ln in lines
-        if ln.startswith(" " * _FIELD_INDENT) and ln[_FIELD_INDENT:_FIELD_INDENT + 1].strip()
+        if ln.startswith(" " * _FIELD_INDENT) and ln[_FIELD_INDENT : _FIELD_INDENT + 1].strip()
     ]
     assert set(labels) <= {"claim:", "thought:", "chose:"}, f"one label vocabulary, saw {labels}"
     for want in ("claim:", "thought:", "chose:"):
@@ -397,17 +401,16 @@ def test_the_labels_form_a_column_so_the_labels_do_the_contrasting(tmp_path):
     what replaced a mid-sentence '; ' carrying the contrast at identical visual weight."""
     result = _escalating_run(tmp_path)
     field_lines = [
-        ln for ln in result.checkpoint.text.splitlines()
+        ln
+        for ln in result.checkpoint.text.splitlines()
         if ln.startswith(" " * _FIELD_INDENT)
-        and ln[_FIELD_INDENT:_FIELD_INDENT + 1].strip()
+        and ln[_FIELD_INDENT : _FIELD_INDENT + 1].strip()
         and ln.strip().split()[0].endswith(":")
     ]
     assert field_lines
     value_columns = {len(ln) - len(ln[_FIELD_INDENT:].lstrip()) for ln in field_lines}
     assert value_columns == {_FIELD_INDENT}, "every label starts at the one field indent"
-    starts = {
-        len(ln) - len(ln.split(":", 1)[1].lstrip()) for ln in field_lines
-    }
+    starts = {len(ln) - len(ln.split(":", 1)[1].lstrip()) for ln in field_lines}
     assert len(starts) == 1, f"the values must line up in one column, saw {starts}"
 
 
@@ -430,9 +433,7 @@ def test_the_generated_sentences_stop_repeating_the_id_and_the_score(tmp_path):
     for line in result.checkpoint.lines:
         if line.atom_id in ("tier_census", "contract"):
             continue
-        assert line.atom_id not in line.thought, (
-            f"the id already heads the entry: {line.thought!r}"
-        )
+        assert line.atom_id not in line.thought, f"the id already heads the entry: {line.thought!r}"
         assert line.atom_id not in line.chose, f"the id already heads the entry: {line.chose!r}"
         if line.score is not None:
             assert f"{line.score:.2f}" not in line.chose, (
@@ -444,7 +445,8 @@ def test_the_head_line_still_carries_the_decision_inputs(tmp_path):
     """id, zone, score and band on ONE scannable line -- the accept-or-repair inputs."""
     result = _escalating_run(tmp_path)
     heads = [
-        ln for ln in result.checkpoint.text.splitlines()
+        ln
+        for ln in result.checkpoint.text.splitlines()
         if ln.startswith("  ") and not ln.startswith("   ")
     ]
     first = heads[0]
@@ -483,8 +485,12 @@ def test_a_disposition_never_touches_the_receipt_it_resolves(tmp_path):
     before = receipt.read_bytes()
 
     record_disposition(
-        result.record, tmp_path, resolution="accepted", resolved_by="director",
-        note="looked at the plate; the tabard reads", resolved_at=_AT,
+        result.record,
+        tmp_path,
+        resolution="accepted",
+        resolved_by="director",
+        note="looked at the plate; the tabard reads",
+        resolved_at=_AT,
     )
 
     assert receipt.read_bytes() == before, "the receipt is the record of a decision, not a draft"
@@ -502,7 +508,10 @@ def test_a_disposition_is_invisible_to_every_reader_of_the_records_dir(tmp_path)
     result = _escalated(tmp_path)
     before = [str(p) for p in receipt_paths(tmp_path)]
     written = record_disposition(
-        result.record, tmp_path, resolution="accepted", resolved_by="director",
+        result.record,
+        tmp_path,
+        resolution="accepted",
+        resolved_by="director",
         resolved_at=_AT,
     )
 
@@ -518,11 +527,17 @@ def test_a_second_decision_accumulates_rather_than_replacing_the_first(tmp_path)
     and neither write can destroy the other."""
     result = _escalated(tmp_path)
     first = record_disposition(
-        result.record, tmp_path, resolution="deferred", resolved_by="director",
+        result.record,
+        tmp_path,
+        resolution="deferred",
+        resolved_by="director",
         resolved_at="2026-08-31T09:00:00Z",
     )
     second = record_disposition(
-        result.record, tmp_path, resolution="accepted", resolved_by="director",
+        result.record,
+        tmp_path,
+        resolution="accepted",
+        resolved_by="director",
         resolved_at="2026-08-31T11:30:00Z",
     )
     assert first != second
@@ -535,11 +550,13 @@ def test_a_second_decision_accumulates_rather_than_replacing_the_first(tmp_path)
 
 def test_the_same_decision_at_the_same_instant_is_a_refusal_not_an_overwrite(tmp_path):
     result = _escalated(tmp_path)
-    record_disposition(result.record, tmp_path, resolution="accepted",
-                       resolved_by="director", resolved_at=_AT)
+    record_disposition(
+        result.record, tmp_path, resolution="accepted", resolved_by="director", resolved_at=_AT
+    )
     with pytest.raises(PromptCraftError) as exc:
-        record_disposition(result.record, tmp_path, resolution="rejected",
-                           resolved_by="director", resolved_at=_AT)
+        record_disposition(
+            result.record, tmp_path, resolution="rejected", resolved_by="director", resolved_at=_AT
+        )
     assert exc.value.code == "IO_DISPOSITION_EXISTS"
 
 
@@ -554,9 +571,14 @@ def test_recording_a_disposition_requires_its_named_compensator(tmp_path):
     assert comp.owner and comp.post_state
 
     with pytest.raises(PromptCraftError) as exc:
-        record_disposition(result.record, tmp_path, resolution="accepted",
-                           resolved_by="director", resolved_at=_AT,
-                           compensators=CompensatorRegistry())
+        record_disposition(
+            result.record,
+            tmp_path,
+            resolution="accepted",
+            resolved_by="director",
+            resolved_at=_AT,
+            compensators=CompensatorRegistry(),
+        )
     assert exc.value.code == "STATE_NO_COMPENSATOR"
     assert not (tmp_path / DISPOSITIONS_DIRNAME).exists(), "the check runs BEFORE the write"
 
@@ -569,8 +591,9 @@ def test_a_bound_receipt_has_nothing_for_a_human_to_resolve(tmp_path):
     bound = run_mock_loop(records_dir=str(tmp_path))
     assert bound.decision == "bound"
     with pytest.raises(PromptCraftError) as exc:
-        record_disposition(bound.record, tmp_path, resolution="accepted",
-                           resolved_by="director", resolved_at=_AT)
+        record_disposition(
+            bound.record, tmp_path, resolution="accepted", resolved_by="director", resolved_at=_AT
+        )
     assert exc.value.code == "INPUT_DISPOSITION_TARGET"
 
 
@@ -579,24 +602,31 @@ def test_a_decision_with_no_human_on_it_is_refused(tmp_path):
     not evidence that a human decided anything."""
     result = _escalated(tmp_path)
     with pytest.raises(PromptCraftError) as exc:
-        record_disposition(result.record, tmp_path, resolution="accepted",
-                           resolved_by="   ", resolved_at=_AT)
+        record_disposition(
+            result.record, tmp_path, resolution="accepted", resolved_by="   ", resolved_at=_AT
+        )
     assert exc.value.code == "INPUT_DISPOSITION_ACTOR"
 
 
 def test_an_unknown_resolution_is_refused(tmp_path):
     result = _escalated(tmp_path)
     with pytest.raises(PromptCraftError) as exc:
-        record_disposition(result.record, tmp_path, resolution="approved-ish",
-                           resolved_by="director", resolved_at=_AT)
+        record_disposition(
+            result.record,
+            tmp_path,
+            resolution="approved-ish",
+            resolved_by="director",
+            resolved_at=_AT,
+        )
     assert exc.value.code == "INPUT_DISPOSITION_RESOLUTION"
 
 
 def test_the_timestamp_is_injectable_so_the_trail_is_deterministic(tmp_path):
     """PIN_PER_STEP's reason, applied here: a stamp drawn from a wall clock does not replay."""
     result = _escalated(tmp_path)
-    path = record_disposition(result.record, tmp_path, resolution="accepted",
-                              resolved_by="director", resolved_at=_AT)
+    path = record_disposition(
+        result.record, tmp_path, resolution="accepted", resolved_by="director", resolved_at=_AT
+    )
     entry = load_disposition(path)
     assert entry.resolved_at == _AT
     assert entry.record_id == result.record.record_id
@@ -606,12 +636,13 @@ def test_the_timestamp_is_injectable_so_the_trail_is_deterministic(tmp_path):
 
 
 def test_the_disposition_pins_the_checkpoint_the_human_actually_read(tmp_path):
-    """"I accepted this" is only provenance if it says what "this" was."""
+    """ "I accepted this" is only provenance if it says what "this" was."""
     from pcraft.core.receipt.disposition import checkpoint_digest
 
     result = _escalated(tmp_path)
-    path = record_disposition(result.record, tmp_path, resolution="accepted",
-                              resolved_by="director", resolved_at=_AT)
+    path = record_disposition(
+        result.record, tmp_path, resolution="accepted", resolved_by="director", resolved_at=_AT
+    )
     assert load_disposition(path).checkpoint_digest == checkpoint_digest(result.record)
 
 
@@ -619,8 +650,14 @@ def test_the_index_joins_a_disposition_to_the_receipt_it_resolves(tmp_path):
     from pcraft.core.receipt.index import RecordQuery, scan
 
     result = _escalated(tmp_path)
-    record_disposition(result.record, tmp_path, resolution="accepted",
-                       resolved_by="director", note="the tabard reads", resolved_at=_AT)
+    record_disposition(
+        result.record,
+        tmp_path,
+        resolution="accepted",
+        resolved_by="director",
+        note="the tabard reads",
+        resolved_at=_AT,
+    )
 
     index = scan(tmp_path)
     row = index.rows[0]
@@ -638,8 +675,9 @@ def test_an_unattached_disposition_is_reported_rather_than_dropped(tmp_path):
     from pcraft.core.receipt.index import scan
 
     result = _escalated(tmp_path)
-    written = record_disposition(result.record, tmp_path, resolution="accepted",
-                                 resolved_by="director", resolved_at=_AT)
+    written = record_disposition(
+        result.record, tmp_path, resolution="accepted", resolved_by="director", resolved_at=_AT
+    )
     data = json.loads(written.read_text(encoding="utf-8"))
     data["record_id"] = "a-receipt-that-is-not-here"
     written.write_text(json.dumps(data), encoding="utf-8")
@@ -666,8 +704,9 @@ def test_a_damaged_disposition_does_not_abort_the_scan(tmp_path):
 def test_a_disposition_from_the_future_is_refused_by_its_own_code(tmp_path):
     """The same reader contract the receipt has: well formed and newer is not corrupt."""
     result = _escalated(tmp_path)
-    path = record_disposition(result.record, tmp_path, resolution="accepted",
-                              resolved_by="director", resolved_at=_AT)
+    path = record_disposition(
+        result.record, tmp_path, resolution="accepted", resolved_by="director", resolved_at=_AT
+    )
     data = json.loads(path.read_text(encoding="utf-8"))
     data["schema_version"] = "99"
     path.write_text(json.dumps(data), encoding="utf-8")
@@ -687,11 +726,13 @@ def test_a_disposition_changes_neither_the_decision_literal_nor_the_exit_code(tm
 
     result = _escalated(tmp_path)
     before = error_from_transcript(result.record.gate_transcript)
-    record_disposition(result.record, tmp_path, resolution="accepted",
-                       resolved_by="director", resolved_at=_AT)
+    record_disposition(
+        result.record, tmp_path, resolution="accepted", resolved_by="director", resolved_at=_AT
+    )
 
     assert set(OrchestrationResult.model_fields["decision"].annotation.__args__) == {
-        "bound", "escalated"
+        "bound",
+        "escalated",
     }
     reloaded = load_record(tmp_path / f"{result.record.record_id}.json")
     assert reloaded.decision == "escalated"

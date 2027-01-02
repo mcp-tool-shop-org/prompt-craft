@@ -269,17 +269,20 @@ def load_disposition(path: str | Path) -> Disposition:
         data = json.loads(p.read_text(encoding="utf-8"))
     except OSError as err:
         raise PromptCraftError(
-            "IO_DISPOSITION_READ", f"could not read resolution {p}: {err.strerror or err}",
+            "IO_DISPOSITION_READ",
+            f"could not read resolution {p}: {err.strerror or err}",
             cause=err,
         ) from err
     except UnicodeDecodeError as err:
         raise PromptCraftError(
-            "IO_DISPOSITION_READ", f"could not read resolution {p}: not valid UTF-8 ({err})",
+            "IO_DISPOSITION_READ",
+            f"could not read resolution {p}: not valid UTF-8 ({err})",
             cause=err,
         ) from err
     except json.JSONDecodeError as err:
         raise PromptCraftError(
-            "IO_DISPOSITION_READ", f"could not read resolution {p}: not valid JSON ({err})",
+            "IO_DISPOSITION_READ",
+            f"could not read resolution {p}: not valid JSON ({err})",
             cause=err,
         ) from err
     if not isinstance(data, dict):
@@ -324,9 +327,7 @@ def dispositions_for(records_dir: str | Path, record_id: str) -> list[Dispositio
     answer rather than an incomplete listing.
     """
     entries = [load_disposition(p) for p in disposition_paths(records_dir)]
-    return sorted(
-        (d for d in entries if d.record_id == record_id), key=lambda d: d.resolved_at
-    )
+    return sorted((d for d in entries if d.record_id == record_id), key=lambda d: d.resolved_at)
 
 
 __all__ = [

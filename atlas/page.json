@@ -1,5 +1,6 @@
 {
   "authored": [
+    ".githooks/",
     ".github/",
     "docs/",
     "root",
@@ -7,7 +8,7 @@
   ],
   "breaks": [
     {
-      "doors": 3,
+      "doors": 2,
       "importedBy": [
         "fuzz",
         "scripts"
@@ -20,7 +21,7 @@
       "partLabel": "src"
     },
     {
-      "doors": 3,
+      "doors": 2,
       "importedBy": [
         "src"
       ],
@@ -32,7 +33,7 @@
       "partLabel": "scripts"
     },
     {
-      "doors": 2,
+      "doors": 1,
       "importedBy": [],
       "importedByTests": [],
       "kind": "part",
@@ -42,26 +43,6 @@
         "root",
         "scripts"
       ]
-    },
-    {
-      "doors": 2,
-      "importedBy": [],
-      "importedByTests": [
-        "tests"
-      ],
-      "kind": "part",
-      "name": "fuzz",
-      "partLabel": "fuzz"
-    },
-    {
-      "doors": 2,
-      "importedBy": [],
-      "importedByTests": [
-        "tests"
-      ],
-      "kind": "part",
-      "name": "root",
-      "partLabel": "the repository root"
     },
     {
       "doors": 2,
@@ -78,61 +59,55 @@
       "kind": "part",
       "name": "site",
       "partLabel": "the site"
+    },
+    {
+      "doors": 1,
+      "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "fuzz",
+      "partLabel": "fuzz"
+    },
+    {
+      "doors": 1,
+      "importedBy": [],
+      "importedByTests": [
+        "tests"
+      ],
+      "kind": "part",
+      "name": "root",
+      "partLabel": "the repository root"
     }
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 0,
       "assigned": 0,
-      "changed": 23,
+      "changed": 6,
       "moved": 0,
-      "parts": 5,
-      "removed": 0,
+      "parts": 4,
+      "removed": 1,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "ci's pull request trigger now also names `main` and no longer names `.github/workflows/**`, `atlas/**`, `codecov.yml`, `fuzz/**`, `pyproject.toml`, `site/astro.config.mjs`, `site/package-lock.json`, `site/package.json`, `src/**`, `tests/**`, `uv.lock` and `verify.py`.",
+        "sentence": "ci (.github/workflows/ci.yml) is no longer a door.",
         "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "ci now also runs tests/test_feat_palette.py.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "tests/test_feat_palette.py"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Handbook (.github/workflows/handbook.yml) is a new door. It starts on a pull request touching 2 paths; on a push to main touching 2 paths. It runs site/astro.config.mjs, site/check-contrast.mjs and site/src/.",
-        "subjects": [
-          ".github/workflows/handbook.yml",
-          "site/astro.config.mjs",
-          "site/check-contrast.mjs",
-          "site/src/"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "uv.lock is now read by .github/workflows/ci.yml.",
-        "subjects": [
-          "uv.lock",
           ".github/workflows/ci.yml"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "2 files added and 23 changed content, across 5 parts.",
+        "sentence": "1 file removed and 6 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "c3a42d579d502f26cd007639b4ad36cb43e614b7",
-      "generatedAt": "2026-12-09T04:31:21.198Z"
+      "commit": "9220b12bdd63b0808260055285c8e0297ee2fda9",
+      "generatedAt": "2027-01-01T03:41:03.508Z"
     },
     "unchanged": false
   },
@@ -170,7 +145,7 @@
     {
       "a": "src/pcraft/domains/image/verifier/palette_verifier.py",
       "b": "tests/test_feat_palette.py",
-      "either": 8,
+      "either": 9,
       "partLabels": [
         "src",
         "tests"
@@ -180,12 +155,12 @@
         "tests"
       ],
       "relation": "b-imports-a",
-      "shared": 5
+      "shared": 6
     },
     {
       "a": "src/pcraft/core/contract/loader.py",
       "b": "tests/test_amend_contract.py",
-      "either": 13,
+      "either": 14,
       "partLabels": [
         "src",
         "tests"
@@ -195,12 +170,12 @@
         "tests"
       ],
       "relation": "b-imports-a",
-      "shared": 8
+      "shared": 9
     },
     {
       "a": "src/pcraft/core/loop/orchestrate.py",
       "b": "tests/test_amend_loop.py",
-      "either": 13,
+      "either": 14,
       "partLabels": [
         "src",
         "tests"
@@ -210,18 +185,18 @@
         "tests"
       ],
       "relation": "b-imports-a",
-      "shared": 8
+      "shared": 9
     }
   ],
   "changesTogetherNote": [
     "1 file changed together with its own test, as expected.",
     "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
-    "Window: 180 days; a pair counts from 3 shared commits, since 14 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since 16 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 1,
-  "commit": "b268f4ac6568990b4582f3fe535225584ae741ed",
+  "commit": "f91950be791f0dc2547c640fc28d1d5bdc7c12d8",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly Python (115 files), JavaScript (3), CSS (2), TypeScript (2) and Astro (1). Work enters through 7 doors; the busiest is release, which reaches 6 parts. It publishes to PyPI and @mcptoolshop/prompt-crafter to npm. It deploys a site to GitHub Pages. People run pcraft.",
+  "derived": "10 parts, mostly Python (115 files), JavaScript (3), CSS (2), TypeScript (2) and Astro (1). Work enters through 6 doors; the busiest is release, which reaches 6 parts. It publishes to PyPI and @mcptoolshop/prompt-crafter to npm. It deploys a site to GitHub Pages. People run pcraft.",
   "doors": [
     {
       "checks": [
@@ -292,61 +267,6 @@
       "stages": [],
       "triggers": [
         "when a release is published",
-        "or by hand"
-      ]
-    },
-    {
-      "checks": [
-        "fuzz/",
-        "src/"
-      ],
-      "checksCount": 2,
-      "checksMore": 0,
-      "file": ".github/workflows/ci.yml",
-      "id": ".github/workflows/ci.yml",
-      "landings": [],
-      "name": "ci",
-      "pushes": false,
-      "reach": [
-        {
-          "boundary": "fuzz",
-          "depth": 0,
-          "files": 2
-        },
-        {
-          "boundary": "root",
-          "depth": 0,
-          "files": 1
-        },
-        {
-          "boundary": "src",
-          "depth": 0,
-          "files": 69
-        },
-        {
-          "boundary": "tests",
-          "depth": 0,
-          "files": 39
-        },
-        {
-          "boundary": "scripts",
-          "depth": 1,
-          "files": 3
-        }
-      ],
-      "runs": [
-        "tests/",
-        "verify.py"
-      ],
-      "runsCount": 2,
-      "runsMore": 0,
-      "sends": [
-        "uploads coverage to Codecov"
-      ],
-      "stages": [],
-      "triggers": [
-        "on a pull request to main",
-        "on a push touching 12 paths",
         "or by hand"
       ]
     },
@@ -547,7 +467,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T08:35:56.705Z",
+  "generatedAt": "2027-01-02T17:50:18.923Z",
   "limits": [
     "8 imports could not be resolved: `src/pcraft/domains/image/scaffold.py` imports a path built at run time; `src/pcraft/domains/image/subdomains/sprite/calibrate.py` imports a path built at run time; `tests/test_amend_cli.py` imports a path built at run time; and 5 more.",
     "5 writes and 5 reads use paths built at run time and are not named here.",
@@ -558,6 +478,7 @@
   ],
   "mainDoor": ".github/workflows/release.yml",
   "partLabels": {
+    ".githooks": ".githooks",
     ".github": ".github",
     "docs": "docs",
     "fuzz": "fuzz",
@@ -568,16 +489,31 @@
     "src": "src",
     "tests": "tests"
   },
-  "parts": 9,
+  "parts": 10,
   "readers": [],
   "repo": "mcp-tool-shop-org/prompt-craft",
   "sequences": [],
-  "startDoor": "pyproject.toml#pcraft",
-  "startHere": [
-    "src/pcraft/cli/__init__.py",
-    "scripts/sync_rules_from_readouts.py"
+  "startBeside": [
+    {
+      "files": [
+        "src/pcraft/core/gate/thresholds.py",
+        "src/pcraft/core/optimize/artifact.py",
+        "src/pcraft/domains/image/__init__.py",
+        "src/pcraft/core/loop/orchestrate.py",
+        "src/pcraft/core/synth/signature.py"
+      ],
+      "from": "src/pcraft/sample.py"
+    }
   ],
-  "startReason": "This path follows pcraft (a command people run, from pyproject.toml) from its entry, since ci runs only tests, scripts that import no code here and checks.",
+  "startDoor": ".github/workflows/release.yml",
+  "startHere": [
+    ".github/workflows/release.yml",
+    "src/pcraft/sample.py",
+    "src/pcraft/core/contract/loader.py",
+    "src/pcraft/core/contract/compile_questions.py",
+    "src/pcraft/core/contract/schema.py",
+    "src/pcraft/errors.py"
+  ],
   "summary": null,
   "summaryFrom": null,
   "testFiles": 39,

@@ -30,7 +30,9 @@ class SigLIP2Screen:
     verifier_id = "siglip2.screen.v1"
     version = "so400m-patch14-384"
 
-    def __init__(self, model_id: str = "google/siglip2-so400m-patch14-384", threshold: float = 0.02):
+    def __init__(
+        self, model_id: str = "google/siglip2-so400m-patch14-384", threshold: float = 0.02
+    ):
         self.model_id = model_id
         self.threshold = threshold
         self._engine = None
@@ -42,12 +44,19 @@ class SigLIP2Screen:
                 # the canonical SigLIP2 instrument — import, never reimplement
                 from ai_eyes_mcp.engine import SigLIPEngine  # type: ignore
             except ImportError:
-                self._unavailable = True  # graceful degradation: Tier-0 SKIPS, never crashes the run
+                self._unavailable = (
+                    True  # graceful degradation: Tier-0 SKIPS, never crashes the run
+                )
                 return None
             try:
                 self._engine = SigLIPEngine(model_id=self.model_id)
             except Exception as err:
-                _LOG.debug("SigLIP2Screen: engine construction failed for model_id=%r: %s", self.model_id, err, exc_info=True)
+                _LOG.debug(
+                    "SigLIP2Screen: engine construction failed for model_id=%r: %s",
+                    self.model_id,
+                    err,
+                    exc_info=True,
+                )
                 raise PromptCraftError(
                     "RUNTIME_VERIFIER_INIT_FAILED",
                     f"SigLIP2 engine failed to construct (model_id={self.model_id!r}): {err}",
@@ -76,7 +85,12 @@ class SigLIP2Screen:
         try:
             return float(engine.score(image_path, question.text))
         except Exception as err:
-            _LOG.debug("SigLIP2Screen: call-time failure scoring atom %r: %s", question.atom_id, err, exc_info=True)
+            _LOG.debug(
+                "SigLIP2Screen: call-time failure scoring atom %r: %s",
+                question.atom_id,
+                err,
+                exc_info=True,
+            )
             raise PromptCraftError(
                 "RUNTIME_VERIFIER_CALL_FAILED",
                 f"SigLIP2 engine raised while scoring atom {question.atom_id!r}: {err}",

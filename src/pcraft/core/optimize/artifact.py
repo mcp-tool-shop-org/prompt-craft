@@ -41,7 +41,9 @@ def load_pinned(path: str | Path) -> CompiledProgram:
     try:
         data = json.loads(p.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as err:
-        raise PromptCraftError("IO_ARTIFACT_READ", f"could not read compiled artifact {p}", cause=err) from err
+        raise PromptCraftError(
+            "IO_ARTIFACT_READ", f"could not read compiled artifact {p}", cause=err
+        ) from err
     try:
         return CompiledProgram.model_validate(data)
     except ValidationError as err:

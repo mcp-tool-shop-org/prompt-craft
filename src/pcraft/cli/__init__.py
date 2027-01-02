@@ -245,7 +245,9 @@ def _emit(err: PromptCraftError, debug: bool) -> None:
     # `saw:` line from its `claim:` (Phase 9, N6). Order on the merged stream is part of
     # what a capture reads, even though each stream alone was always intact.
     sys.stdout.flush()
-    typer.echo(_encodable(err.to_debug_text() if debug else err.to_safe_text(), sys.stderr), err=True)
+    typer.echo(
+        _encodable(err.to_debug_text() if debug else err.to_safe_text(), sys.stderr), err=True
+    )
     raise typer.Exit(code=err.exit_code)
 
 
@@ -529,8 +531,14 @@ class DoctorReport(BaseModel):
 @app.command()
 def synth(
     contract: str = typer.Option("char:ashen-reaver", help="contract id to synthesize"),
-    contracts_dir: list[Path] = typer.Option([], "--contracts-dir", help="tree of *.contract.json (repeatable); default: shipped sprite example"),
-    thresholds: Path | None = typer.Option(None, "--thresholds", help="threshold table JSON; default: shipped sprite calibration"),
+    contracts_dir: list[Path] = typer.Option(
+        [],
+        "--contracts-dir",
+        help="tree of *.contract.json (repeatable); default: shipped sprite example",
+    ),
+    thresholds: Path | None = typer.Option(
+        None, "--thresholds", help="threshold table JSON; default: shipped sprite calibration"
+    ),
     as_json: bool = typer.Option(False, "--json", help="emit SynthResult as JSON on stdout"),
     debug: bool = typer.Option(False, "--debug", help=_DEBUG_HELP),
 ) -> None:
@@ -565,6 +573,7 @@ default in the signature and the one the help string quotes cannot drift apart."
 
 # Keep target selection and output formatting in the CLI. The core owns
 # per-image preflight, verifier reuse and the batch exit contract.
+
 
 def _gate_targets(images: list[Path], batch: Path | None, pattern: str) -> list[Path]:
     """Every image this invocation gates, in a deterministic order, or a refusal.
@@ -665,18 +674,34 @@ def _batch_documents(rows: list[BatchImageResult]) -> list[dict]:
 
 @app.command()
 def gate(
-    images: list[Path] = typer.Argument(None, metavar="[IMAGE]...", help="rendered image(s) to gate; name several to gate them in one run"),
-    batch: Path | None = typer.Option(None, "--batch", help="also gate every file matching --glob in this directory"),
+    images: list[Path] = typer.Argument(
+        None,
+        metavar="[IMAGE]...",
+        help="rendered image(s) to gate; name several to gate them in one run",
+    ),
+    batch: Path | None = typer.Option(
+        None, "--batch", help="also gate every file matching --glob in this directory"
+    ),
     glob: str = typer.Option(BATCH_GLOB_DEFAULT, "--glob", help="which files --batch picks up"),
-    contract: str = typer.Option("char:ashen-reaver", help="contract id whose atoms the gate blocks on"),
-    contracts_dir: list[Path] = typer.Option([], "--contracts-dir", help="tree of *.contract.json (repeatable); default: shipped sprite example"),
-    thresholds: Path | None = typer.Option(None, "--thresholds", help="threshold table JSON; default: shipped sprite calibration"),
+    contract: str = typer.Option(
+        "char:ashen-reaver", help="contract id whose atoms the gate blocks on"
+    ),
+    contracts_dir: list[Path] = typer.Option(
+        [],
+        "--contracts-dir",
+        help="tree of *.contract.json (repeatable); default: shipped sprite example",
+    ),
+    thresholds: Path | None = typer.Option(
+        None, "--thresholds", help="threshold table JSON; default: shipped sprite calibration"
+    ),
     generator_family: str = typer.Option(
         None,
         help="override the generator family the same-family gate guard checks against "
         "(defaults to the registered image domain's own generator.family)",
     ),
-    as_json: bool = typer.Option(False, "--json", help="emit GateTranscript as JSON on stdout (an ARRAY of them for a batch)"),
+    as_json: bool = typer.Option(
+        False, "--json", help="emit GateTranscript as JSON on stdout (an ARRAY of them for a batch)"
+    ),
     debug: bool = typer.Option(False, "--debug", help=_DEBUG_HELP),
 ) -> None:
     """Run the contract gate on image(s) you already have. SKIPPED atoms are not a pass.
@@ -729,7 +754,9 @@ def gate(
         verifiers = plugin.verifiers()
         family = generator_family or plugin.generator().family
         if not batched:
-            transcript = harness.evaluate(dag, str(targets[0]), verifiers, table, generator_family=family)
+            transcript = harness.evaluate(
+                dag, str(targets[0]), verifiers, table, generator_family=family
+            )
             _say(format_transcript(transcript, dag=dag), as_json=as_json)
             if as_json:
                 _emit_model(transcript)
@@ -765,12 +792,27 @@ def gate(
 
 @app.command()
 def bind(
-    contract: str = typer.Option("char:ashen-reaver", help="contract id to synthesize, gate and bind"),
-    contracts_dir: list[Path] = typer.Option([], "--contracts-dir", help="tree of *.contract.json (repeatable); default: shipped sprite example"),
-    thresholds: Path | None = typer.Option(None, "--thresholds", help="threshold table JSON; default: shipped sprite calibration"),
-    mock: bool = typer.Option(True, help="use deterministic stubs (GPU-free); the default scaffold path"),
-    records_dir: str = typer.Option("records", help="directory the receipt is written to; the path printed at the end is inside it, and mock runs put their scripted stub PNGs in a _stub_images/ subdirectory of it"),
-    as_json: bool = typer.Option(False, "--json", help="emit OrchestrationResult as JSON on stdout"),
+    contract: str = typer.Option(
+        "char:ashen-reaver", help="contract id to synthesize, gate and bind"
+    ),
+    contracts_dir: list[Path] = typer.Option(
+        [],
+        "--contracts-dir",
+        help="tree of *.contract.json (repeatable); default: shipped sprite example",
+    ),
+    thresholds: Path | None = typer.Option(
+        None, "--thresholds", help="threshold table JSON; default: shipped sprite calibration"
+    ),
+    mock: bool = typer.Option(
+        True, help="use deterministic stubs (GPU-free); the default scaffold path"
+    ),
+    records_dir: str = typer.Option(
+        "records",
+        help="directory the receipt is written to; the path printed at the end is inside it, and mock runs put their scripted stub PNGs in a _stub_images/ subdirectory of it",
+    ),
+    as_json: bool = typer.Option(
+        False, "--json", help="emit OrchestrationResult as JSON on stdout"
+    ),
     debug: bool = typer.Option(False, "--debug", help=_DEBUG_HELP),
 ) -> None:
     """Run the full synth->generate->gate->retry->bind loop and report the decision.
@@ -821,7 +863,11 @@ def bind(
 
 @app.command(name="list")
 def list_contracts(
-    contracts_dir: list[Path] = typer.Option([], "--contracts-dir", help="tree of *.contract.json (repeatable); default: shipped sprite example"),
+    contracts_dir: list[Path] = typer.Option(
+        [],
+        "--contracts-dir",
+        help="tree of *.contract.json (repeatable); default: shipped sprite example",
+    ),
     as_json: bool = typer.Option(False, "--json", help="emit StoreListing as JSON on stdout"),
     debug: bool = typer.Option(False, "--debug", help=_DEBUG_HELP),
 ) -> None:
@@ -850,7 +896,11 @@ def list_contracts(
 @app.command()
 def validate(
     contract: str = typer.Option("char:ashen-reaver", help="contract id to lint and resolve"),
-    contracts_dir: list[Path] = typer.Option([], "--contracts-dir", help="tree of *.contract.json (repeatable); default: shipped sprite example"),
+    contracts_dir: list[Path] = typer.Option(
+        [],
+        "--contracts-dir",
+        help="tree of *.contract.json (repeatable); default: shipped sprite example",
+    ),
     as_json: bool = typer.Option(False, "--json", help="emit ValidateReport as JSON on stdout"),
     debug: bool = typer.Option(False, "--debug", help=_DEBUG_HELP),
 ) -> None:
@@ -929,7 +979,9 @@ def _is_under(path: Path | str, root: Path | str) -> bool:
     return True
 
 
-def _scaffold_target(level: str, contract_id: str, *, contracts_dir: Path, out: Path | None) -> Path:
+def _scaffold_target(
+    level: str, contract_id: str, *, contracts_dir: Path, out: Path | None
+) -> Path:
     """Where ``pcraft new`` will write, and the refusals that are decided from the path alone.
 
     ``--out`` wins when given; otherwise the file lands at
@@ -1054,12 +1106,32 @@ def _stub_atoms(resolved) -> list[str]:
 
 @app.command()
 def new(
-    level: str = typer.Argument(..., metavar="LEVEL", help="character or faction -- the two levels the contract schema declares"),
-    contract_id: str = typer.Argument(..., metavar="ID", help="the contract id to author, e.g. char:rook or faction:rooks"),
-    contracts_dir: Path = typer.Option(Path("contracts"), "--contracts-dir", help="the tree to scaffold INTO and resolve --extends against; never the packaged sprite example"),
-    extends: str = typer.Option(None, "--extends", help="the faction id a character contract inherits from"),
-    reference_sheet: Path = typer.Option(None, "--reference-sheet", help="NOT WIRED HERE: the sheet-driven scaffold emits a faction+character PAIR and names both files itself, so it needs its own verb. Passing this is refused, and the refusal names the entry point"),
-    out: Path = typer.Option(None, "--out", help="write exactly here, instead of the default path <id>.contract.json under the contracts dir's <level>s/ folder"),
+    level: str = typer.Argument(
+        ...,
+        metavar="LEVEL",
+        help="character or faction -- the two levels the contract schema declares",
+    ),
+    contract_id: str = typer.Argument(
+        ..., metavar="ID", help="the contract id to author, e.g. char:rook or faction:rooks"
+    ),
+    contracts_dir: Path = typer.Option(
+        Path("contracts"),
+        "--contracts-dir",
+        help="the tree to scaffold INTO and resolve --extends against; never the packaged sprite example",
+    ),
+    extends: str = typer.Option(
+        None, "--extends", help="the faction id a character contract inherits from"
+    ),
+    reference_sheet: Path = typer.Option(
+        None,
+        "--reference-sheet",
+        help="NOT WIRED HERE: the sheet-driven scaffold emits a faction+character PAIR and names both files itself, so it needs its own verb. Passing this is refused, and the refusal names the entry point",
+    ),
+    out: Path = typer.Option(
+        None,
+        "--out",
+        help="write exactly here, instead of the default path <id>.contract.json under the contracts dir's <level>s/ folder",
+    ),
     as_json: bool = typer.Option(False, "--json", help="emit ScaffoldReport as JSON on stdout"),
     debug: bool = typer.Option(False, "--debug", help=_DEBUG_HELP),
 ) -> None:
@@ -1183,8 +1255,13 @@ def new(
 
 @app.command()
 def demo(
-    records_dir: str = typer.Option("records", help="directory the receipt is written to; the path printed at the end is inside it, and mock runs put their scripted stub PNGs in a _stub_images/ subdirectory of it"),
-    as_json: bool = typer.Option(False, "--json", help="emit OrchestrationResult as JSON on stdout"),
+    records_dir: str = typer.Option(
+        "records",
+        help="directory the receipt is written to; the path printed at the end is inside it, and mock runs put their scripted stub PNGs in a _stub_images/ subdirectory of it",
+    ),
+    as_json: bool = typer.Option(
+        False, "--json", help="emit OrchestrationResult as JSON on stdout"
+    ),
     debug: bool = typer.Option(False, "--debug", help=_DEBUG_HELP),
 ) -> None:
     """End-to-end sample run on the generic example contract (GPU-free)."""
@@ -1195,7 +1272,9 @@ def demo(
         _say(f"contract: {resolved.id}  lineage: {' -> '.join(resolved.lineage)}", as_json=as_json)
         # The first two lines a new user sees from the command the README points at, so they
         # are the last two that should read like a repl transcript (F-2d223d8e).
-        _say(f"required atoms: {', '.join(a.id for a in resolved.required_atoms())}", as_json=as_json)
+        _say(
+            f"required atoms: {', '.join(a.id for a in resolved.required_atoms())}", as_json=as_json
+        )
         _say(f"must_not: {', '.join(m.id for m in resolved.must_not)}", as_json=as_json)
         _say("", as_json=as_json)
         result = run_mock_loop(records_dir=records_dir)
@@ -1211,10 +1290,24 @@ def demo(
 
 @app.command()
 def replay(
-    record: Path = typer.Argument(..., help="receipt JSON to replay -- the path `pcraft bind` printed"),
-    contracts_dir: list[Path] = typer.Option([], "--contracts-dir", help="tree of *.contract.json (repeatable); default: shipped sprite example"),
-    thresholds: Path | None = typer.Option(None, "--thresholds", help="threshold table JSON to check the receipt against; default: shipped sprite calibration"),
-    skip_threshold_check: bool = typer.Option(False, "--skip-threshold-check", help="replay without comparing the threshold table (states that you have no table to compare, rather than hiding that you did not look)"),
+    record: Path = typer.Argument(
+        ..., help="receipt JSON to replay -- the path `pcraft bind` printed"
+    ),
+    contracts_dir: list[Path] = typer.Option(
+        [],
+        "--contracts-dir",
+        help="tree of *.contract.json (repeatable); default: shipped sprite example",
+    ),
+    thresholds: Path | None = typer.Option(
+        None,
+        "--thresholds",
+        help="threshold table JSON to check the receipt against; default: shipped sprite calibration",
+    ),
+    skip_threshold_check: bool = typer.Option(
+        False,
+        "--skip-threshold-check",
+        help="replay without comparing the threshold table (states that you have no table to compare, rather than hiding that you did not look)",
+    ),
     as_json: bool = typer.Option(False, "--json", help="emit AssetRecord as JSON on stdout"),
     debug: bool = typer.Option(False, "--debug", help=_DEBUG_HELP),
 ) -> None:
@@ -1302,10 +1395,22 @@ grow a verdict the library has no value for."""
 
 @app.command()
 def resolve(
-    record: Path = typer.Argument(..., metavar="RECEIPT", help="the escalated receipt to record a decision against -- the path `pcraft bind` printed"),
-    verdict: str = typer.Option(..., "--verdict", help="approve or reject -- what the human decided about this asset"),
-    note: str = typer.Option(..., "--note", help="why. Required: a resolution with no reasoning is an auto-accept wearing a verdict"),
-    by: str = typer.Option("director", "--by", help="who decided; recorded in the resolution as its owner"),
+    record: Path = typer.Argument(
+        ...,
+        metavar="RECEIPT",
+        help="the escalated receipt to record a decision against -- the path `pcraft bind` printed",
+    ),
+    verdict: str = typer.Option(
+        ..., "--verdict", help="approve or reject -- what the human decided about this asset"
+    ),
+    note: str = typer.Option(
+        ...,
+        "--note",
+        help="why. Required: a resolution with no reasoning is an auto-accept wearing a verdict",
+    ),
+    by: str = typer.Option(
+        "director", "--by", help="who decided; recorded in the resolution as its owner"
+    ),
     as_json: bool = typer.Option(False, "--json", help="emit ResolutionReport as JSON on stdout"),
     debug: bool = typer.Option(False, "--debug", help=_DEBUG_HELP),
 ) -> None:
@@ -1403,7 +1508,10 @@ def resolve(
         # as an integrity claim about the file, and replay's drift check does not cover the
         # decision field -- a hand-edited receipt replays clean (Phase 9, F3). Say only what
         # this command guarantees about ITSELF.
-        _say(f"  decision: {report.decision} (unchanged -- resolve never edits receipts)", as_json=as_json)
+        _say(
+            f"  decision: {report.decision} (unchanged -- resolve never edits receipts)",
+            as_json=as_json,
+        )
         for line in _wrap(report.note, _term_width(), "  note: ", "        "):
             _say(line, as_json=as_json)
         _say("", as_json=as_json)
@@ -1423,10 +1531,22 @@ def resolve(
 
 @app.command()
 def regrade(
-    table: Path = typer.Option(..., "--table", help="CANDIDATE threshold table to re-grade against -- the file `pcraft calibrate` emitted, not the one the receipts were decided under"),
-    records_dir: Path | None = typer.Option(None, "--records-dir", help="directory of receipts to re-grade (every *.json directly under it)"),
-    record: Path | None = typer.Option(None, "--record", help="a single receipt to re-grade, instead of --records-dir"),
-    as_json: bool = typer.Option(False, "--json", help="emit the RegradeReport models as JSON on stdout"),
+    table: Path = typer.Option(
+        ...,
+        "--table",
+        help="CANDIDATE threshold table to re-grade against -- the file `pcraft calibrate` emitted, not the one the receipts were decided under",
+    ),
+    records_dir: Path | None = typer.Option(
+        None,
+        "--records-dir",
+        help="directory of receipts to re-grade (every *.json directly under it)",
+    ),
+    record: Path | None = typer.Option(
+        None, "--record", help="a single receipt to re-grade, instead of --records-dir"
+    ),
+    as_json: bool = typer.Option(
+        False, "--json", help="emit the RegradeReport models as JSON on stdout"
+    ),
     debug: bool = typer.Option(False, "--debug", help=_DEBUG_HELP),
 ) -> None:
     """Ask what a candidate threshold table WOULD have decided about receipts already bound.
@@ -1501,11 +1621,30 @@ def regrade(
 
 @app.command()
 def calibrate(
-    manifest: Path = typer.Argument(..., help="labelled holdout manifest (JSONL: image, contract, atom, label in present|absent|borderline)"),
-    out: Path = typer.Option(..., "--out", help="write the emitted sprite.cal.v2 table here -- a NEW file; the packaged calibration is refused"),
-    scored_out: Path | None = typer.Option(None, "--scored-out", help="also write the scored companion (the manifest rows plus the score each verifier gave)"),
-    contracts_dir: list[Path] = typer.Option([], "--contracts-dir", help="tree of *.contract.json (repeatable); default: shipped sprite example"),
-    thresholds: Path | None = typer.Option(None, "--thresholds", help="base table the emitted one is built from; default: shipped sprite calibration"),
+    manifest: Path = typer.Argument(
+        ...,
+        help="labelled holdout manifest (JSONL: image, contract, atom, label in present|absent|borderline)",
+    ),
+    out: Path = typer.Option(
+        ...,
+        "--out",
+        help="write the emitted sprite.cal.v2 table here -- a NEW file; the packaged calibration is refused",
+    ),
+    scored_out: Path | None = typer.Option(
+        None,
+        "--scored-out",
+        help="also write the scored companion (the manifest rows plus the score each verifier gave)",
+    ),
+    contracts_dir: list[Path] = typer.Option(
+        [],
+        "--contracts-dir",
+        help="tree of *.contract.json (repeatable); default: shipped sprite example",
+    ),
+    thresholds: Path | None = typer.Option(
+        None,
+        "--thresholds",
+        help="base table the emitted one is built from; default: shipped sprite calibration",
+    ),
     as_json: bool = typer.Option(False, "--json", help="emit CalibrationResult as JSON on stdout"),
     debug: bool = typer.Option(False, "--debug", help=_DEBUG_HELP),
 ) -> None:
@@ -1558,7 +1697,10 @@ def calibrate(
         _say(f"emitted {result.table.version} -> {table_path}", as_json=as_json)
         _say("NOT adopted: pass --thresholds at this file to use it.", as_json=as_json)
         if scored_out is not None:
-            _say(f"scored companion -> {harness.write_scored(result.scored, scored_out)}", as_json=as_json)
+            _say(
+                f"scored companion -> {harness.write_scored(result.scored, scored_out)}",
+                as_json=as_json,
+            )
         if as_json:
             _emit_model(result)
     except PromptCraftError as err:
@@ -1571,9 +1713,19 @@ def calibrate(
 
 @app.command()
 def doctor(
-    contracts_dir: list[Path] = typer.Option([], "--contracts-dir", help="tree of *.contract.json (repeatable); default: shipped sprite example"),
-    thresholds: Path | None = typer.Option(None, "--thresholds", help="threshold table JSON; default: shipped sprite calibration"),
-    as_json: bool = typer.Option(False, "--json", help="emit DoctorReport as JSON on stdout (the human report moves to stderr, so a pipe reads pure JSON)"),
+    contracts_dir: list[Path] = typer.Option(
+        [],
+        "--contracts-dir",
+        help="tree of *.contract.json (repeatable); default: shipped sprite example",
+    ),
+    thresholds: Path | None = typer.Option(
+        None, "--thresholds", help="threshold table JSON; default: shipped sprite calibration"
+    ),
+    as_json: bool = typer.Option(
+        False,
+        "--json",
+        help="emit DoctorReport as JSON on stdout (the human report moves to stderr, so a pipe reads pure JSON)",
+    ),
     debug: bool = typer.Option(False, "--debug", help=_DEBUG_HELP),
 ) -> None:
     """Check python, optional extras, and that the contract store loads. GPU-free."""
@@ -1599,8 +1751,11 @@ def doctor(
             # an operator came here for, and silence cannot carry it.
             _say(
                 f"  PCRAFT_PYTHON: {report.pcraft_python}"
-                + ("" if _same_interpreter(report.pcraft_python, report.executable)
-                   else "  (NOT the interpreter that answered)"),
+                + (
+                    ""
+                    if _same_interpreter(report.pcraft_python, report.executable)
+                    else "  (NOT the interpreter that answered)"
+                ),
                 as_json=as_json,
             )
         for extra in report.extras:
@@ -1629,7 +1784,9 @@ def doctor(
         if report.store_ok:
             _say(
                 f"store ok  {len(report.store_ids)} contracts"
-                + (f"  thresholds={report.thresholds_version}" if report.thresholds_version else ""),
+                + (
+                    f"  thresholds={report.thresholds_version}" if report.thresholds_version else ""
+                ),
                 as_json=as_json,
             )
         else:
@@ -1707,7 +1864,9 @@ def _run_doctor(contracts_dirs: list[Path] | None, thresholds: Path | None) -> D
 
 @app.command(name="schema")
 def schema_cmd(
-    out: Path | None = typer.Option(None, "--out", help="write the JSON Schema here; default stdout"),
+    out: Path | None = typer.Option(
+        None, "--out", help="write the JSON Schema here; default stdout"
+    ),
     debug: bool = typer.Option(False, "--debug", help=_DEBUG_HELP),
 ) -> None:
     """Emit JSON Schema for the authoring contract. No generate, no gate."""
@@ -1849,11 +2008,24 @@ RECIPE_DEFAULT_CONTRACT = "char:ashen-reaver-cloud"
 
 @app.command()
 def recipe(
-    contract: str = typer.Option(RECIPE_DEFAULT_CONTRACT, help="contract id whose plates feed the stitch; needs identity_ref.method=reference (ip_adapter is the SDXL encoder and is refused here)"),
-    contracts_dir: list[Path] = typer.Option([], "--contracts-dir", help="tree of *.contract.json (repeatable); default: shipped sprite example"),
-    out: Path = typer.Option(Path("kontext-fill.recipe.json"), "--out", help="write the Comfy API graph here"),
-    fill_region: str = typer.Option("fist", help="Fill mask region. fist only -- hands/weapon ate the bracer"),
-    fill_mask: Path | None = typer.Option(None, help="optional painted fist-only mask (overrides --fill-region)"),
+    contract: str = typer.Option(
+        RECIPE_DEFAULT_CONTRACT,
+        help="contract id whose plates feed the stitch; needs identity_ref.method=reference (ip_adapter is the SDXL encoder and is refused here)",
+    ),
+    contracts_dir: list[Path] = typer.Option(
+        [],
+        "--contracts-dir",
+        help="tree of *.contract.json (repeatable); default: shipped sprite example",
+    ),
+    out: Path = typer.Option(
+        Path("kontext-fill.recipe.json"), "--out", help="write the Comfy API graph here"
+    ),
+    fill_region: str = typer.Option(
+        "fist", help="Fill mask region. fist only -- hands/weapon ate the bracer"
+    ),
+    fill_mask: Path | None = typer.Option(
+        None, help="optional painted fist-only mask (overrides --fill-region)"
+    ),
     seed: int = typer.Option(169405236028824, help="KSampler seed (the measured stitch used this)"),
     image_name: list[str] = typer.Option(
         [],
@@ -1927,8 +2099,11 @@ def compile(  # noqa: A001 - the verb is the command name
             from ..core.optimize.compile import write_seed_artifact
             from ..domains.image import COMPILED_ARTIFACT
 
-            prog = write_seed_artifact(COMPILED_ARTIFACT, "sprite.synth",
-                                       "Convert depictable atoms into one prompt; every token traces to an atom.")
+            prog = write_seed_artifact(
+                COMPILED_ARTIFACT,
+                "sprite.synth",
+                "Convert depictable atoms into one prompt; every token traces to an atom.",
+            )
             typer.echo(f"pinned seed artifact {prog.artifact_id} -> {COMPILED_ARTIFACT}")
             return
         # The compile API is wired. The CLI does not generate pixels, so it
@@ -1970,8 +2145,13 @@ def sync_rules(
     try:
         script = _find_sync_script()
         if script is None:
-            _emit(PromptCraftError("IO_SCRIPT_MISSING", "scripts/sync_rules_from_readouts.py not found "
-                  "(run from the repo checkout)"), debug)
+            _emit(
+                PromptCraftError(
+                    "IO_SCRIPT_MISSING",
+                    "scripts/sync_rules_from_readouts.py not found (run from the repo checkout)",
+                ),
+                debug,
+            )
         spec = importlib.util.spec_from_file_location("_pcraft_sync", script)
         module = importlib.util.module_from_spec(spec)  # type: ignore[arg-type]
         spec.loader.exec_module(module)  # type: ignore[union-attr]
@@ -2113,7 +2293,9 @@ def _print_result(result, *, records_dir: str | Path = "records", as_json: bool 
     # banner, whereas a claim in the affirmative is something a reader can check.
     mock = _ran_mock(result)
     if mock is True:
-        _say("mock: scores are scripted constants; the image pixels were not read.", as_json=as_json)
+        _say(
+            "mock: scores are scripted constants; the image pixels were not read.", as_json=as_json
+        )
     elif mock is False:
         _say("live: scores came from the [image] verifiers reading this image.", as_json=as_json)
     # F-1e1af911. A one-line reason keeps the compact form -- `decision: BOUND  (all required
@@ -2132,7 +2314,10 @@ def _print_result(result, *, records_dir: str | Path = "records", as_json: bool 
     _say(f"attempts: {len(result.attempts)}", as_json=as_json)
     for a in result.attempts:
         extra = f" repair={a.repair.value}" if a.repair else ""
-        _say(f"  #{a.attempt} seed={a.seed} -> {a.overall.value} ({a.verdict.value}){extra}", as_json=as_json)
+        _say(
+            f"  #{a.attempt} seed={a.seed} -> {a.overall.value} ({a.verdict.value}){extra}",
+            as_json=as_json,
+        )
     receipt = _receipt_path(result, records_dir)
     if result.record is not None:
         _say("", as_json=as_json)

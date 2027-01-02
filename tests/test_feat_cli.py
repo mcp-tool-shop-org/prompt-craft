@@ -22,7 +22,12 @@ def _write_pair(root):
                 "id": "faction:x",
                 "level": "faction",
                 "must_have": [
-                    {"id": "tabard", "claim": "a tabard", "check_type": "vqa", "severity": "required"}
+                    {
+                        "id": "tabard",
+                        "claim": "a tabard",
+                        "check_type": "vqa",
+                        "severity": "required",
+                    }
                 ],
             }
         ),
@@ -93,9 +98,7 @@ def test_validate_custom_contract(tmp_path):
 
 def test_synth_honours_contracts_dir(tmp_path):
     _write_pair(tmp_path)
-    result = runner.invoke(
-        app, ["synth", "--contract", "char:y", "--contracts-dir", str(tmp_path)]
-    )
+    result = runner.invoke(app, ["synth", "--contract", "char:y", "--contracts-dir", str(tmp_path)])
     assert result.exit_code == 0, result.stdout + (result.stderr or "")
     assert "a tabard" in result.stdout
     assert "a face" in result.stdout
@@ -400,11 +403,19 @@ def _reference_store(root):
                 "id": "faction:ref-example",
                 "level": "faction",
                 "must_have": [
-                    {"id": "tabard", "claim": "a tabard", "check_type": "vqa",
-                     "severity": "required"}
+                    {
+                        "id": "tabard",
+                        "claim": "a tabard",
+                        "check_type": "vqa",
+                        "severity": "required",
+                    }
                 ],
-                "identity_ref": {"plate": "plates/ashen-pact-costume.png",
-                                 "method": "reference", "weight": 0.6, "scope": "costume"},
+                "identity_ref": {
+                    "plate": "plates/ashen-pact-costume.png",
+                    "method": "reference",
+                    "weight": 0.6,
+                    "scope": "costume",
+                },
             }
         ),
         encoding="utf-8",
@@ -417,15 +428,21 @@ def _reference_store(root):
                 "level": "character",
                 "extends": "faction:ref-example",
                 "must_have": [
-                    {"id": "face", "claim": "a face", "check_type": "vqa",
-                     "severity": "required"},
-                    {"id": "weapon", "claim": "an axe", "check_type": "vqa",
-                     "severity": "required",
-                     "spatial": {"kind": "pose",
-                                 "ref": "poses/two-hand-weapon.openpose.png"}},
+                    {"id": "face", "claim": "a face", "check_type": "vqa", "severity": "required"},
+                    {
+                        "id": "weapon",
+                        "claim": "an axe",
+                        "check_type": "vqa",
+                        "severity": "required",
+                        "spatial": {"kind": "pose", "ref": "poses/two-hand-weapon.openpose.png"},
+                    },
                 ],
-                "identity_ref": {"plate": "plates/ashen-reaver-front.png",
-                                 "method": "reference", "weight": 0.6, "scope": "face"},
+                "identity_ref": {
+                    "plate": "plates/ashen-reaver-front.png",
+                    "method": "reference",
+                    "weight": 0.6,
+                    "scope": "face",
+                },
             }
         ),
         encoding="utf-8",
@@ -465,10 +482,14 @@ def test_recipe_refuses_an_image_name_whose_local_side_no_loadimage_node_carries
 def test_recipe_names_every_unmatched_key_not_just_the_first(tmp_path):
     result = _reference_recipe(
         tmp_path,
-        "--out", str(tmp_path / "x.json"),
-        "--image-name", "ashen-reaver-front.png=cloud-ok.png",   # this one is real
-        "--image-name", "nope-a.png=cloud-a.png",
-        "--image-name", "nope-b.png=cloud-b.png",
+        "--out",
+        str(tmp_path / "x.json"),
+        "--image-name",
+        "ashen-reaver-front.png=cloud-ok.png",  # this one is real
+        "--image-name",
+        "nope-a.png=cloud-a.png",
+        "--image-name",
+        "nope-b.png=cloud-b.png",
     )
     text = (result.stdout or "") + (result.stderr or "")
     assert result.exit_code == 1, text
@@ -486,10 +507,13 @@ def test_recipe_still_applies_an_image_name_that_matches_a_loadimage_node(tmp_pa
     out = tmp_path / "ok.recipe.json"
     result = _reference_recipe(
         tmp_path,
-        "--out", str(out),
+        "--out",
+        str(out),
         "--json",
-        "--image-name", "ashen-reaver-front.png=cloud-upload-1.png",
-        "--image-name", "two-hand-weapon.openpose.png=cloud-upload-2.png",
+        "--image-name",
+        "ashen-reaver-front.png=cloud-upload-1.png",
+        "--image-name",
+        "two-hand-weapon.openpose.png=cloud-upload-2.png",
     )
     assert result.exit_code == 0, (result.stdout or "") + (result.stderr or "")
     assert sorted(_loadimage_names(out)) == ["cloud-upload-1.png", "cloud-upload-2.png"]
@@ -507,8 +531,11 @@ def test_recipe_echoes_the_whole_local_side_a_last_equals_split_produced(tmp_pat
     is a name no node carries, and the refusal has to echo it whole.
     """
     result = _reference_recipe(
-        tmp_path, "--out", str(tmp_path / "x.json"),
-        "--image-name", "weird=name.png=cloud-upload.png",
+        tmp_path,
+        "--out",
+        str(tmp_path / "x.json"),
+        "--image-name",
+        "weird=name.png=cloud-upload.png",
     )
     text = (result.stdout or "") + (result.stderr or "")
     assert result.exit_code == 1, text
@@ -589,9 +616,7 @@ def test_recipe_still_refuses_the_shipped_sdxl_contract_when_it_is_named(tmp_pat
     Kontext recipe is still GATE_CONDITIONING_UNSUPPORTED, exit 2, with no graph written.
     """
     out = tmp_path / "sdxl.recipe.json"
-    result = runner.invoke(
-        app, ["recipe", "--contract", "char:ashen-reaver", "--out", str(out)]
-    )
+    result = runner.invoke(app, ["recipe", "--contract", "char:ashen-reaver", "--out", str(out)])
     text = (result.stdout or "") + (result.stderr or "")
     assert result.exit_code == 2, text
     assert "GATE_CONDITIONING_UNSUPPORTED" in text, text
@@ -637,8 +662,15 @@ def test_regrade_refuses_when_neither_records_dir_nor_record_is_given(tmp_path):
 def test_regrade_refuses_when_both_records_dir_and_record_are_given(tmp_path):
     result = runner.invoke(
         app,
-        ["regrade", "--table", str(tmp_path / "nope.json"),
-         "--records-dir", str(tmp_path), "--record", str(tmp_path / "r.json")],
+        [
+            "regrade",
+            "--table",
+            str(tmp_path / "nope.json"),
+            "--records-dir",
+            str(tmp_path),
+            "--record",
+            str(tmp_path / "r.json"),
+        ],
     )
     text = (result.stdout or "") + (result.stderr or "")
     assert result.exit_code == 1, text
@@ -658,8 +690,7 @@ def test_calibrate_help_says_it_emits_and_does_not_adopt():
 
     body = (_typer.main.get_command(app).commands["calibrate"].help or "").lower()
     assert "adopt" in body, (
-        "the whole discipline of this verb is emit-never-adopt; --help has to say so: "
-        f"{body!r}"
+        f"the whole discipline of this verb is emit-never-adopt; --help has to say so: {body!r}"
     )
     assert "exit" in body, "a scripted verb must name its exit codes in --help"
 
@@ -694,8 +725,7 @@ def test_regrade_reports_what_a_candidate_table_would_have_decided(tmp_path):
 
     result = runner.invoke(
         app,
-        ["regrade", "--table", str(_retuned_candidate(tmp_path)),
-         "--records-dir", str(records)],
+        ["regrade", "--table", str(_retuned_candidate(tmp_path)), "--records-dir", str(records)],
     )
     text = (result.stdout or "") + (result.stderr or "")
     assert "RUNTIME_UNEXPECTED" not in text, (
@@ -718,8 +748,14 @@ def test_regrade_json_carries_the_corpus_totals_beside_the_reports(tmp_path):
 
     result = runner.invoke(
         app,
-        ["regrade", "--table", str(_retuned_candidate(tmp_path)),
-         "--records-dir", str(records), "--json"],
+        [
+            "regrade",
+            "--table",
+            str(_retuned_candidate(tmp_path)),
+            "--records-dir",
+            str(records),
+            "--json",
+        ],
     )
     text = (result.stdout or "") + (result.stderr or "")
     assert "RUNTIME_UNEXPECTED" not in text, f"expected-red-until-fold: {text!r}"
@@ -804,7 +840,12 @@ def test_calibrate_reaches_the_shipped_store_with_no_contracts_dir(tmp_path, mon
 
     monkeypatch.chdir(tmp_path)  # the default store must not depend on the caller's CWD
     image = write_solid_png(tmp_path / "hold.png")
-    row = {"image": str(image), "contract": "char:ashen-reaver", "atom": "palette", "label": "present"}
+    row = {
+        "image": str(image),
+        "contract": "char:ashen-reaver",
+        "atom": "palette",
+        "label": "present",
+    }
     (tmp_path / "holdout.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
     result = runner.invoke(
         app, ["calibrate", str(tmp_path / "holdout.jsonl"), "--out", str(tmp_path / "v2.json")]
@@ -883,9 +924,7 @@ def test_gate_batch_reads_a_directory(tmp_path):
 def test_gate_batch_glob_selects_what_it_says_it_selects(tmp_path):
     _pngs(tmp_path / "plates", "a.png", "b.png")
     (tmp_path / "plates" / "notes.txt").write_text("not an image", encoding="utf-8")
-    result = runner.invoke(
-        app, ["gate", "--batch", str(tmp_path / "plates"), "--glob", "*.png"]
-    )
+    result = runner.invoke(app, ["gate", "--batch", str(tmp_path / "plates"), "--glob", "*.png"])
     text = (result.stdout or "") + (result.stderr or "")
     assert "2 images" in text, text
 
@@ -906,7 +945,7 @@ def test_gate_batch_summary_carries_the_skipped_census(tmp_path):
 
 def test_refused_paths_render_bare_not_repr(tmp_path):
     """Phase 9 (F5): `{path!r}` doubles every backslash in a Windows path, so two refusals
-    printed `C:\\\\Users\\\\...` while sibling lines in the SAME handlers printed their
+    printed `C:\\\\work\\\\...` while sibling lines in the SAME handlers printed their
     paths bare. One path rendering, everywhere. On POSIX the doubled form cannot occur, so
     the regression assertions below only bite on Windows -- which is the only place the
     defect could ever render.
@@ -915,8 +954,15 @@ def test_refused_paths_render_bare_not_repr(tmp_path):
     sheet.write_bytes(b"not a real png")
     result = runner.invoke(
         app,
-        ["new", "faction", "faction:p9", "--contracts-dir", str(tmp_path / "c"),
-         "--reference-sheet", str(sheet)],
+        [
+            "new",
+            "faction",
+            "faction:p9",
+            "--contracts-dir",
+            str(tmp_path / "c"),
+            "--reference-sheet",
+            str(sheet),
+        ],
     )
     text = (result.stdout or "") + (result.stderr or "")
     assert result.exit_code == 1, text
@@ -980,10 +1026,15 @@ def test_batch_keeps_real_palette_pass_but_refuses_missing_input(tmp_path):
     contract = {
         "id": "faction:grey",
         "level": "faction",
-        "must_have": [{
-            "id": "palette", "claim": "ash grey", "check_type": "palette",
-            "severity": "required", "enum": ["#3a3a3a"],
-        }],
+        "must_have": [
+            {
+                "id": "palette",
+                "claim": "ash grey",
+                "check_type": "palette",
+                "severity": "required",
+                "enum": ["#3a3a3a"],
+            }
+        ],
     }
     (tmp_path / "grey.contract.json").write_text(json.dumps(contract), encoding="utf-8")
     args = ["gate", "--contract", "faction:grey", "--contracts-dir", str(tmp_path), "--json"]
@@ -1046,9 +1097,7 @@ def test_the_batch_json_is_an_array_keyed_by_image_path(tmp_path):
 def test_an_unreadable_image_gets_a_row_in_the_json_array_too(tmp_path):
     """Silently dropping it would leave a caller counting rows and finding N-1."""
     [good] = _pngs(tmp_path, "good.png")
-    result = runner.invoke(
-        app, ["gate", str(good), str(tmp_path / "gone.png"), "--json"]
-    )
+    result = runner.invoke(app, ["gate", str(good), str(tmp_path / "gone.png"), "--json"])
     rows = json.loads(result.stdout)
     assert len(rows) == 2, rows
     bad = next(r for r in rows if Path(r["image_path"]).name == "gone.png")
@@ -1084,9 +1133,7 @@ def test_new_is_registered_and_names_both_levels():
 
 
 def test_new_refuses_a_level_that_is_not_character_or_faction(tmp_path):
-    result = runner.invoke(
-        app, ["new", "monster", "mon:grendel", "--contracts-dir", str(tmp_path)]
-    )
+    result = runner.invoke(app, ["new", "monster", "mon:grendel", "--contracts-dir", str(tmp_path)])
     text = (result.stdout or "") + (result.stderr or "")
     assert result.exit_code == 1, text
     assert "INPUT_CONTRACT_LEVEL" in text, text
@@ -1165,8 +1212,15 @@ def test_new_extends_is_a_checked_reference_not_a_string(tmp_path):
 
     result = runner.invoke(
         app,
-        ["new", "character", "char:rook", "--extends", "faction:nope",
-         "--contracts-dir", str(tmp_path)],
+        [
+            "new",
+            "character",
+            "char:rook",
+            "--extends",
+            "faction:nope",
+            "--contracts-dir",
+            str(tmp_path),
+        ],
     )
     text = (result.stdout or "") + (result.stderr or "")
     assert result.exit_code != 0, text
@@ -1208,8 +1262,15 @@ def test_new_refuses_a_reference_sheet_and_names_where_that_capability_lives(tmp
     sheet.write_text("{}", encoding="utf-8")
     result = runner.invoke(
         app,
-        ["new", "faction", "faction:rooks", "--contracts-dir", str(tmp_path / "c"),
-         "--reference-sheet", str(sheet)],
+        [
+            "new",
+            "faction",
+            "faction:rooks",
+            "--contracts-dir",
+            str(tmp_path / "c"),
+            "--reference-sheet",
+            str(sheet),
+        ],
     )
     text = (result.stdout or "") + (result.stderr or "")
     assert result.exit_code == 1, text
@@ -1277,9 +1338,7 @@ def test_resolve_is_registered_and_says_it_does_not_make_the_asset_pass():
 def test_resolve_refuses_a_verdict_that_is_neither_approve_nor_reject(tmp_path):
     receipt = _escalated_receipt(tmp_path)
     before = receipt.read_bytes()
-    result = runner.invoke(
-        app, ["resolve", str(receipt), "--verdict", "maybe", "--note", "hmm"]
-    )
+    result = runner.invoke(app, ["resolve", str(receipt), "--verdict", "maybe", "--note", "hmm"])
     text = (result.stdout or "") + (result.stderr or "")
     assert result.exit_code == 1, text
     assert "INPUT_RESOLVE_VERDICT" in text, text

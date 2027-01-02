@@ -320,8 +320,12 @@ def _compile(tmp_path, name, *, base_instruction, trainset, program_id="sprite.s
 def test_two_different_compiles_do_not_share_an_artifact_id(tmp_path):
     """The finding's repro: same program_id, same optimizer, different compiled content."""
     _s, resolved, _t, _c = load_sprite_example()
-    first = _compile(tmp_path, "a.json", base_instruction="Convert atoms to a prompt.", trainset=[resolved])
-    second = _compile(tmp_path, "b.json", base_instruction="Front-load the tabard.", trainset=[resolved])
+    first = _compile(
+        tmp_path, "a.json", base_instruction="Convert atoms to a prompt.", trainset=[resolved]
+    )
+    second = _compile(
+        tmp_path, "b.json", base_instruction="Front-load the tabard.", trainset=[resolved]
+    )
 
     assert first.instruction != second.instruction
     assert first.version != second.version
@@ -343,8 +347,12 @@ def test_an_identical_compile_still_reproduces_the_same_artifact_id(tmp_path):
     """Determinism is the point, not novelty: the id is a content fingerprint, never a clock
     or a random. Two byte-identical compiles MUST land on the same id or replay is a lie."""
     _s, resolved, _t, _c = load_sprite_example()
-    first = _compile(tmp_path, "a.json", base_instruction="Convert atoms to a prompt.", trainset=[resolved])
-    second = _compile(tmp_path, "b.json", base_instruction="Convert atoms to a prompt.", trainset=[resolved])
+    first = _compile(
+        tmp_path, "a.json", base_instruction="Convert atoms to a prompt.", trainset=[resolved]
+    )
+    second = _compile(
+        tmp_path, "b.json", base_instruction="Convert atoms to a prompt.", trainset=[resolved]
+    )
 
     assert first.artifact_id == second.artifact_id
 
@@ -541,8 +549,7 @@ def test_the_coverage_code_keeps_one_shape_across_every_producer():
             if isinstance(code, ast.Constant) and code.value == "SYNTH_COVERAGE_MISSING":
                 producers.append(path.relative_to(src).as_posix())
     assert producers == ["core/synth/assert_.py"], (
-        "a second producer of a covered code is a second meaning for it: "
-        f"{producers}"
+        f"a second producer of a covered code is a second meaning for it: {producers}"
     )
 
 

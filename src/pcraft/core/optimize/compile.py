@@ -118,9 +118,7 @@ def write_seed_artifact(out_path: str | Path, program_id: str, instruction: str)
     return seed
 
 
-def _next_version(
-    optimizer: str, *, instruction: str, demos: list[dict], source_hash: str
-) -> str:
+def _next_version(optimizer: str, *, instruction: str, demos: list[dict], source_hash: str) -> str:
     """A version that actually distinguishes one compile from the next (F-4184d73f).
 
     This returned ``f"v1-{optimizer}"`` -- a pure function of the optimizer NAME, with no
@@ -150,7 +148,9 @@ def _next_version(
     h.update(instruction.encode("utf-8"))
     h.update(b"\0")
     # Sort keys so an equal-content demo dict cannot change the id through key order.
-    h.update(json.dumps(list(demos), sort_keys=True, ensure_ascii=False, default=str).encode("utf-8"))
+    h.update(
+        json.dumps(list(demos), sort_keys=True, ensure_ascii=False, default=str).encode("utf-8")
+    )
     return f"v1-{optimizer}-{h.hexdigest()[:12]}"
 
 

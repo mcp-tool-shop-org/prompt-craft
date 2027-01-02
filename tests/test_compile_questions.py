@@ -86,12 +86,20 @@ def _cyclic_dag() -> QuestionDAG:
         contract_id="c",
         questions=[
             Question(
-                atom_id="a", text="an a?", check_type=CheckType.vqa,
-                polarity=Polarity.affirm, severity=Severity.required, depends_on="b",
+                atom_id="a",
+                text="an a?",
+                check_type=CheckType.vqa,
+                polarity=Polarity.affirm,
+                severity=Severity.required,
+                depends_on="b",
             ),
             Question(
-                atom_id="b", text="a b?", check_type=CheckType.vqa,
-                polarity=Polarity.affirm, severity=Severity.required, depends_on="a",
+                atom_id="b",
+                text="a b?",
+                check_type=CheckType.vqa,
+                polarity=Polarity.affirm,
+                severity=Severity.required,
+                depends_on="a",
             ),
         ],
     )
@@ -125,8 +133,12 @@ def _self_edge_dag() -> QuestionDAG:
         contract_id="c",
         questions=[
             Question(
-                atom_id="a", text="an a?", check_type=CheckType.vqa,
-                polarity=Polarity.affirm, severity=Severity.required, depends_on="a",
+                atom_id="a",
+                text="an a?",
+                check_type=CheckType.vqa,
+                polarity=Polarity.affirm,
+                severity=Severity.required,
+                depends_on="a",
             )
         ],
     )
@@ -153,7 +165,11 @@ def test_both_producers_of_the_cycle_code_report_the_same_path():
         _cyclic_dag().topological()
     with pytest.raises(PromptCraftError) as contract_exc:
         ResolvedContract(
-            id="c", level="character", lineage=["c"], identity_refs=[], must_not=[],
+            id="c",
+            level="character",
+            lineage=["c"],
+            identity_refs=[],
+            must_not=[],
             must_have=[
                 Atom(id="a", claim="a", check_type=CheckType.vqa, depends_on="b"),
                 Atom(id="b", claim="b", check_type=CheckType.vqa, depends_on="a"),
@@ -170,7 +186,11 @@ def test_a_cyclic_resolved_contract_never_gets_as_far_as_the_walk():
     died later in bind/gate."""
     with pytest.raises(PromptCraftError) as exc:
         ResolvedContract(
-            id="c", level="character", lineage=["c"], identity_refs=[], must_not=[],
+            id="c",
+            level="character",
+            lineage=["c"],
+            identity_refs=[],
+            must_not=[],
             must_have=[
                 Atom(id="a", claim="a", check_type=CheckType.vqa, depends_on="b"),
                 Atom(id="b", claim="b", check_type=CheckType.vqa, depends_on="a"),
@@ -236,7 +256,9 @@ def test_a_pose_atom_keeps_its_kind_through_compilation():
 def test_an_atom_without_spatial_compiles_exactly_as_before():
     """Absent stays absent: no default region, no empty Spatial. A consumer that reads
     `q.spatial is None` as "score the whole image" must keep getting None."""
-    resolved = _one_atom_contract(Atom(id="skin", claim="grey-green skin", check_type=CheckType.vqa))
+    resolved = _one_atom_contract(
+        Atom(id="skin", claim="grey-green skin", check_type=CheckType.vqa)
+    )
     q = compile_questions(resolved).by_id("skin")
     assert q.spatial is None
     assert q.model_dump(exclude_none=True).keys() == {

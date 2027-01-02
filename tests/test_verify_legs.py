@@ -182,9 +182,9 @@ def test_coverage_tooling_is_declared_only_if_something_invokes_it():
     nobody agreed to. Written as an implication rather than as "must be absent": bring the
     dependency back in the same commit as the leg that uses it and this passes.
     """
-    dev = tomllib.loads(PYPROJECT.read_text(encoding="utf-8"))["project"][
-        "optional-dependencies"
-    ]["dev"]
+    dev = tomllib.loads(PYPROJECT.read_text(encoding="utf-8"))["project"]["optional-dependencies"][
+        "dev"
+    ]
     declared = any(req.startswith("pytest-cov") for req in dev)
     invoked = "--cov" in VERIFY.read_text(encoding="utf-8")
     assert not (declared and not invoked), (
@@ -204,7 +204,7 @@ def test_the_suite_is_still_a_leg():
 def test_static_legs_run_before_the_suite():
     """Ordering is deliberate: seconds-long checks should not queue behind the suite."""
     labels = list(_verify_legs())
-    for fast in ("lint", "typecheck"):
+    for fast in ("format", "lint", "typecheck"):
         assert fast in labels, f"verify.py has no {fast!r} leg"
         assert labels.index(fast) < labels.index("suite"), (
             f"{fast!r} leg runs after the suite; put the fast static checks first"
@@ -279,8 +279,7 @@ def test_the_optimized_pass_runs_after_the_plain_suite():
     for leg in ("suite", "suite under -O"):
         assert leg in labels, f"verify.py has no {leg!r} leg"
     assert labels.index("suite") < labels.index("suite under -O"), (
-        "the -O pass runs before the plain suite; the plain failure is the one to read "
-        "first"
+        "the -O pass runs before the plain suite; the plain failure is the one to read first"
     )
 
 
@@ -464,6 +463,8 @@ def test_local_runs_print_no_actions_markers(capsys, monkeypatch):
     verify._run("noop", [sys.executable, "-c", ""], dict(os.environ), ran)
     out = capsys.readouterr().out
     assert "::group::" not in out and "::endgroup::" not in out
+
+
 # A pip-audit report with one of every case that matters, in the real JSON shape:
 # a clean dep, an advisory with no published fix, an advisory with one (emitted TWICE,
 # as pip-audit really does), and a distribution it could not audit at all. Skipped
@@ -574,8 +575,9 @@ def test_installed_extras_are_named_from_pyproject():
     as though it were the gate.
     """
     declared = set(
-        tomllib.loads(PYPROJECT.read_text(encoding="utf-8"))["project"]
-        .get("optional-dependencies", {})
+        tomllib.loads(PYPROJECT.read_text(encoding="utf-8"))["project"].get(
+            "optional-dependencies", {}
+        )
     )
     assert set(_load_verify()._installed_extras()) <= declared
 
@@ -608,9 +610,7 @@ def test_the_gate_checks_the_file_that_defines_the_gate():
         "the lint leg does not lint verify.py -- the gate is exempting the file that "
         "defines the gate"
     )
-    assert "verify.py" in legs["typecheck"], (
-        "the typecheck leg does not check verify.py"
-    )
+    assert "verify.py" in legs["typecheck"], "the typecheck leg does not check verify.py"
 
 
 # --- the wheel smoke: the one leg that runs against a non-editable install ---------------
@@ -934,7 +934,7 @@ def _job_block(name: str) -> str:
     """
     source = RELEASE_WORKFLOW.read_text(encoding="utf-8")
     start = source.index(f"\n  {name}:\n")
-    rest = source[start + 1:]
+    rest = source[start + 1 :]
     following = re.search(r"\n  [a-z][a-z0-9_-]*:\n", rest)
     return rest[: following.start()] if following else rest
 
@@ -1112,10 +1112,20 @@ def test_help_prints_usage_instead_of_starting_a_sweep(tmp_path):
     script = _detached_copy(tmp_path)
     proc = subprocess.run(
         [sys.executable, str(script), "--help"],
-        cwd=tmp_path, capture_output=True, text=True, check=False, timeout=120,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=120,
     )
     assert proc.returncode == 0, f"--help exited {proc.returncode}: {proc.stderr[:400]}"
-    for expected in ("usage:", "--run", "--list", "--allow-dirty", "git checkout -- src/pcraft/core"):
+    for expected in (
+        "usage:",
+        "--run",
+        "--list",
+        "--allow-dirty",
+        "git checkout -- src/pcraft/core",
+    ):
         assert expected in proc.stdout, f"--help never mentions {expected!r}"
 
 
@@ -1124,7 +1134,11 @@ def test_an_unknown_flag_is_refused_rather_than_ignored(tmp_path):
     script = _detached_copy(tmp_path)
     proc = subprocess.run(
         [sys.executable, str(script), "--sweep-everything-now"],
-        cwd=tmp_path, capture_output=True, text=True, check=False, timeout=120,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=120,
     )
     assert proc.returncode == 2
     assert "unrecognized arguments" in proc.stderr

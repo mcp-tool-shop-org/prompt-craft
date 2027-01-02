@@ -219,9 +219,7 @@ def _norm(image: str) -> str:
     return Path(image).expanduser().as_posix()
 
 
-def scored_from_records(
-    rows: Sequence[HoldoutRow], records: Iterable[AssetRecord]
-) -> ScoringPass:
+def scored_from_records(rows: Sequence[HoldoutRow], records: Iterable[AssetRecord]) -> ScoringPass:
     """Join labelled rows to scores already on disk. Pure read; no record is modified.
 
     The join key is (image, contract, atom). Images are matched on the normalised path first;
@@ -257,8 +255,12 @@ def scored_from_records(
         score, band_key = hit
         out.scored.append(
             ScoredRow(
-                image=row.image, contract=row.contract, atom=row.atom, label=row.label,
-                score=score, band_key=band_key,
+                image=row.image,
+                contract=row.contract,
+                atom=row.atom,
+                label=row.label,
+                score=score,
+                band_key=band_key,
             )
         )
     return out

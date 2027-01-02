@@ -10,8 +10,8 @@ from pathlib import Path
 def test_wheel_does_not_force_include_trees_already_in_packages():
     text = Path("pyproject.toml").read_text(encoding="utf-8")
     data = tomllib.loads(text)
-    wheel = data.get("tool", {}).get("hatch", {}).get("build", {}).get("targets", {}).get(
-        "wheel", {}
+    wheel = (
+        data.get("tool", {}).get("hatch", {}).get("build", {}).get("targets", {}).get("wheel", {})
     )
     assert "force-include" not in wheel
     packages = wheel.get("packages") or []
@@ -67,9 +67,7 @@ def _ci_matrix_python_versions() -> list[str]:
     extra, so importing it here would make a gate depend on an undeclared package.
     """
     ci = Path(".github/workflows/ci.yml").read_text(encoding="utf-8")
-    match = re.search(
-        r"^\s*matrix:\s*$(?:.*\n)*?\s*python-version:\s*\[(.*?)\]", ci, re.MULTILINE
-    )
+    match = re.search(r"^\s*matrix:\s*$(?:.*\n)*?\s*python-version:\s*\[(.*?)\]", ci, re.MULTILINE)
     assert match, "ci.yml has no `python-version: [...]` list under a `matrix:` key"
     return [v.strip().strip("\"'") for v in match.group(1).split(",") if v.strip()]
 
@@ -128,7 +126,9 @@ def test_the_version_fallback_matches_pyproject():
     """
     from pcraft import _FALLBACK_VERSION
 
-    declared = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+    declared = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"][
+        "version"
+    ]
     assert declared == _FALLBACK_VERSION, (
         f"pcraft._FALLBACK_VERSION is {_FALLBACK_VERSION!r} but pyproject declares {declared!r}; "
         "bump both together or an uninstalled checkout misreports its own version"

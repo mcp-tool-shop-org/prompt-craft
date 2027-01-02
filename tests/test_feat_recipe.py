@@ -361,7 +361,7 @@ def test_an_empty_fill_mask_path_is_refused(tmp_path):
 
 
 def test_the_refusal_lands_before_any_graph_node_is_built(tmp_path):
-    """"Before any graph is written" is the property that matters -- a refused recipe must not leave
+    """ "Before any graph is written" is the property that matters -- a refused recipe must not leave
     a half-built graph, and must not have consumed the bracer decision on the way."""
     from pcraft.domains.image.generator.reference_lock import assemble
 
@@ -730,7 +730,9 @@ def test_the_manifest_names_every_loadimage_node_and_its_local_path(tmp_path):
 def test_the_supplied_mask_gets_a_manifest_row_of_its_own(tmp_path):
     """The measured gap: the mask's local path appeared NOWHERE in the report's full model_dump."""
     mask = write_solid_png(tmp_path / "painted-mask.png")
-    graph, report = kontext_fill.from_conditioning(_lock_conditioning(tmp_path), fill_mask=str(mask))
+    graph, report = kontext_fill.from_conditioning(
+        _lock_conditioning(tmp_path), fill_mask=str(mask)
+    )
     loaded = {n["inputs"]["image"] for n in graph.values() if n["class_type"] == "LoadImage"}
     assert "painted-mask.png" in loaded
     row = _manifest_by_role(report)[kontext_fill.ROLE_FILL_MASK]
@@ -828,9 +830,23 @@ def test_the_report_keeps_every_field_it_already_had(tmp_path):
     _graph, report = kontext_fill.from_conditioning(_lock_conditioning(tmp_path))
     dumped = report.model_dump()
     assert {
-        "recipe_id", "stages", "identity", "identity_method", "identity_unchosen", "pose", "crop",
-        "fill_region", "requested_fill_region", "mask_source", "do_not_mask_bracer",
-        "kontext_prompt", "fill_prompt", "seed", "measured_graph", "graph_path", "cloud_names",
+        "recipe_id",
+        "stages",
+        "identity",
+        "identity_method",
+        "identity_unchosen",
+        "pose",
+        "crop",
+        "fill_region",
+        "requested_fill_region",
+        "mask_source",
+        "do_not_mask_bracer",
+        "kontext_prompt",
+        "fill_prompt",
+        "seed",
+        "measured_graph",
+        "graph_path",
+        "cloud_names",
     } < set(dumped)
     assert Path(dumped["identity"]).is_absolute() and dumped["identity"].endswith("face.png")
     assert dumped["pose"].endswith("two-hand.openpose.png")

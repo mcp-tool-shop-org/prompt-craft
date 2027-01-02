@@ -339,7 +339,9 @@ class Tier0Router:
             return None
         return self._palette.last_breakdown
 
-    def score_detail(self, image_path: str | None = None, question: Question | None = None) -> str | None:
+    def score_detail(
+        self, image_path: str | None = None, question: Question | None = None
+    ) -> str | None:
         """The operator-facing sentence for the most recent score, or None if there is none.
 
         The reader ``last_breakdown`` needs so it is not the stranded field F-64b4f422 named on

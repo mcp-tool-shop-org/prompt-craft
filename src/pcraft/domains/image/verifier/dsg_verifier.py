@@ -122,7 +122,9 @@ class DSGVerifier:
             probes = list(self._qg(question))
             if not probes:
                 probes = template_expand(question).probes
-            return DSGExpansion(atom_id=question.atom_id, source=f"qg:{self.qg_model}", probes=probes)
+            return DSGExpansion(
+                atom_id=question.atom_id, source=f"qg:{self.qg_model}", probes=probes
+            )
         return template_expand(question)
 
     def _get_answerer(self):
@@ -157,7 +159,9 @@ class DSGVerifier:
             result = answerer(images=[image_path], texts=[text])
             return float(result[0][0])
         except Exception as err:
-            _LOG.debug("DSGVerifier: call-time failure scoring atom %r: %s", atom_id, err, exc_info=True)
+            _LOG.debug(
+                "DSGVerifier: call-time failure scoring atom %r: %s", atom_id, err, exc_info=True
+            )
             raise PromptCraftError(
                 "RUNTIME_VERIFIER_CALL_FAILED",
                 f"DSG answerer raised while scoring atom {atom_id!r}: {err}",

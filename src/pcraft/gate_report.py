@@ -52,7 +52,8 @@ def format_transcript(t: GateTranscript, *, dag: QuestionDAG | None = None) -> s
         _census_line(census),
     ]
     problem = [
-        v for v in t.verdicts
+        v
+        for v in t.verdicts
         if v.zone in (Zone.FAIL, Zone.UNCERTAIN, Zone.SKIPPED, Zone.NA, Zone.UNAVAILABLE)
     ]
     rest = [v for v in t.verdicts if v not in problem]

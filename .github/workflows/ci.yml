@@ -11,6 +11,7 @@ on:
       - "pyproject.toml"
       - "uv.lock"
       - "verify.py"
+      - ".githooks/**"
       - ".github/workflows/**"
       - "atlas/**"
       - "site/package.json"
@@ -74,7 +75,7 @@ jobs:
       - name: Lint (ruff)
         run: uv run ruff check src tests fuzz verify.py
 
-      - name: Verify (lint, typecheck, pytest -W error, -O, build, wheel smoke)
+      - name: Verify (ruff format --check, lint, typecheck, pytest -W error, -O, build, wheel smoke)
         id: tests
         run: uv run python verify.py --installed
 

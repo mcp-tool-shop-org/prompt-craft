@@ -26,7 +26,9 @@ from pcraft.testing import write_solid_png
 # The Pillow branch of load_rgb is what every [image]/GPU install runs. Its tests measure the REAL
 # library, so they are skipped (not faked) on a bare [dev] install where Pillow is absent.
 _HAS_PILLOW = importlib.util.find_spec("PIL") is not None
-_needs_pillow = pytest.mark.skipif(not _HAS_PILLOW, reason="the Pillow branch needs Pillow installed")
+_needs_pillow = pytest.mark.skipif(
+    not _HAS_PILLOW, reason="the Pillow branch needs Pillow installed"
+)
 
 
 def test_weighted_presence_preserves_fraction_and_stops_at_the_floor():
@@ -126,7 +128,9 @@ def _png(width: int, height: int, rows: int, rgb=(58, 58, 58), interlace: int = 
 
     def chunk(typ: bytes, data: bytes) -> bytes:
         body = typ + data
-        return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+        return (
+            struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+        )
 
     return (
         b"\x89PNG\r\n\x1a\n"
@@ -218,7 +222,9 @@ def test_padding_black_may_not_satisfy_a_black_palette_atom(tmp_path):
 
 
 @_needs_pillow
-def test_the_two_readers_refuse_the_identical_bytes_with_the_identical_message(monkeypatch, tmp_path):
+def test_the_two_readers_refuse_the_identical_bytes_with_the_identical_message(
+    monkeypatch, tmp_path
+):
     """The asymmetry itself was the defect: the same file was a refusal on one branch and a
     confident 1.0 on the other. Pin that the two doors now speak with one voice."""
     path = tmp_path / "short.png"
@@ -356,12 +362,12 @@ def _palette_transcript(tmp_path, sprite_example, enum=("#7a1f1f",)):
     _s, _resolved, thresholds, _c = sprite_example
     path = write_solid_png(tmp_path / "sash.png", (122, 31, 31))
     dag = QuestionDAG(contract_id="char:test", questions=[_q(list(enum))])
-    return harness.evaluate(
-        dag, str(path), {0: Tier0Router()}, thresholds, generator_family="flux"
-    )
+    return harness.evaluate(dag, str(path), {0: Tier0Router()}, thresholds, generator_family="flux")
 
 
-def test_the_receipt_names_the_histogram_that_actually_scored_a_palette_atom(tmp_path, sprite_example):
+def test_the_receipt_names_the_histogram_that_actually_scored_a_palette_atom(
+    tmp_path, sprite_example
+):
     """The repo's thesis is that receipts name what actually ran. A deterministic no-model RGB
     histogram was being credited to the SigLIP2 neural family on every palette line."""
     transcript = _palette_transcript(tmp_path, sprite_example)
@@ -392,9 +398,7 @@ def test_a_siglip_scored_atom_is_still_attributed_to_siglip(tmp_path, sprite_exa
     router = Tier0Router()
     router._siglip = _Recorder()
     dag = QuestionDAG(contract_id="char:test", questions=[_q(["gold heraldry"])])
-    transcript = harness.evaluate(
-        dag, str(path), {0: router}, thresholds, generator_family="flux"
-    )
+    transcript = harness.evaluate(dag, str(path), {0: router}, thresholds, generator_family="flux")
     assert transcript.verdicts[0].verifier_id == "siglip2.screen.v1"
 
 
@@ -688,7 +692,9 @@ def _fake_pillow_with(monkeypatch, *, flattened: bool, legacy: bool) -> dict:
     return calls
 
 
-def test_load_rgb_prefers_get_flattened_data_when_the_installed_pillow_has_it(monkeypatch, tmp_path):
+def test_load_rgb_prefers_get_flattened_data_when_the_installed_pillow_has_it(
+    monkeypatch, tmp_path
+):
     path = write_solid_png(tmp_path / "red.png", (255, 0, 0))
     calls = _fake_pillow_with(monkeypatch, flattened=True, legacy=True)
     assert pv.load_rgb(path) == [(255, 0, 0)]
@@ -740,7 +746,9 @@ def _bomb_png(width: int, height: int) -> bytes:
 
     def chunk(typ: bytes, data: bytes) -> bytes:
         body = typ + data
-        return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+        return (
+            struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+        )
 
     return (
         b"\x89PNG\r\n\x1a\n"
@@ -812,7 +820,9 @@ def test_many_small_idat_chunks_still_parse():
 
     def chunk(typ: bytes, data: bytes) -> bytes:
         body = typ + data
-        return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+        return (
+            struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+        )
 
     raw = (bytes([0]) + bytes((58, 58, 58)) * 10) * 10
     blob = zlib.compress(raw, 9)
@@ -851,7 +861,9 @@ def _grid_png(path, rows: list[list[tuple[int, int, int]]]):
 
     def chunk(typ: bytes, data: bytes) -> bytes:
         body = typ + data
-        return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+        return (
+            struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+        )
 
     blob = (
         b"\x89PNG\r\n\x1a\n"
@@ -899,7 +911,9 @@ def test_a_region_atom_is_scored_over_its_region_not_the_whole_frame(tmp_path):
     """The defect, as one pair of numbers: the same plate, the same enum, the same verifier."""
     path = str(_sigil_on_the_shoulder(tmp_path / "shoulder.png"))
     whole_frame = PaletteVerifier().score(path, _q(["#ffffff"]))
-    assert whole_frame == pytest.approx(1.0), "the colour IS in the frame -- just not where declared"
+    assert whole_frame == pytest.approx(1.0), (
+        "the colour IS in the frame -- just not where declared"
+    )
     in_region = PaletteVerifier().score(path, _region_q("chest-center", ["#ffffff"]))
     assert in_region == pytest.approx(0.0), "a sigil on the shoulder does not satisfy chest-center"
 
@@ -911,7 +925,9 @@ def test_an_atom_with_no_spatial_is_scored_exactly_as_before(tmp_path):
     ash = write_solid_png(tmp_path / "ash.png", _ASH)
     v = PaletteVerifier()
     assert v.score(str(ash), _q(["#3a3a3a", "#d9d4c8", "#7a1f1f"])) == pytest.approx(0.3333)
-    assert v.verifier_id_for(_q(["#3a3a3a"])) == "palette.hist.v1", "the full-frame id does not move"
+    assert v.verifier_id_for(_q(["#3a3a3a"])) == "palette.hist.v1", (
+        "the full-frame id does not move"
+    )
     assert v.last_region is None
     assert "region" not in (v.breakdown_detail() or "")
 

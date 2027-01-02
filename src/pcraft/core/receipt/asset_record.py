@@ -131,7 +131,9 @@ def persist(record: AssetRecord, records_dir: str | Path) -> Path:
         ) from err
     except OSError as err:
         raise PromptCraftError(
-            "IO_RECORD_WRITE", f"could not write record {path}: {err.strerror or err}", cause=err,
+            "IO_RECORD_WRITE",
+            f"could not write record {path}: {err.strerror or err}",
+            cause=err,
             hint="Check that the records dir is writable and has space.",
         ) from err
     with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
@@ -185,9 +187,7 @@ def load(path: str | Path) -> AssetRecord:
             "IO_RECORD_READ", f"could not read record {p}: not valid JSON ({err})", cause=err
         ) from err
     if not isinstance(data, dict):
-        raise PromptCraftError(
-            "IO_RECORD_INVALID", f"record {p} is valid JSON but not an object"
-        )
+        raise PromptCraftError("IO_RECORD_INVALID", f"record {p} is valid JSON but not an object")
     # Absent means v1: receipts written before the field existed are still readable, which is
     # the entire point of adding it. Present-and-unknown is a DIFFERENT answer from invalid --
     # "written by a newer prompt-craft" is not "corrupt", and collapsing the two would send a

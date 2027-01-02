@@ -93,7 +93,9 @@ def _read_contract(path: Path) -> Contract:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as err:
-        raise PromptCraftError("IO_CONTRACT_READ", f"could not read contract {path}", cause=err) from err
+        raise PromptCraftError(
+            "IO_CONTRACT_READ", f"could not read contract {path}", cause=err
+        ) from err
     declared = data.get("$schema") if isinstance(data, dict) else None
     if declared is not None and declared not in SUPPORTED_CONTRACT_SCHEMAS:
         raise PromptCraftError(
@@ -119,8 +121,7 @@ def _read_contract(path: Path) -> Contract:
         # exit-code contract both promise 1 with a CONTRACT_ code.
         raise PromptCraftError(
             "CONTRACT_INVALID",
-            f"contract {path} does not match the contract schema: "
-            f"{describe_validation_error(err)}",
+            f"contract {path} does not match the contract schema: {describe_validation_error(err)}",
             hint=(
                 "Fix the field(s) the message names, or run `pcraft schema` to dump the "
                 "authoring JSON Schema. Re-run with --debug for pydantic's full report."

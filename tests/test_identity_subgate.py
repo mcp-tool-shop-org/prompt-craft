@@ -60,9 +60,7 @@ def test_just_under_the_floor_fails():
 
 
 def test_one_drifted_view_fails_on_the_floor_not_the_variance():
-    g = IdentitySubGate(
-        similarity=lambda _a, b: {"f.png": 0.95, "b.png": 0.95, "l.png": 0.40}[b]
-    )
+    g = IdentitySubGate(similarity=lambda _a, b: {"f.png": 0.95, "b.png": 0.95, "l.png": 0.40}[b])
     r = g.evaluate("plate.png", {"front": "f.png", "back": "b.png", "left": "l.png"})
     assert r is not None
     assert r.passed is False

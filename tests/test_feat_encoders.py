@@ -213,7 +213,9 @@ def test_region_box_torso_is_the_middle():
 def test_pipeline_kind_composes():
     assert cond.pipeline_kind({}) == "base"
     assert cond.pipeline_kind({"pose_refs": ["a.png"]}) == "controlnet"
-    assert cond.pipeline_kind({"identity_refs": [{"plate": "p.png", "method": "ip_adapter"}]}) == "ip"
+    assert (
+        cond.pipeline_kind({"identity_refs": [{"plate": "p.png", "method": "ip_adapter"}]}) == "ip"
+    )
     assert (
         cond.pipeline_kind(
             {
@@ -224,8 +226,14 @@ def test_pipeline_kind_composes():
         )
         == "inpaint_controlnet_ip"
     )
-    assert cond.pipeline_kind({"identity_refs": [{"plate": "a.safetensors", "method": "lora"}]}) == "lora"
-    assert cond.pipeline_kind({"identity_refs": [{"plate": "f.png", "method": "instantid"}]}) == "instantid"
+    assert (
+        cond.pipeline_kind({"identity_refs": [{"plate": "a.safetensors", "method": "lora"}]})
+        == "lora"
+    )
+    assert (
+        cond.pipeline_kind({"identity_refs": [{"plate": "f.png", "method": "instantid"}]})
+        == "instantid"
+    )
 
 
 # --------------------------------------------------------------------------- refuse-closed (no fakes)
@@ -798,8 +806,13 @@ def test_alternating_repair_kinds_park_before_activation(monkeypatch, tmp_path, 
     assert gen._load("inpaint") is repair
     assert len(captured["pipes"]) == 2
     assert moves == [
-        (base, "cuda"), (base, "cpu"), (repair, "cuda"), (repair, "cpu"),
-        (base, "cuda"), (base, "cpu"), (repair, "cuda"),
+        (base, "cuda"),
+        (base, "cpu"),
+        (repair, "cuda"),
+        (repair, "cpu"),
+        (base, "cuda"),
+        (base, "cpu"),
+        (repair, "cuda"),
     ]
 
 

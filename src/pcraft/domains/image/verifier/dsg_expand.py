@@ -167,7 +167,9 @@ def template_expand(question: Question) -> DSGExpansion:
     extras: list[str] = []
     if " with " in work:
         work, rest = work.split(" with ", 1)
-        extras.extend(part.strip() for part in rest.replace(",", " and ").split(" and ") if part.strip())
+        extras.extend(
+            part.strip() for part in rest.replace(",", " and ").split(" and ") if part.strip()
+        )
 
     bare = _strip_article(work)
     words = bare.split()

@@ -134,9 +134,13 @@ class BandFit(BaseModel):
     reason: str = ""
     high: float | None = None
     low: float | None = None
-    separation: float | None = None  # min(present) - max(absent); negative means the classes overlap
+    separation: float | None = (
+        None  # min(present) - max(absent); negative means the classes overlap
+    )
     clean: bool = False
-    misfits: int = 0  # present rows graded FAIL, plus absent rows graded PASS. UNCERTAIN is neither.
+    misfits: int = (
+        0  # present rows graded FAIL, plus absent rows graded PASS. UNCERTAIN is neither.
+    )
     borderline_in_band: int = 0  # borderline rows that landed in the UNCERTAIN zone, as they should
     counts: LabelCounts = Field(default_factory=LabelCounts)
     present: Distribution | None = None
@@ -155,7 +159,9 @@ class SubGateMeasurement(BaseModel):
     measured: bool
     groups: int = 0
     present_groups: int = 0
-    measured_floor: float | None = None  # the lowest per-view similarity across same-identity groups
+    measured_floor: float | None = (
+        None  # the lowest per-view similarity across same-identity groups
+    )
     measured_max_variance: float | None = None  # the largest cross-view variance among those groups
     shipped_floor: float = SHIPPED_SUBGATE_FLOOR
     shipped_max_variance: float = SHIPPED_SUBGATE_MAX_VARIANCE
@@ -196,7 +202,7 @@ def _require(row: Any, name: str, index: int) -> str:
         raise PromptCraftError(
             "INPUT_HOLDOUT_ROW",
             f"holdout row {index} has no {name!r}",
-            hint="Each row is {\"image\", \"contract\", \"atom\", \"label\"}; label is one of "
+            hint='Each row is {"image", "contract", "atom", "label"}; label is one of '
             "present, absent, borderline. Every field is required.",
         )
     return str(value)

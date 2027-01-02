@@ -212,7 +212,8 @@ def run(
     synth = _synthesize_with_assert(resolved, synthesizer, config)
     if synth is None:
         return OrchestrationResult(
-            decision="escalated", reason="synthesizer could not cover every required atom",
+            decision="escalated",
+            reason="synthesizer could not cover every required atom",
             attempts=attempts,
         )
     try:
@@ -220,7 +221,9 @@ def run(
     except PromptCraftError as err:
         # a prose-dump is a SEMANTIC synth defect -> human-gated, never an auto-reroll
         compensators.require("escalation-ticket")
-        return OrchestrationResult(decision="escalated", reason=err.to_safe_text(), attempts=attempts)
+        return OrchestrationResult(
+            decision="escalated", reason=err.to_safe_text(), attempts=attempts
+        )
 
     # --- The contract, used the SECOND time: derive the gate's question DAG from the same atoms.
     dag = compile_questions(resolved)
@@ -228,10 +231,31 @@ def run(
 
     # --- GENERATE + VERIFY: bounded best-of-N, then the DAG-keyed repair ladder.
     try:
-        chosen = _best_of_n(resolved, synth, generator, verifiers, thresholds, dag, conditioning, config, attempts, budget)
+        chosen = _best_of_n(
+            resolved,
+            synth,
+            generator,
+            verifiers,
+            thresholds,
+            dag,
+            conditioning,
+            config,
+            attempts,
+            budget,
+        )
         chosen = _repair_ladder(
-            resolved, synth, synthesizer, generator, verifiers, thresholds, dag,
-            conditioning, attempts, budget, chosen, config,
+            resolved,
+            synth,
+            synthesizer,
+            generator,
+            verifiers,
+            thresholds,
+            dag,
+            conditioning,
+            attempts,
+            budget,
+            chosen,
+            config,
         )
     except _GenerationBlockedError as blocked:
         # F-83c3ad00: a SEMANTIC generate() failure -- human-gated, never an automatic re-roll.
@@ -239,7 +263,9 @@ def run(
         # to build a record from, so there is nothing to persist and no "records-write" door to
         # guard here -- only the human-notice compensator, exactly like that other early-return.
         compensators.require("escalation-ticket")
-        return OrchestrationResult(decision="escalated", reason=blocked.err.to_safe_text(), attempts=attempts)
+        return OrchestrationResult(
+            decision="escalated", reason=blocked.err.to_safe_text(), attempts=attempts
+        )
 
     # F-f99c78f8: the THIRD element is the SynthResult that produced this image, not the one
     # ``_synthesize_with_assert`` returned at the top. The repair ladder can re-synthesize
@@ -254,13 +280,24 @@ def run(
         compensators.require("records-write")
         compensators.require("bind-to-canon")  # no-skip gate BEFORE the irreversible action
         record = _build_record(
-            resolved, chosen_synth, gen, transcript, thresholds, dag, len(attempts), "bound",
-            attempts=attempts, synthesizer=synthesizer,
+            resolved,
+            chosen_synth,
+            gen,
+            transcript,
+            thresholds,
+            dag,
+            len(attempts),
+            "bound",
+            attempts=attempts,
+            synthesizer=synthesizer,
         )
         written = persist(record, config.records_dir)
         return OrchestrationResult(
-            decision="bound", reason="all required atoms passed", attempts=attempts,
-            record=record, record_path=str(written),
+            decision="bound",
+            reason="all required atoms passed",
+            attempts=attempts,
+            record=record,
+            record_path=str(written),
         )
 
     # FAIL / UNCERTAIN after the budget -> human checkpoint (uncertainty / retry-exhaustion).
@@ -275,8 +312,17 @@ def run(
     # column whose scale changes per row. run() is holding `thresholds` already.
     checkpoint = build_checkpoint(transcript, dag, thresholds)
     record = _build_record(
-        resolved, chosen_synth, gen, transcript, thresholds, dag, len(attempts), "escalated",
-        attempts=attempts, checkpoint=checkpoint, synthesizer=synthesizer,
+        resolved,
+        chosen_synth,
+        gen,
+        transcript,
+        thresholds,
+        dag,
+        len(attempts),
+        "escalated",
+        attempts=attempts,
+        checkpoint=checkpoint,
+        synthesizer=synthesizer,
     )
     written = persist(record, config.records_dir)
     reason = checkpoint.text
@@ -349,7 +395,11 @@ def _inpaint_region(dag, transcript) -> str:
     if not failed:
         return "center"
     question = dag.by_id(failed[0].atom_id)
-    if question is not None and question.spatial is not None and question.spatial.kind.value == "region":
+    if (
+        question is not None
+        and question.spatial is not None
+        and question.spatial.kind.value == "region"
+    ):
         return question.spatial.ref
     return failed[0].atom_id
 
@@ -357,7 +407,11 @@ def _inpaint_region(dag, transcript) -> str:
 def _assemble_conditioning(resolved: ResolvedContract, identity_weight_bump: float = 0.0) -> dict:
     cond: dict = {
         "identity_refs": [ir.model_dump() for ir in resolved.identity_refs],
-        "pose_refs": [a.spatial.ref for a in resolved.must_have if a.spatial and a.spatial.kind.value == "pose"],
+        "pose_refs": [
+            a.spatial.ref
+            for a in resolved.must_have
+            if a.spatial and a.spatial.kind.value == "pose"
+        ],
     }
     if identity_weight_bump:
         cond["identity_weight_bump"] = identity_weight_bump
@@ -392,8 +446,13 @@ def _safe_generate(
 
 
 def _generate_and_record(
-    generator: Generator, prompt: str, negative_prompt: str, conditioning: dict, seed: int,
-    attempts: list[Attempt], repair=None,
+    generator: Generator,
+    prompt: str,
+    negative_prompt: str,
+    conditioning: dict,
+    seed: int,
+    attempts: list[Attempt],
+    repair=None,
 ) -> tuple[GenerationResult | None, PromptCraftError | None]:
     """``_safe_generate`` plus the Attempt row a failed generate owes the receipt (F-521335b9).
 
@@ -417,7 +476,9 @@ def _generate_and_record(
     return gen, err
 
 
-def _failed_generate_attempt(attempts, seed: int, err: PromptCraftError | None, repair=None) -> Attempt:
+def _failed_generate_attempt(
+    attempts, seed: int, err: PromptCraftError | None, repair=None
+) -> Attempt:
     """One Attempt row for a generate that never produced an image (F-9ee95e14).
 
     ``overall`` is UNAVAILABLE because nothing was gated -- the same Zone the roll-up uses for
@@ -448,10 +509,14 @@ def _gate(gen: GenerationResult, verifiers, thresholds, dag, generator_family: s
     # before any generation happened -- not gen.generator_family (a field the generator
     # self-reports on its own result). Threading the already-validated value keeps one source of
     # truth instead of trusting the generator's echo of it a second time.
-    return harness.evaluate(dag, gen.image_path, verifiers, thresholds, generator_family=generator_family)
+    return harness.evaluate(
+        dag, gen.image_path, verifiers, thresholds, generator_family=generator_family
+    )
 
 
-def _best_of_n(resolved, synth, generator, verifiers, thresholds, dag, conditioning, config, attempts, budget):
+def _best_of_n(
+    resolved, synth, generator, verifiers, thresholds, dag, conditioning, config, attempts, budget
+):
     # (generation, transcript, the SynthResult whose prompt produced it) -- see run()'s unpack.
     candidates: list[tuple[GenerationResult, harness.GateTranscript, SynthResult]] = []
     last_err: PromptCraftError | None = None
@@ -470,8 +535,15 @@ def _best_of_n(resolved, synth, generator, verifiers, thresholds, dag, condition
             last_err = gen_err
             continue
         transcript = _gate(gen, verifiers, thresholds, dag, generator.family)
-        attempts.append(Attempt(attempt=len(attempts) + 1, seed=seed, overall=transcript.overall,
-                                verdict=verdict_from_transcript(transcript), note="best-of-N"))
+        attempts.append(
+            Attempt(
+                attempt=len(attempts) + 1,
+                seed=seed,
+                overall=transcript.overall,
+                verdict=verdict_from_transcript(transcript),
+                note="best-of-N",
+            )
+        )
         candidates.append((gen, transcript, synth))
         if transcript.overall is Zone.PASS:  # early exit on first clean pass
             break
@@ -486,12 +558,18 @@ def _best_of_n(resolved, synth, generator, verifiers, thresholds, dag, condition
         # surfaces verbatim, then wraps in GATE_UNAVAILABLE whose hint says "check the
         # generator/verifier the reason names" -- named nothing at all. The last failure is now
         # both quoted in the message and chained as the cause, so --debug recovers its traceback.
-        message = f"every best-of-{n} generate() attempt raised a transient error; none produced an image"
+        message = (
+            f"every best-of-{n} generate() attempt raised a transient error; none produced an image"
+        )
         if last_err is not None:
             message += f". Last failure: [{last_err.code}] {last_err.message}"
-        raise _GenerationBlockedError(PromptCraftError(
-            "RUNTIME_GENERATE_EXHAUSTED", message, cause=last_err,
-        ))
+        raise _GenerationBlockedError(
+            PromptCraftError(
+                "RUNTIME_GENERATE_EXHAUSTED",
+                message,
+                cause=last_err,
+            )
+        )
     return _select_best(candidates)
 
 
@@ -510,8 +588,18 @@ def _select_best(candidates):
 
 
 def _repair_ladder(
-    resolved, synth, synthesizer, generator, verifiers, thresholds, dag,
-    conditioning, attempts, budget, chosen, config,
+    resolved,
+    synth,
+    synthesizer,
+    generator,
+    verifiers,
+    thresholds,
+    dag,
+    conditioning,
+    attempts,
+    budget,
+    chosen,
+    config,
 ):
     gen, transcript, chosen_synth = chosen
     if is_unrepairable(transcript):
@@ -564,8 +652,7 @@ def _repair_ladder(
             budget.rerolls -= 1
         elif repair is RepairAction.RESYNTH_REWEIGHT:
             failed_ids = [
-                v.atom_id
-                for v in (transcript.failed_required() or transcript.uncertain_required())
+                v.atom_id for v in (transcript.failed_required() or transcript.uncertain_required())
             ]
             current_synth = _resynth_reweight(
                 synthesizer, resolved, config.encoder_rules, failed_ids, current_synth
@@ -587,8 +674,13 @@ def _repair_ladder(
             budget.inpaints -= 1
 
         new_gen, _gen_err = _generate_and_record(
-            generator, current_synth.prompt, current_synth.negative_prompt, cond, seed,
-            attempts, repair=repair,
+            generator,
+            current_synth.prompt,
+            current_synth.negative_prompt,
+            cond,
+            seed,
+            attempts,
+            repair=repair,
         )
         if new_gen is None:
             # TRANSIENT generate() failure on this repair attempt -- repairs_left and the action's
@@ -598,8 +690,16 @@ def _repair_ladder(
             # failure on a repair records the same row, with the same repair, before it raises.
             continue
         new_t = _gate(new_gen, verifiers, thresholds, dag, generator.family)
-        attempts.append(Attempt(attempt=len(attempts) + 1, seed=seed, overall=new_t.overall,
-                                verdict=verdict_from_transcript(new_t), repair=repair, note="repair"))
+        attempts.append(
+            Attempt(
+                attempt=len(attempts) + 1,
+                seed=seed,
+                overall=new_t.overall,
+                verdict=verdict_from_transcript(new_t),
+                repair=repair,
+                note="repair",
+            )
+        )
         # keep the better of old/new (the verifier is still the selector), carrying each
         # candidate's own prompt with it so the receipt can name the one that made the pixels
         gen, transcript, chosen_synth = _select_best(
@@ -642,8 +742,18 @@ def _fs_safe(text: str) -> str:
 
 
 def _build_record(
-    resolved, synth, gen, transcript, thresholds, dag, retry_count, decision,
-    *, attempts=None, checkpoint=None, synthesizer=None,
+    resolved,
+    synth,
+    gen,
+    transcript,
+    thresholds,
+    dag,
+    retry_count,
+    decision,
+    *,
+    attempts=None,
+    checkpoint=None,
+    synthesizer=None,
 ) -> AssetRecord:
     verifier_ids = sorted({v.verifier_id for v in transcript.verdicts if v.verifier_id})
     chash = contract_hash(resolved)
