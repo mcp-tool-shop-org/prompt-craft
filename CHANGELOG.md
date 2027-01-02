@@ -11,17 +11,16 @@ has never been able to prove. The `[image]` path has now executed once on the 50
 
 ## [Unreleased]
 
-### Changed
+## [1.0.3] - 2027-01-02
 
-- Reference scaffolding now measures each shared palette plate once per call.
-  With Pillow installed, it counts colours in bounded histograms while preserving
-  the ordered palette and rejecting incomplete PNG rows.
+### Security & Packaging
 
-### Fixed
+- Required reference plates to resolve inside the sheet directory (#21), required environment approval before signing and staging release assets (#23), removed the DSPy wrapper and `orjson` from the `[synth]` extra (#22), enforced locked Ruff formatting checks on every PR to `main` (#24, #25), and cleared `site/` transitive npm audit advisories while restoring light-mode handbook contrast (#16, #17).
 
-- Multi-image `pcraft gate` now uses the library's batch exit rule. If any
-  image cannot be read or scored, the command exits 4 and keeps the other
-  images' verdicts. A contract with no required atoms still exits 1.
+### Performance & Fixed
+
+- Shared a single VQA scorer across image verifier tiers (#18), reused repair pipelines without reloading unchanged LoRA weights (#20), eliminated per-pixel allocations in palette scoring while reusing bounded PNG decoding (#19), and measured each shared scaffold palette plate once per call in bounded RGB histograms (#26).
+- Multi-image `pcraft gate` now uses the library's batch exit rule: if any image cannot be read or scored, the command exits 4 and keeps the other images' verdicts, while a contract with no required atoms still exits 1 (#15).
 
 ## [1.0.2] - 2026-12-08
 
