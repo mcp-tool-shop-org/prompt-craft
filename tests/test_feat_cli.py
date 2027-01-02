@@ -945,7 +945,7 @@ def test_gate_batch_summary_carries_the_skipped_census(tmp_path):
 
 def test_refused_paths_render_bare_not_repr(tmp_path):
     """Phase 9 (F5): `{path!r}` doubles every backslash in a Windows path, so two refusals
-    printed `C:\\\\Users\\\\...` while sibling lines in the SAME handlers printed their
+    printed `C:\\\\work\\\\...` while sibling lines in the SAME handlers printed their
     paths bare. One path rendering, everywhere. On POSIX the doubled form cannot occur, so
     the regression assertions below only bite on Windows -- which is the only place the
     defect could ever render.

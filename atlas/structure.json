@@ -36,10 +36,6 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "4ebaa4a42e4183af43153284416fda313333a493318cb22987be766a7567899d",
-          "path": ".github/workflows/ci.yml"
-        },
-        {
           "hash": "87ea484cd131e46b4703d11707f5a40d506251820580e0ca20a0e243b7cf9280",
           "path": ".github/workflows/handbook.yml"
         },
@@ -261,7 +257,7 @@
           "path": "AGENTS.md"
         },
         {
-          "hash": "34a52138375edf88683c2ffee50cb4d5c504f0a07554a4f6cf1fda24e2efd34d",
+          "hash": "6107cbc8870c4a113b1f515cd5a1fc941ba9baaeb0452a84531ccd4110c9c6fe",
           "path": "CHANGELOG.md"
         },
         {
@@ -395,29 +391,29 @@
             {
               "in": "_run",
               "kind": "raise",
-              "line": 349
+              "line": 353
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 384
+              "line": 388
             },
             {
               "in": "main",
               "kind": "raise",
-              "line": 385
+              "line": 389
             },
             {
               "in": "main",
               "kind": "raise",
-              "line": 443
+              "line": 447
             },
             {
               "kind": "raise",
-              "line": 542
+              "line": 546
             }
           ],
-          "hash": "090163e7878efcdf6a12e420a788d3c20fdf40a8f531cbe38af110306ca11dc1",
+          "hash": "fc6abae2d4ba604e33eb94e969f6a1c308b640cb5d8364f7b889b76321dee921",
           "path": "verify.py",
           "sequences": []
         }
@@ -6777,8 +6773,6 @@
           "path": "src/pcraft/domains/image/generator/_device.py"
         },
         {
-          "entry": "refuse_unmeasured_family",
-          "entryRule": 4,
           "exports": [
             "assert_refs_readable",
             "bind_refs",
@@ -6886,200 +6880,7 @@
           "importsFiles": [
             "src/pcraft/errors.py"
           ],
-          "path": "src/pcraft/domains/image/generator/conditioning.py",
-          "sequences": [
-            {
-              "calls": [
-                {
-                  "line": 205,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "bind_refs"
-            },
-            {
-              "calls": [
-                {
-                  "line": 205,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "bind_refs"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "assert_refs_readable"
-            },
-            {
-              "calls": [
-                {
-                  "line": 233,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "refuse_unimplemented_identity"
-            },
-            {
-              "calls": [
-                {
-                  "line": 246,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "refuse_reference_identity"
-            },
-            {
-              "calls": [
-                {
-                  "branch": "ip_adapter_refs(conditioning)",
-                  "line": 266,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "branch": "lora_refs(conditioning)",
-                  "line": 273,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "branch": "instantid_refs(conditioning)",
-                  "line": 279,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "refuse_unmeasured_identity_family"
-            },
-            {
-              "calls": [
-                {
-                  "branch": "pose_paths(conditioning)",
-                  "line": 290,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "branch": "ip_adapter_refs(conditioning)",
-                  "line": 266,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "refuse_unmeasured_identity_family"
-                },
-                {
-                  "branch": "lora_refs(conditioning)",
-                  "line": 273,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "refuse_unmeasured_identity_family"
-                },
-                {
-                  "branch": "instantid_refs(conditioning)",
-                  "line": 279,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "refuse_unmeasured_identity_family"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "refuse_unmeasured_family"
-            },
-            {
-              "calls": [
-                {
-                  "line": 303,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "open_image"
-            },
-            {
-              "calls": [
-                {
-                  "branch": "width <= 0 or height <= 0",
-                  "line": 343,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "region_box"
-            },
-            {
-              "calls": [
-                {
-                  "line": 369,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "branch": "width <= 0 or height <= 0",
-                  "line": 343,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "region_box"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "mask_for_region"
-            }
-          ]
+          "path": "src/pcraft/domains/image/generator/conditioning.py"
         },
         {
           "failurePaths": [
@@ -7218,8 +7019,6 @@
           "path": "src/pcraft/domains/image/generator/kontext_fill.py"
         },
         {
-          "entry": "assemble",
-          "entryRule": 4,
           "exports": [
             "as_generate_refs",
             "assemble"
@@ -7232,51 +7031,17 @@
             }
           ],
           "hash": "2a1f3e44a74269defe62bc42989d8d98835fb857b4154f986b2a8b9d7352c779",
+          "importOrder": [
+            "src/pcraft/errors.py",
+            "src/pcraft/domains/image/generator/__init__.py",
+            "src/pcraft/domains/image/generator/conditioning.py"
+          ],
           "importsFiles": [
             "src/pcraft/domains/image/generator/__init__.py",
             "src/pcraft/domains/image/generator/conditioning.py",
             "src/pcraft/errors.py"
           ],
-          "path": "src/pcraft/domains/image/generator/reference_lock.py",
-          "sequences": [
-            {
-              "calls": [
-                {
-                  "line": 86,
-                  "name": "bind_refs",
-                  "target": {
-                    "file": "src/pcraft/domains/image/generator/__init__.py"
-                  }
-                },
-                {
-                  "line": 87,
-                  "name": "unsupported_identity_methods",
-                  "target": {
-                    "file": "src/pcraft/domains/image/generator/__init__.py"
-                  }
-                },
-                {
-                  "branch": "unsupported",
-                  "line": 89,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 104,
-                  "name": "refuse_unmeasured_identity_family",
-                  "target": {
-                    "file": "src/pcraft/domains/image/generator/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "assemble"
-            }
-          ]
+          "path": "src/pcraft/domains/image/generator/reference_lock.py"
         },
         {
           "exports": [
@@ -7471,30 +7236,30 @@
             {
               "in": "_seed_atoms",
               "kind": "raise",
-              "line": 542
+              "line": 566
             },
             {
               "in": "_refuse_packaged_target",
               "kind": "raise",
-              "line": 611
+              "line": 635
             },
             {
               "in": "_refuse_existing",
               "kind": "raise",
-              "line": 625
+              "line": 649
             },
             {
               "in": "_refuse_unwired_identity",
               "kind": "raise",
-              "line": 646
+              "line": 670
             },
             {
               "in": "_prove_it_loads",
               "kind": "raise",
-              "line": 720
+              "line": 744
             }
           ],
-          "hash": "2f3b7869f7263a3842f2a65ece2e314369d29db1e21fdc2efeac415993209bc2",
+          "hash": "49d1444bea359729468acda436142945c600bf3f2c0a81a881dd84277d3e5f67",
           "importOrder": [
             "src/pcraft/core/contract/loader.py",
             "src/pcraft/core/contract/schema.py",
@@ -7789,8 +7554,6 @@
           "path": "src/pcraft/domains/image/verifier/dsg_verifier.py"
         },
         {
-          "entry": "load_rgb_sized",
-          "entryRule": 4,
           "exports": [
             "image_size",
             "load_rgb",
@@ -7798,124 +7561,119 @@
           ],
           "failurePaths": [
             {
+              "in": "_read_rgb_image",
+              "kind": "except",
+              "line": 53
+            },
+            {
+              "in": "_read_rgb_image",
+              "kind": "raise",
+              "line": 66
+            },
+            {
               "in": "score",
               "kind": "except",
-              "line": 108
+              "line": 141
             },
             {
               "in": "score",
               "kind": "raise",
-              "line": 109
+              "line": 142
             },
             {
               "in": "score",
               "kind": "except",
-              "line": 110
+              "line": 143
             },
             {
               "in": "score",
               "kind": "raise",
-              "line": 111
-            },
-            {
-              "in": "_measure",
-              "kind": "except",
-              "line": 140
-            },
-            {
-              "in": "_measure",
-              "kind": "raise",
-              "line": 158
+              "line": 144
             },
             {
               "in": "_parse_hex",
               "kind": "except",
-              "line": 409
+              "line": 419
             },
             {
               "in": "_colours_or_refuse",
               "kind": "raise",
-              "line": 471
+              "line": 481
             },
             {
               "in": "_colours_or_refuse",
               "kind": "raise",
-              "line": 483
+              "line": 493
             },
             {
               "in": "load_rgb",
               "kind": "except",
-              "line": 547
+              "line": 557
             },
             {
               "in": "image_size",
               "kind": "except",
-              "line": 579
+              "line": 589
             },
             {
               "in": "image_size",
               "kind": "raise",
-              "line": 580
+              "line": 590
             },
             {
               "in": "_png_declared_size",
               "kind": "except",
-              "line": 598
+              "line": 608
             },
             {
               "in": "_bomb_refusal_pixels",
               "kind": "except",
-              "line": 637
+              "line": 647
             },
             {
               "in": "_decompressed_length",
               "kind": "except",
-              "line": 669
+              "line": 679
             },
             {
               "in": "_assert_png_not_short",
               "kind": "except",
-              "line": 762
+              "line": 772
             },
             {
               "in": "_assert_png_not_short",
               "kind": "raise",
-              "line": 769
+              "line": 779
             },
             {
               "in": "_load_png_filter0",
               "kind": "except",
-              "line": 775
+              "line": 785
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 776
+              "line": 786
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 783
+              "line": 793
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 797
+              "line": 807
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 808
+              "line": 818
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 813
-            },
-            {
-              "in": "_load_png_filter0",
-              "kind": "raise",
-              "line": 819
+              "line": 823
             },
             {
               "in": "_load_png_filter0",
@@ -7925,427 +7683,50 @@
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 835
+              "line": 839
+            },
+            {
+              "in": "_load_png_filter0",
+              "kind": "raise",
+              "line": 845
             },
             {
               "in": "_load_png_filter0",
               "kind": "except",
-              "line": 843
+              "line": 853
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 844
+              "line": 854
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 856
+              "line": 866
             },
             {
               "in": "_load_png_filter0",
               "kind": "raise",
-              "line": 870
+              "line": 880
             }
           ],
-          "hash": "7b90ba6fd702426ae437d632420c0289d2cff3e771783a7d1a657faf36a79d1e",
+          "hash": "8a37840404018092f1007b2592a0a3888429def53c1d8f55affdd60694d14458",
+          "importOrder": [
+            "src/pcraft/core/contract/compile_questions.py",
+            "src/pcraft/errors.py",
+            "src/pcraft/domains/image/verifier/region.py",
+            "src/pcraft/domains/image/verifier/siglip2_screen.py"
+          ],
           "importsFiles": [
             "src/pcraft/core/contract/compile_questions.py",
             "src/pcraft/domains/image/verifier/region.py",
             "src/pcraft/domains/image/verifier/siglip2_screen.py",
             "src/pcraft/errors.py"
           ],
-          "path": "src/pcraft/domains/image/verifier/palette_verifier.py",
-          "sequences": [
-            {
-              "calls": [
-                {
-                  "branch": "malformed",
-                  "line": 471,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "branch": "colours and text",
-                  "line": 483,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_colours_or_refuse"
-            },
-            {
-              "calls": [
-                {
-                  "line": 776,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "branch": "data[:8] != b\"\\x89PNG\\r\\n\\x1a\\n\"",
-                  "line": 783,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "branch": "len(chunk) != 13",
-                  "line": 797,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "branch": "bit != 8 or color != 2",
-                  "line": 808,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "branch": "interlace != 0",
-                  "line": 813,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "branch": "compression != 0 or filter_method != 0",
-                  "line": 819,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "branch": "width is None or height is None or width <= 0 or height <= 0",
-                  "line": 829,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "branch": "width * height > _bomb_refusal_pixels()",
-                  "line": 835,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "line": 844,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "branch": "row[0] != 0",
-                  "line": 856,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "branch": "len(pixels) != width * height",
-                  "line": 680,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_short_png_error"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "load_rgb"
-            },
-            {
-              "calls": [
-                {
-                  "line": 776,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "branch": "data[:8] != b\"\\x89PNG\\r\\n\\x1a\\n\"",
-                  "line": 783,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "branch": "len(chunk) != 13",
-                  "line": 797,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "branch": "bit != 8 or color != 2",
-                  "line": 808,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "branch": "interlace != 0",
-                  "line": 813,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "branch": "compression != 0 or filter_method != 0",
-                  "line": 819,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "branch": "width is None or height is None or width <= 0 or height <= 0",
-                  "line": 829,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "branch": "width * height > _bomb_refusal_pixels()",
-                  "line": 835,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "line": 844,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "branch": "row[0] != 0",
-                  "line": 856,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_load_png_filter0"
-                },
-                {
-                  "branch": "len(pixels) != width * height",
-                  "line": 680,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_short_png_error"
-                },
-                {
-                  "line": 580,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "image_size"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "load_rgb_sized"
-            },
-            {
-              "calls": [
-                {
-                  "line": 580,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "image_size"
-            },
-            {
-              "calls": [
-                {
-                  "line": 680,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_short_png_error"
-            },
-            {
-              "calls": [
-                {
-                  "branch": "rows < height",
-                  "line": 680,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_short_png_error"
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_assert_png_not_short"
-            },
-            {
-              "calls": [
-                {
-                  "line": 776,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "branch": "data[:8] != b\"\\x89PNG\\r\\n\\x1a\\n\"",
-                  "line": 783,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "branch": "len(chunk) != 13",
-                  "line": 797,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "branch": "bit != 8 or color != 2",
-                  "line": 808,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "branch": "interlace != 0",
-                  "line": 813,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "branch": "compression != 0 or filter_method != 0",
-                  "line": 819,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "branch": "width is None or height is None or width <= 0 or height <= 0",
-                  "line": 829,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "branch": "width * height > _bomb_refusal_pixels()",
-                  "line": 835,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 844,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "branch": "row[0] != 0",
-                  "line": 856,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "branch": "len(pixels) != width * height",
-                  "line": 680,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  },
-                  "via": "_short_png_error"
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_load_png_filter0"
-            }
-          ]
+          "path": "src/pcraft/domains/image/verifier/palette_verifier.py"
         },
         {
-          "entry": "region_window",
-          "entryRule": 4,
           "exports": [
             "crop_pixels",
             "declared_region",
@@ -8366,69 +7747,17 @@
             }
           ],
           "hash": "1141bac048839bcc0521f9674bbd45534fa4515169a09896842eb8b0655d84e9",
+          "importOrder": [
+            "src/pcraft/core/contract/compile_questions.py",
+            "src/pcraft/errors.py",
+            "src/pcraft/domains/image/generator/conditioning.py"
+          ],
           "importsFiles": [
             "src/pcraft/core/contract/compile_questions.py",
             "src/pcraft/domains/image/generator/conditioning.py",
             "src/pcraft/errors.py"
           ],
-          "path": "src/pcraft/domains/image/verifier/region.py",
-          "sequences": [
-            {
-              "calls": [
-                {
-                  "line": 56,
-                  "name": "is_supported_region",
-                  "target": {
-                    "file": "src/pcraft/domains/image/generator/conditioning.py"
-                  }
-                },
-                {
-                  "branch": "not is_supported_region(region)",
-                  "line": 60,
-                  "name": "SUPPORTED_REGIONS",
-                  "passed": true,
-                  "target": {
-                    "file": "src/pcraft/domains/image/generator/conditioning.py"
-                  }
-                },
-                {
-                  "branch": "not is_supported_region(region)",
-                  "line": 57,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 65,
-                  "name": "region_box",
-                  "target": {
-                    "file": "src/pcraft/domains/image/generator/conditioning.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "region_window"
-            },
-            {
-              "calls": [
-                {
-                  "branch": "len(pixels) != width * height",
-                  "line": 82,
-                  "name": "PromptCraftError",
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "crop_pixels"
-            }
-          ]
+          "path": "src/pcraft/domains/image/verifier/region.py"
         },
         {
           "failurePaths": [
@@ -10169,7 +9498,7 @@
             "test_validate_json_dumps_the_report",
             "test_version_prints_the_installed_distribution_and_exits_0"
           ],
-          "hash": "c5440214c2a538b18b36dc869d2a312841eca56ab8a71a1ca8f192a565cb1f78",
+          "hash": "411c988668c23ae66aac7911b932db4128968d25969683df8379fbb9b313115b",
           "importOrder": [
             "src/pcraft/__init__.py",
             "src/pcraft/cli/__init__.py",
@@ -10373,8 +9702,6 @@
           "testFramework": "pytest"
         },
         {
-          "entry": "test_a_typo_hex_refuses_through_the_front_door_instead_of_reading_as_a_measurement",
-          "entryRule": 4,
           "exports": [
             "test_a_bomb_shaped_png_is_measured_without_a_large_allocation",
             "test_a_complete_filter0_png_still_scores_through_the_stdlib_path",
@@ -10414,6 +9741,10 @@
             "test_plugin_tier0_is_the_router",
             "test_reference_lock_buckets_a_reference_contract_by_scope",
             "test_reference_lock_refuses_the_shipped_examples_sdxl_method",
+            "test_scaffold_combines_partial_tiles_before_rounding",
+            "test_scaffold_measures_each_plate_once_per_call",
+            "test_scaffold_short_plate_and_fallback",
+            "test_scaffold_weights_ties_and_presence_floor",
             "test_score_over_a_truncated_png_is_a_refusal_not_a_number",
             "test_text_enum_is_skipped_not_scored",
             "test_the_gate_window_is_the_same_function_the_repair_paints",
@@ -10435,7 +9766,27 @@
             "test_tier0_router_sends_palette_atoms_to_the_histogram",
             "test_weighted_presence_preserves_fraction_and_stops_at_the_floor"
           ],
-          "hash": "1afac308d03a978a219eb1df66efded6ffce572331c8de09e511e2a40d8220d6",
+          "hash": "c41075b659f489a99fff67549fb3eeab5241071ff8d269724454d81d7ea95120",
+          "importOrder": [
+            "src/pcraft/domains/image/__init__.py",
+            "src/pcraft/core/contract/compile_questions.py",
+            "src/pcraft/core/contract/schema.py",
+            "src/pcraft/core/plugin.py",
+            "src/pcraft/domains/image/scaffold.py",
+            "src/pcraft/domains/image/generator/reference_lock.py",
+            "src/pcraft/domains/image/verifier/__init__.py",
+            "src/pcraft/domains/image/verifier/palette_verifier.py",
+            "src/pcraft/errors.py",
+            "src/pcraft/testing.py",
+            "src/pcraft/core/gate/__init__.py",
+            "src/pcraft/core/gate/harness.py",
+            "src/pcraft/core/loop/orchestrate.py",
+            "src/pcraft/sample.py",
+            "src/pcraft/domains/image/verifier/siglip2_screen.py",
+            "src/pcraft/domains/image/generator/conditioning.py",
+            "src/pcraft/domains/image/verifier/region.py",
+            "src/pcraft/domains/image/verifier/vqascore_verifier.py"
+          ],
           "importsFiles": [
             "src/pcraft/core/contract/compile_questions.py",
             "src/pcraft/core/contract/schema.py",
@@ -10446,6 +9797,7 @@
             "src/pcraft/domains/image/__init__.py",
             "src/pcraft/domains/image/generator/conditioning.py",
             "src/pcraft/domains/image/generator/reference_lock.py",
+            "src/pcraft/domains/image/scaffold.py",
             "src/pcraft/domains/image/verifier/__init__.py",
             "src/pcraft/domains/image/verifier/palette_verifier.py",
             "src/pcraft/domains/image/verifier/region.py",
@@ -10457,2149 +9809,6 @@
           ],
           "path": "tests/test_feat_palette.py",
           "pytestStyle": true,
-          "sequences": [
-            {
-              "calls": [
-                {
-                  "line": 38,
-                  "name": "_weighted_presence",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                },
-                {
-                  "line": 40,
-                  "name": "_presence",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_weighted_presence_preserves_fraction_and_stops_at_the_floor"
-            },
-            {
-              "calls": [
-                {
-                  "line": 47,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 52,
-                  "name": "setattr",
-                  "target": null
-                },
-                {
-                  "line": 53,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                },
-                {
-                  "line": 54,
-                  "name": "score",
-                  "receiver": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_palette_reuses_unfiltered_scanlines"
-            },
-            {
-              "calls": [
-                {
-                  "line": 66,
-                  "name": "_presence",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                },
-                {
-                  "line": 67,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_high_entropy_palette_matches_full_reference"
-            },
-            {
-              "calls": [
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  }
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_q"
-            },
-            {
-              "calls": [
-                {
-                  "line": 82,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 83,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_solid_palette_colour_is_present"
-            },
-            {
-              "calls": [
-                {
-                  "line": 89,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 90,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_solid_off_palette_colour_is_near_zero"
-            },
-            {
-              "calls": [
-                {
-                  "line": 96,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                },
-                {
-                  "line": 97,
-                  "name": "score",
-                  "receiver": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_text_enum_is_skipped_not_scored"
-            },
-            {
-              "calls": [
-                {
-                  "line": 101,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 102,
-                  "name": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                },
-                {
-                  "line": 103,
-                  "name": "score",
-                  "receiver": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_tier0_router_sends_palette_atoms_to_the_histogram"
-            },
-            {
-              "calls": [
-                {
-                  "line": 109,
-                  "name": "get",
-                  "target": {
-                    "file": "src/pcraft/core/plugin.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_plugin_tier0_is_the_router"
-            },
-            {
-              "calls": [
-                {
-                  "line": 143,
-                  "name": "setitem",
-                  "target": null
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_hide_pillow"
-            },
-            {
-              "calls": [
-                {
-                  "line": 150,
-                  "name": "PromptCraftError",
-                  "passed": true,
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 151,
-                  "name": "_load_png_filter0",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_truncated_png_refuses_instead_of_decoding_a_fraction"
-            },
-            {
-              "calls": [
-                {
-                  "line": 143,
-                  "name": "setitem",
-                  "target": null,
-                  "via": "_hide_pillow"
-                },
-                {
-                  "line": 163,
-                  "name": "PromptCraftError",
-                  "passed": true,
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 164,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_score_over_a_truncated_png_is_a_refusal_not_a_number"
-            },
-            {
-              "calls": [
-                {
-                  "line": 143,
-                  "name": "setitem",
-                  "target": null,
-                  "via": "_hide_pillow"
-                },
-                {
-                  "line": 173,
-                  "name": "_load_png_filter0",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                },
-                {
-                  "line": 174,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_complete_filter0_png_still_scores_through_the_stdlib_path"
-            },
-            {
-              "calls": [
-                {
-                  "line": 182,
-                  "name": "PromptCraftError",
-                  "passed": true,
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 183,
-                  "name": "_load_png_filter0",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_an_interlaced_png_is_refused_rather_than_read_as_progressive_free"
-            },
-            {
-              "calls": [
-                {
-                  "line": 203,
-                  "name": "PromptCraftError",
-                  "passed": true,
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 204,
-                  "name": "load_rgb",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_the_pillow_branch_refuses_a_short_idat_png_like_the_fallback_does"
-            },
-            {
-              "calls": [
-                {
-                  "line": 217,
-                  "name": "PromptCraftError",
-                  "passed": true,
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 218,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_padding_black_may_not_satisfy_a_black_palette_atom"
-            },
-            {
-              "calls": [
-                {
-                  "line": 230,
-                  "name": "PromptCraftError",
-                  "passed": true,
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 231,
-                  "name": "load_rgb",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                },
-                {
-                  "line": 232,
-                  "name": "context",
-                  "target": null
-                },
-                {
-                  "line": 143,
-                  "name": "setitem",
-                  "target": null,
-                  "via": "_hide_pillow"
-                },
-                {
-                  "line": 234,
-                  "name": "PromptCraftError",
-                  "passed": true,
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 235,
-                  "name": "load_rgb",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_the_two_readers_refuse_the_identical_bytes_with_the_identical_message"
-            },
-            {
-              "calls": [
-                {
-                  "line": 243,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 244,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                },
-                {
-                  "line": 247,
-                  "name": "load_rgb",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_complete_png_still_scores_through_the_pillow_branch"
-            },
-            {
-              "calls": [
-                {
-                  "line": 253,
-                  "name": "_png_complete_rows",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_non_png_is_not_refused_by_the_png_completeness_guard"
-            },
-            {
-              "calls": [
-                {
-                  "line": 274,
-                  "name": "setitem",
-                  "target": null
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_pillow_that_fails_at_decode"
-            },
-            {
-              "calls": [
-                {
-                  "line": 279,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 274,
-                  "name": "setitem",
-                  "target": null,
-                  "via": "_pillow_that_fails_at_decode"
-                },
-                {
-                  "line": 281,
-                  "name": "PromptCraftError",
-                  "passed": true,
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 282,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_decode_time_importerror_is_not_read_as_pillow_missing"
-            },
-            {
-              "calls": [
-                {
-                  "line": 290,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 143,
-                  "name": "setitem",
-                  "target": null,
-                  "via": "_hide_pillow"
-                },
-                {
-                  "line": 292,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_genuinely_absent_pillow_still_falls_back_to_the_stdlib_reader"
-            },
-            {
-              "calls": [
-                {
-                  "line": 303,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 304,
-                  "name": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                },
-                {
-                  "line": 306,
-                  "name": "score",
-                  "receiver": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_the_router_names_the_delegate_that_actually_scored"
-            },
-            {
-              "calls": [
-                {
-                  "line": 316,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 317,
-                  "name": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                },
-                {
-                  "line": 330,
-                  "name": "score",
-                  "receiver": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_text_enum_palette_atom_falls_through_to_siglip"
-            },
-            {
-              "calls": [
-                {
-                  "line": 339,
-                  "name": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_the_router_family_stays_siglip2_for_family_guard"
-            },
-            {
-              "calls": [
-                {
-                  "line": 361,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                },
-                {
-                  "line": 362,
-                  "name": "QuestionDAG",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  }
-                },
-                {
-                  "line": 363,
-                  "name": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 363,
-                  "name": "evaluate",
-                  "target": {
-                    "file": "src/pcraft/core/gate/__init__.py"
-                  }
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_palette_transcript"
-            },
-            {
-              "calls": [
-                {
-                  "line": 361,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  },
-                  "via": "_palette_transcript"
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                },
-                {
-                  "line": 362,
-                  "name": "QuestionDAG",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_palette_transcript"
-                },
-                {
-                  "line": 363,
-                  "name": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  },
-                  "via": "_palette_transcript"
-                },
-                {
-                  "line": 363,
-                  "name": "evaluate",
-                  "target": {
-                    "file": "src/pcraft/core/gate/__init__.py"
-                  },
-                  "via": "_palette_transcript"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_the_receipt_names_the_histogram_that_actually_scored_a_palette_atom"
-            },
-            {
-              "calls": [
-                {
-                  "line": 385,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 396,
-                  "name": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                },
-                {
-                  "line": 398,
-                  "name": "QuestionDAG",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  }
-                },
-                {
-                  "line": 399,
-                  "name": "evaluate",
-                  "target": {
-                    "file": "src/pcraft/core/gate/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_siglip_scored_atom_is_still_attributed_to_siglip"
-            },
-            {
-              "calls": [
-                {
-                  "line": 406,
-                  "name": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_the_router_id_is_what_a_fresh_router_reports"
-            },
-            {
-              "calls": [
-                {
-                  "line": 415,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 418,
-                  "name": "assemble",
-                  "target": {
-                    "file": "src/pcraft/domains/image/generator/reference_lock.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_reference_lock_buckets_a_reference_contract_by_scope"
-            },
-            {
-              "calls": [
-                {
-                  "line": 440,
-                  "name": "load_sprite_example",
-                  "target": {
-                    "file": "src/pcraft/sample.py"
-                  }
-                },
-                {
-                  "line": 441,
-                  "name": "PromptCraftError",
-                  "passed": true,
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 442,
-                  "name": "_assemble_conditioning",
-                  "target": {
-                    "file": "src/pcraft/core/loop/orchestrate.py"
-                  }
-                },
-                {
-                  "line": 442,
-                  "name": "assemble",
-                  "target": {
-                    "file": "src/pcraft/domains/image/generator/reference_lock.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_reference_lock_refuses_the_shipped_examples_sdxl_method"
-            },
-            {
-              "calls": [
-                {
-                  "line": 476,
-                  "name": "SigLIP2Screen",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/siglip2_screen.py"
-                  }
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_real_siglip_scoring"
-            },
-            {
-              "calls": [
-                {
-                  "line": 488,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 489,
-                  "name": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 476,
-                  "name": "SigLIP2Screen",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/siglip2_screen.py"
-                  },
-                  "via": "_real_siglip_scoring"
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                },
-                {
-                  "line": 491,
-                  "name": "QuestionDAG",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  }
-                },
-                {
-                  "line": 492,
-                  "name": "evaluate",
-                  "target": {
-                    "file": "src/pcraft/core/gate/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_fall_through_verdict_carries_the_siglip2_family_verifier_id"
-            },
-            {
-              "calls": [
-                {
-                  "line": 361,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  },
-                  "via": "_palette_transcript"
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                },
-                {
-                  "line": 362,
-                  "name": "QuestionDAG",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_palette_transcript"
-                },
-                {
-                  "line": 363,
-                  "name": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  },
-                  "via": "_palette_transcript"
-                },
-                {
-                  "line": 363,
-                  "name": "evaluate",
-                  "target": {
-                    "file": "src/pcraft/core/gate/__init__.py"
-                  },
-                  "via": "_palette_transcript"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_native_palette_verdict_carries_the_histogram_verifier_id"
-            },
-            {
-              "calls": [
-                {
-                  "line": 531,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 532,
-                  "name": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 476,
-                  "name": "SigLIP2Screen",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/siglip2_screen.py"
-                  },
-                  "via": "_real_siglip_scoring"
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                },
-                {
-                  "line": 534,
-                  "name": "score",
-                  "receiver": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_the_router_band_key_follows_the_delegate_not_the_check_type"
-            },
-            {
-              "calls": [
-                {
-                  "line": 561,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 562,
-                  "name": "PromptCraftError",
-                  "passed": true,
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 563,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_five_digit_hex_is_refused_by_name_not_dropped"
-            },
-            {
-              "calls": [
-                {
-                  "line": 569,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 570,
-                  "name": "PromptCraftError",
-                  "passed": true,
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 571,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_seven_digit_hex_is_refused_by_name"
-            },
-            {
-              "calls": [
-                {
-                  "line": 576,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 577,
-                  "name": "PromptCraftError",
-                  "passed": true,
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 578,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_non_hex_digit_body_is_refused_by_name"
-            },
-            {
-              "calls": [
-                {
-                  "line": 585,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 586,
-                  "name": "PromptCraftError",
-                  "passed": true,
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 587,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_one_bad_member_refuses_rather_than_scoring_over_the_survivors"
-            },
-            {
-              "calls": [
-                {
-                  "line": 596,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 597,
-                  "name": "PromptCraftError",
-                  "passed": true,
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 598,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_mixed_hex_and_text_enum_is_refused_as_unrepresentable"
-            },
-            {
-              "calls": [
-                {
-                  "line": 607,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 608,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                },
-                {
-                  "line": 609,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_member_with_no_hash_keeps_the_documented_text_enum_route"
-            },
-            {
-              "calls": [
-                {
-                  "line": 621,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 622,
-                  "name": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 476,
-                  "name": "SigLIP2Screen",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/siglip2_screen.py"
-                  },
-                  "via": "_real_siglip_scoring"
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                },
-                {
-                  "line": 624,
-                  "name": "QuestionDAG",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  }
-                },
-                {
-                  "line": 625,
-                  "name": "PromptCraftError",
-                  "passed": true,
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 626,
-                  "name": "evaluate",
-                  "target": {
-                    "file": "src/pcraft/core/gate/__init__.py"
-                  }
-                },
-                {
-                  "line": 629,
-                  "name": "QuestionDAG",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  }
-                },
-                {
-                  "line": 630,
-                  "name": "evaluate",
-                  "target": {
-                    "file": "src/pcraft/core/gate/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_typo_hex_refuses_through_the_front_door_instead_of_reading_as_a_measurement"
-            },
-            {
-              "calls": [
-                {
-                  "line": 643,
-                  "name": "_split_enum",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_the_shipped_faction_palette_enum_still_parses"
-            },
-            {
-              "calls": [
-                {
-                  "line": 688,
-                  "name": "setitem",
-                  "target": null
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_fake_pillow_with"
-            },
-            {
-              "calls": [
-                {
-                  "line": 696,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 688,
-                  "name": "setitem",
-                  "target": null,
-                  "via": "_fake_pillow_with"
-                },
-                {
-                  "line": 698,
-                  "name": "load_rgb",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_load_rgb_prefers_get_flattened_data_when_the_installed_pillow_has_it"
-            },
-            {
-              "calls": [
-                {
-                  "line": 706,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 688,
-                  "name": "setitem",
-                  "target": null,
-                  "via": "_fake_pillow_with"
-                },
-                {
-                  "line": 708,
-                  "name": "load_rgb",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_load_rgb_still_works_on_a_pillow_that_predates_get_flattened_data"
-            },
-            {
-              "calls": [
-                {
-                  "line": 719,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 722,
-                  "name": "load_rgb",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_the_installed_pillow_reads_a_plate_without_a_deprecation_warning"
-            },
-            {
-              "calls": [
-                {
-                  "line": 768,
-                  "name": "_png_complete_rows",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_bomb_shaped_png_is_measured_without_a_large_allocation"
-            },
-            {
-              "calls": [
-                {
-                  "line": 782,
-                  "name": "_png_complete_rows",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_short_idat_is_still_caught_in_pillows_warn_window"
-            },
-            {
-              "calls": [
-                {
-                  "line": 794,
-                  "name": "_png_complete_rows",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                },
-                {
-                  "line": 797,
-                  "name": "_assert_png_not_short",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_png_past_pillows_refusal_threshold_is_left_to_pillow"
-            },
-            {
-              "calls": [
-                {
-                  "line": 803,
-                  "name": "_bomb_refusal_pixels",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_the_guard_stands_down_exactly_where_pillow_refuses"
-            },
-            {
-              "calls": [
-                {
-                  "line": 812,
-                  "name": "_png_complete_rows",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_an_under_cap_short_png_is_still_refused"
-            },
-            {
-              "calls": [
-                {
-                  "line": 835,
-                  "name": "_png_complete_rows",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_many_small_idat_chunks_still_parse"
-            },
-            {
-              "calls": [
-                {
-                  "line": 903,
-                  "name": "SpatialKind",
-                  "target": {
-                    "file": "src/pcraft/core/contract/schema.py"
-                  }
-                },
-                {
-                  "line": 903,
-                  "name": "Spatial",
-                  "target": {
-                    "file": "src/pcraft/core/contract/schema.py"
-                  }
-                },
-                {
-                  "line": 897,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  }
-                }
-              ],
-              "exported": false,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "_region_q"
-            },
-            {
-              "calls": [
-                {
-                  "line": 911,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                },
-                {
-                  "line": 915,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 903,
-                  "name": "SpatialKind",
-                  "target": {
-                    "file": "src/pcraft/core/contract/schema.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 903,
-                  "name": "Spatial",
-                  "target": {
-                    "file": "src/pcraft/core/contract/schema.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 897,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_region_q"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_region_atom_is_scored_over_its_region_not_the_whole_frame"
-            },
-            {
-              "calls": [
-                {
-                  "line": 923,
-                  "name": "write_solid_png",
-                  "target": {
-                    "file": "src/pcraft/testing.py"
-                  }
-                },
-                {
-                  "line": 924,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                },
-                {
-                  "line": 925,
-                  "name": "score",
-                  "receiver": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 926,
-                  "name": "verifier_id_for",
-                  "receiver": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 930,
-                  "name": "breakdown_detail",
-                  "receiver": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_an_atom_with_no_spatial_is_scored_exactly_as_before"
-            },
-            {
-              "calls": [
-                {
-                  "line": 903,
-                  "name": "SpatialKind",
-                  "target": {
-                    "file": "src/pcraft/core/contract/schema.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 903,
-                  "name": "Spatial",
-                  "target": {
-                    "file": "src/pcraft/core/contract/schema.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 897,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 938,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 939,
-                  "name": "score",
-                  "receiver": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 941,
-                  "name": "verifier_id_for",
-                  "receiver": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_a_pose_spatial_is_not_a_region_and_never_crops"
-            },
-            {
-              "calls": [
-                {
-                  "line": 950,
-                  "name": "PromptCraftError",
-                  "passed": true,
-                  "target": {
-                    "file": "src/pcraft/errors.py"
-                  }
-                },
-                {
-                  "line": 951,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 903,
-                  "name": "SpatialKind",
-                  "target": {
-                    "file": "src/pcraft/core/contract/schema.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 903,
-                  "name": "Spatial",
-                  "target": {
-                    "file": "src/pcraft/core/contract/schema.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 897,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_region_q"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_an_unrecognised_region_is_refused_by_name_not_scored_on_a_guessed_window"
-            },
-            {
-              "calls": [
-                {
-                  "line": 965,
-                  "name": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 903,
-                  "name": "SpatialKind",
-                  "target": {
-                    "file": "src/pcraft/core/contract/schema.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 903,
-                  "name": "Spatial",
-                  "target": {
-                    "file": "src/pcraft/core/contract/schema.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 897,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 966,
-                  "name": "verifier_id_for",
-                  "receiver": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                },
-                {
-                  "line": 967,
-                  "name": "verifier_id_for",
-                  "receiver": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 970,
-                  "name": "version_for",
-                  "receiver": "PaletteVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_the_region_delegate_moves_the_version_and_never_the_band"
-            },
-            {
-              "calls": [
-                {
-                  "line": 975,
-                  "name": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 903,
-                  "name": "SpatialKind",
-                  "target": {
-                    "file": "src/pcraft/core/contract/schema.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 903,
-                  "name": "Spatial",
-                  "target": {
-                    "file": "src/pcraft/core/contract/schema.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 897,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 976,
-                  "name": "score",
-                  "receiver": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_the_router_reports_the_region_delegate_and_keeps_the_band"
-            },
-            {
-              "calls": [
-                {
-                  "line": 903,
-                  "name": "SpatialKind",
-                  "target": {
-                    "file": "src/pcraft/core/contract/schema.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 903,
-                  "name": "Spatial",
-                  "target": {
-                    "file": "src/pcraft/core/contract/schema.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 897,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 992,
-                  "name": "QuestionDAG",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  }
-                },
-                {
-                  "line": 994,
-                  "name": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 993,
-                  "name": "evaluate",
-                  "target": {
-                    "file": "src/pcraft/core/gate/__init__.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_the_receipt_says_which_box_was_scored"
-            },
-            {
-              "calls": [
-                {
-                  "line": 1013,
-                  "name": "region_window",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/region.py"
-                  }
-                },
-                {
-                  "line": 1013,
-                  "name": "region_box",
-                  "target": {
-                    "file": "src/pcraft/domains/image/generator/conditioning.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_the_gate_window_is_the_same_function_the_repair_paints"
-            },
-            {
-              "calls": [
-                {
-                  "line": 903,
-                  "name": "SpatialKind",
-                  "target": {
-                    "file": "src/pcraft/core/contract/schema.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 903,
-                  "name": "Spatial",
-                  "target": {
-                    "file": "src/pcraft/core/contract/schema.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 897,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 1024,
-                  "name": "SigLIP2Screen",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/siglip2_screen.py"
-                  }
-                },
-                {
-                  "line": 1024,
-                  "name": "VQAScoreVerifier",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/vqascore_verifier.py"
-                  }
-                },
-                {
-                  "line": 71,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_q"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_the_model_backed_verifiers_say_they_scored_the_full_frame"
-            },
-            {
-              "calls": [
-                {
-                  "line": 1036,
-                  "name": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 903,
-                  "name": "SpatialKind",
-                  "target": {
-                    "file": "src/pcraft/core/contract/schema.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 903,
-                  "name": "Spatial",
-                  "target": {
-                    "file": "src/pcraft/core/contract/schema.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 897,
-                  "name": "Question",
-                  "target": {
-                    "file": "src/pcraft/core/contract/compile_questions.py"
-                  },
-                  "via": "_region_q"
-                },
-                {
-                  "line": 1054,
-                  "name": "score",
-                  "receiver": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                },
-                {
-                  "line": 1055,
-                  "name": "score_detail",
-                  "receiver": "Tier0Router",
-                  "target": {
-                    "file": "src/pcraft/domains/image/verifier/palette_verifier.py"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "test_the_router_carries_the_screens_full_frame_note_too"
-            }
-          ],
           "testFramework": "pytest"
         },
         {
@@ -13497,289 +10706,6 @@
     }
   ],
   "doors": [
-    {
-      "checksCount": 3,
-      "commands": [
-        {
-          "dir": "",
-          "job": "verify",
-          "programs": [
-            "npx"
-          ],
-          "step": "Atlas check"
-        },
-        {
-          "dir": "",
-          "job": "verify",
-          "programs": [
-            "uv"
-          ],
-          "step": "Install pinned dependencies (uv)"
-        },
-        {
-          "dir": "",
-          "job": "verify",
-          "programs": [
-            "uv"
-          ],
-          "step": "Lint (ruff)"
-        },
-        {
-          "dir": "",
-          "job": "verify",
-          "programs": [
-            "uv"
-          ],
-          "step": "Verify (ruff format --check, lint, typecheck, pytest -W error, -O, build, wheel smoke)"
-        },
-        {
-          "dir": "",
-          "job": "verify",
-          "programs": [
-            "python",
-            "uv"
-          ],
-          "step": "Exercise the locked Pillow decoder without the model stack"
-        },
-        {
-          "dir": "",
-          "job": "verify",
-          "programs": [
-            "uv"
-          ],
-          "step": "Dependency audit (Python OSV)"
-        },
-        {
-          "dir": "site",
-          "job": "verify",
-          "programs": [
-            "npm"
-          ],
-          "step": "Dependency audit (site npm)"
-        }
-      ],
-      "elsewhere": [],
-      "file": ".github/workflows/ci.yml",
-      "jobs": [
-        {
-          "basis": "declared",
-          "name": "verify",
-          "runsOn": [
-            {
-              "labels": [
-                "ubuntu-latest"
-              ],
-              "platform": {
-                "cpu": "x64",
-                "libc": "glibc",
-                "os": "linux"
-              }
-            }
-          ],
-          "setup": [
-            {
-              "ranges": [
-                {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
-                }
-              ],
-              "step": "Set up Node for Atlas and site audit",
-              "uses": "actions/setup-node",
-              "version": "22"
-            }
-          ]
-        },
-        {
-          "basis": "declared",
-          "name": "codecov",
-          "runsOn": [
-            {
-              "labels": [
-                "ubuntu-latest"
-              ],
-              "platform": {
-                "cpu": "x64",
-                "libc": "glibc",
-                "os": "linux"
-              }
-            }
-          ]
-        }
-      ],
-      "landings": [],
-      "mentions": [
-        {
-          "job": "verify",
-          "path": "uv.lock"
-        }
-      ],
-      "name": "ci",
-      "permissions": [
-        "contents:read",
-        "id-token:write"
-      ],
-      "pushes": false,
-      "reach": [
-        {
-          "boundary": "fuzz",
-          "depth": 0,
-          "files": 2
-        },
-        {
-          "boundary": "root",
-          "depth": 0,
-          "files": 1
-        },
-        {
-          "boundary": "src",
-          "depth": 0,
-          "files": 69
-        },
-        {
-          "boundary": "tests",
-          "depth": 0,
-          "files": 39
-        },
-        {
-          "boundary": "scripts",
-          "depth": 1,
-          "enters": {
-            "file": "scripts/sync_rules_from_readouts.py",
-            "from": "src/pcraft/cli/__init__.py"
-          },
-          "files": 3
-        }
-      ],
-      "readers": [],
-      "runs": [
-        {
-          "directory": true,
-          "job": "verify",
-          "path": "fuzz/",
-          "runKind": "checks"
-        },
-        {
-          "directory": true,
-          "job": "verify",
-          "path": "src/",
-          "runKind": "checks"
-        },
-        {
-          "directory": true,
-          "job": "verify",
-          "path": "src/pcraft/",
-          "runKind": "checks",
-          "via": "verify.py → build pyproject.toml"
-        },
-        {
-          "directory": true,
-          "job": "verify",
-          "path": "tests/",
-          "runKind": "executes"
-        },
-        {
-          "job": "verify",
-          "path": "tests/test_feat_palette.py",
-          "runKind": "executes"
-        },
-        {
-          "job": "verify",
-          "path": "verify.py",
-          "runKind": "executes"
-        }
-      ],
-      "runsCount": 6,
-      "secrets": [],
-      "sends": {
-        "deploysPages": false,
-        "dispatchesTo": [],
-        "opensIssues": false,
-        "opensIssuesOnFailure": false,
-        "opensPullRequests": false,
-        "publishes": false,
-        "publishesTo": [],
-        "releases": false
-      },
-      "stages": [],
-      "tests": [
-        {
-          "config": "pyproject.toml",
-          "files": 39,
-          "job": "verify",
-          "runner": "pytest",
-          "step": "Verify (ruff format --check, lint, typecheck, pytest -W error, -O, build, wheel smoke)",
-          "through": [
-            "verify.py"
-          ]
-        },
-        {
-          "config": "pyproject.toml",
-          "files": 1,
-          "job": "verify",
-          "runner": "pytest",
-          "step": "Exercise the locked Pillow decoder without the model stack"
-        }
-      ],
-      "triggers": [
-        {
-          "branches": [
-            "main"
-          ],
-          "event": "pull_request"
-        },
-        {
-          "event": "push",
-          "paths": [
-            ".githooks/**",
-            ".github/workflows/**",
-            "atlas/**",
-            "codecov.yml",
-            "fuzz/**",
-            "pyproject.toml",
-            "site/astro.config.mjs",
-            "site/package-lock.json",
-            "site/package.json",
-            "src/**",
-            "tests/**",
-            "uv.lock",
-            "verify.py"
-          ]
-        },
-        {
-          "event": "workflow_dispatch"
-        }
-      ],
-      "unresolvedChecks": [
-        {
-          "job": "verify",
-          "manifest": "pyproject.toml",
-          "requires": ">=3.11",
-          "rule": "D1-python",
-          "step": "Install pinned dependencies (uv)",
-          "tool": "uv sync",
-          "why": "no setup-python step before it"
-        },
-        {
-          "job": "verify",
-          "manifest": "pyproject.toml",
-          "requires": ">=3.11",
-          "rule": "D1-python",
-          "step": "Verify (ruff format --check, lint, typecheck, pytest -W error, -O, build, wheel smoke)",
-          "tool": "python pytest",
-          "why": "no setup-python step before it"
-        }
-      ],
-      "uses": [
-        "actions/checkout",
-        "actions/download-artifact",
-        "actions/setup-node",
-        "actions/upload-artifact",
-        "astral-sh/setup-uv",
-        "codecov/codecov-action"
-      ],
-      "usesWorkflowToken": false
-    },
     {
       "checksCount": 0,
       "commands": [
@@ -14701,8 +11627,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "9220b12bdd63b0808260055285c8e0297ee2fda9",
-    "tracked": 195
+    "commit": "f91950be791f0dc2547c640fc28d1d5bdc7c12d8",
+    "tracked": 194
   },
   "landings": [
     {
@@ -15108,16 +12034,6 @@
     {
       "readers": [
         {
-          "by": ".github/workflows/ci.yml",
-          "confidence": "config"
-        }
-      ],
-      "target": "uv.lock",
-      "writers": []
-    },
-    {
-      "readers": [
-        {
           "by": "HANDOFF.md",
           "call": "--",
           "confidence": "text"
@@ -15151,7 +12067,7 @@
       "path": "site/package.json",
       "private": true,
       "role": "installed",
-      "roleFrom": "door ci, job verify, step Dependency audit (site npm): npm ci in site",
+      "roleFrom": "door Handbook, job contrast, step 2: npm ci in site",
       "version": "0.0.1"
     }
   ],

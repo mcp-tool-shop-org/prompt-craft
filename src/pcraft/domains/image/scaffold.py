@@ -17,7 +17,7 @@ DECLARED TRAITS to atoms: an author names a trait and its KIND, and this module 
 insignia is checked with (``vqa``) and where an insignia lives (``chest-center``, one of the names
 ``conditioning.region_box`` actually knows, so a scaffolded region is one the gate can check). It
 does NOT look at a plate and decide what is in it. The only pixels read anywhere here are a colour
-histogram over a plate a ``kind=palette`` trait explicitly names -- ``palette_verifier.load_rgb``
+histogram over a plate a ``kind=palette`` trait explicitly names
 plus a bucketed count, deterministic, GPU-free, no model, nothing that recognises anything.
 Inferring traits FROM pixels is a future capability and is not in this file.
 
@@ -39,7 +39,7 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path, PureWindowsPath
 
@@ -57,7 +57,7 @@ from ...core.contract.schema import (
 )
 from ...errors import PromptCraftError
 from .generator.conditioning import is_packaged_ref, unsupported_identity_methods
-from .verifier.palette_verifier import _MIN_FRAC, _NEAR, load_rgb
+from .verifier.palette_verifier import _MIN_FRAC, _NEAR, _read_rgb_image, load_rgb
 
 # ------------------------------------------------------------------ the image domain's defaults
 
@@ -380,6 +380,28 @@ def _trait_defaults(trait: Trait) -> tuple[CheckType, str | None]:
 _BUCKET = 16
 
 
+def _colour_counts(plate: str | Path) -> Iterator[tuple[int, tuple[int, int, int]]]:
+    """Count RGB values exactly, bounding the histogram even for photographs."""
+    image = _read_rgb_image(plate)
+    if image is None:
+        for pixel in load_rgb(plate):
+            yield 1, pixel
+        return
+
+    counts = image.getcolors(maxcolors=4096)
+    if counts is not None:
+        yield from counts
+        return
+
+    # A tile cannot contain more distinct colours than pixels. Combining its
+    # weighted sums before rounding keeps means and ties independent of tiling.
+    side = 128
+    for y in range(0, image.height, side):
+        for x in range(0, image.width, side):
+            box = (x, y, min(x + side, image.width), min(y + side, image.height))
+            yield from image.crop(box).getcolors(maxcolors=side * side)
+
+
 def dominant_hex(plate: str | Path, *, max_colours: int = 4) -> list[str]:
     """The plate's dominant colours as ``#rrggbb``, measured by the histogram, never guessed.
 
@@ -399,26 +421,25 @@ def dominant_hex(plate: str | Path, *, max_colours: int = 4) -> list[str]:
     a hundred near-identical members. The bucket is narrower than ``_NEAR`` by construction, so
     bucketing never merges two colours the verifier would tell apart.
     """
-    pixels = load_rgb(plate)
-    if not pixels:
-        return []
     totals: dict[tuple[int, int, int], list[int]] = {}
-    for r, g, b in pixels:
+    size = 0
+    for count, (r, g, b) in _colour_counts(plate):
+        size += count
         bucket = (r // _BUCKET, g // _BUCKET, b // _BUCKET)
         acc = totals.get(bucket)
         if acc is None:
-            totals[bucket] = [1, r, g, b]
+            totals[bucket] = [count, count * r, count * g, count * b]
         else:
-            acc[0] += 1
-            acc[1] += r
-            acc[2] += g
-            acc[3] += b
+            acc[0] += count
+            acc[1] += count * r
+            acc[2] += count * g
+            acc[3] += count * b
     ranked = sorted(totals.items(), key=lambda kv: (-kv[1][0], kv[0]))
     chosen: list[tuple[int, int, int]] = []
     for _bucket, (count, red, green, blue) in ranked:
         if len(chosen) >= max_colours:
             break
-        if count / len(pixels) < _MIN_FRAC:
+        if count / size < _MIN_FRAC:
             break  # ranked by count, so everything after this is smaller too
         mean = (round(red / count), round(green / count), round(blue / count))
         if any(_distance(mean, seen) < _NEAR for seen in chosen):
@@ -530,6 +551,7 @@ class _Seeded:
 def _seed_atoms(sheet: ReferenceSheet, *, max_colours: int) -> _Seeded:
     """Every declared trait becomes an atom, on the half its ``scope`` names."""
     out = _Seeded([], [], [], [], None)
+    palettes: dict[str, tuple[str, ...]] = {}
     for trait in sheet.traits:
         check_type, region = _trait_defaults(trait)
         enum = None
@@ -537,7 +559,9 @@ def _seed_atoms(sheet: ReferenceSheet, *, max_colours: int) -> _Seeded:
             plate = _trait_plate(sheet, trait)
             # Called through the module global on purpose: the histogram is the ONE thing in this
             # file that touches pixels, so it stays a named, observable seam.
-            enum = dominant_hex(plate, max_colours=max_colours)
+            if plate not in palettes:
+                palettes[plate] = tuple(dominant_hex(plate, max_colours=max_colours))
+            enum = list(palettes[plate])
             if not enum:
                 raise PromptCraftError(
                     "INPUT_SCAFFOLD_PLATE",

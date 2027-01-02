@@ -19,7 +19,7 @@ on:
       - "site/astro.config.mjs"
       # Codecov reads its status and comment settings from this file.
       - "codecov.yml"
-  # Report verification on every PR to main, including documentation-only changes.
+  # Required verification must report even for documentation-only changes.
   pull_request:
     branches: [main]
   workflow_dispatch:
